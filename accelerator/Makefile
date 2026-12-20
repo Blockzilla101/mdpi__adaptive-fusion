@@ -7,8 +7,23 @@
 #   make lint       # Verilator lint of acc_top
 #   make wally CVW=~/cvw ; make soc CVW=~/cvw [CFG=rv32gc]       # CORE-V Wally (see ../wally)
 #
+# The paper's chips with the shipped weights and vectors, MODEL_TYPE = <qw|eq>_<task>,
+# task emotion6 / valence3 / binary2 (qw: quality weights, eq: equal-weight baseline):
+#   make convert MODEL_TYPE=qw_valence3 && make sim MODEL_TYPE=qw_valence3
+#
 # Synthesis and place-and-route are not part of this release: they need the foundry PDK and
 # memory compiler, which are under NDA.
+
+MODEL_TYPE ?=
+ifneq ($(MODEL_TYPE),)
+  TASK_emotion6 := emotion
+  TASK_valence3 := valence
+  TASK_binary2  := binary
+  MT_TASK := $(TASK_$(word 2,$(subst _, ,$(MODEL_TYPE))))
+  $(if $(MT_TASK),,$(error MODEL_TYPE=$(MODEL_TYPE): expected <qw|eq>_<emotion6|valence3|binary2>))
+  WEIGHTS ?= $(firstword $(wildcard ../weights/memoryholdout_$(MT_TASK)_*/weights.npz))
+  VEC_DIR ?= $(abspath ../vectors/$(MODEL_TYPE))
+endif
 
 PY      ?= uv run
 WEIGHTS ?= model/weights.npz
