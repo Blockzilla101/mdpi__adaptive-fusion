@@ -11,9 +11,9 @@ python/     acc_convert.py   weights -> int8 model, memory images, firmware head
             acc_testvec.py   test vectors from the golden model
             make_dummy_model.py, train_model_ref.py   stand-in model / reference network
             results_summary.py  tables and figures from post-layout results (not included)
-tb/         self-checking testbenches (APB register path; DMA + AHB arbiter)
+tb/         self-checking testbench (loads the model and inputs through the APB registers)
 sw/         acc_driver.h, bare-metal driver for Wally
-Makefile    convert / vectors / sim / sim_sram / sim_ahb / lint / wally / soc
+Makefile    convert / vectors / sim / sim_sram / lint / wally / soc
 ```
 
 ## Architecture
@@ -56,7 +56,6 @@ make convert WEIGHTS=<run>/weights.npz CALIB=<cache>.npz
 make vectors CALIB=<cache>.npz            # FUSION=eq for the equal-weight baseline
 make sim                                  # -> "PASS: ..."
 make sim_sram                             # SRAM build, behavioural macros
-make sim_ahb                              # needs Icarus Verilog
 ```
 
 `<run>` is a training output folder of `../model` (`weights.npz` + `config.json`); `<cache>`

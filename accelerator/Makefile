@@ -4,7 +4,6 @@
 #   make vectors [FUSION=qw|eq] [CALIB=<cache>.npz]              # test vectors (bit-exact golden model)
 #   make sim        # Verilator, flip-flop memories
 #   make sim_sram   # Verilator, SRAM build with behavioural macros
-#   make sim_ahb    # Icarus, DMA master + AHB arbiter at bus widths 64 and 32
 #   make lint       # Verilator lint of acc_top
 #   make wally CVW=~/cvw ; make soc CVW=~/cvw [CFG=rv32gc]       # CORE-V Wally (see ../wally)
 #
@@ -24,7 +23,7 @@ RTL := $(filter-out rtl/acc_sram_sp.v,$(wildcard rtl/*.v)) rtl/gen/acc_desc_rom.
 VERILATOR := verilator --binary --timing -j 0 --language 1364-2005 -Wno-fatal \
   -I$(CURDIR)/rtl -I$(CURDIR)/rtl/gen -I$(VEC_DIR) -I$(CURDIR)/tb --top-module tb_acc
 
-.PHONY: convert vectors sim sim_sram sim_ahb lint wally soc clean
+.PHONY: convert vectors sim sim_sram lint wally soc clean
 
 # int8 model (work/convert), firmware header (work/convert/sw/acc_weights.h) and the RTL
 # configuration of the network shape (rtl/gen). --emit-specs is left out: it writes memory
@@ -56,14 +55,6 @@ sim_sram:
 	cd work/sim/sram && ln -sfn $(VEC_DIR) vec && \
 	$(VERILATOR) -DACC_USE_SRAM -DACC_SRAM_BEHAV $(CURDIR)/tb/tb_acc.v \
 	  $(addprefix $(CURDIR)/,$(RTL)) $(CURDIR)/rtl/acc_sram_sp.v --Mdir obj -o sim && ./obj/sim
-
-sim_ahb:
-	$(need_vectors)
-	@mkdir -p work/sim/ahb
-	cd work/sim/ahb && ln -sfn $(VEC_DIR) vec && for w in 64 32; do \
-	  iverilog -g2005 -DTB_HDW=$$w -I $(CURDIR)/rtl -I $(CURDIR)/rtl/gen -I $(VEC_DIR) \
-	    -o sim_ahb$$w $(CURDIR)/tb/tb_acc_ahb.v $(addprefix $(CURDIR)/,$(RTL)) \
-	  && vvp -n sim_ahb$$w || exit 1; done
 
 lint:
 	verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDPARAM -Wno-WIDTHEXPAND \

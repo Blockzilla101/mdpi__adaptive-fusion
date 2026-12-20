@@ -11,10 +11,13 @@ The accelerator is attached to the open-source CORE-V Wally RISC-V core.
 model/         data import, training and evaluation of the fusion network (Python, PyTorch)
 accelerator/   accelerator RTL, int8 converter, bit-exact golden model, testbenches, C driver
 wally/         CORE-V Wally integration: patch script, patch, SoC test program
-results/       post-layout results of the paper
-  normal/        SRAM macros without power gating: quality-weighted (qw_*) and
+results/       results of the paper
+  training/      summary.csv: accuracy / macro-F1 of every training run (window and video level)
+                 summary_unaligned.csv: earlier runs, before the timestamp alignment of the
+                 sensors (each stream windowed independently by row offset)
+  normal/        post-layout, SRAM macros without power gating: quality-weighted (qw_*) and
                  equal-weight baseline (eq_*) results per task
-  power_gated/   SRAM macros with power gating and retention (the numbers in the paper)
+  power_gated/   post-layout, SRAM macros with power gating and retention (the numbers in the paper)
 ```
 
 `model/` and `accelerator/` have their own README with more detail.
@@ -25,7 +28,7 @@ results/       post-layout results of the paper
 |---|---|
 | Training | Python 3.13, [uv](https://docs.astral.sh/uv/), Docker (MariaDB), about 20 GB disk for the database |
 | Conversion, test vectors | Python 3.13, uv |
-| RTL simulation | Verilator 5 (Icarus Verilog for `make sim_ahb`) |
+| RTL simulation | Verilator 5 |
 | SoC simulation | a CORE-V Wally checkout ([openhwgroup/cvw](https://github.com/openhwgroup/cvw), commit `4a741a1`), `riscv64-unknown-elf-gcc`, Verilator |
 
 PyTorch is pulled as the CPU build. For CUDA, change the `pytorch-cpu` index in
@@ -90,7 +93,6 @@ make convert WEIGHTS=$RUN/weights.npz CALIB=$CACHE   # int8 model, rtl/gen, firm
 make vectors CALIB=$CACHE                             # test vectors from the bit-exact model
 make sim                                              # RTL vs golden model -> "PASS: ..."
 make sim_sram                                         # SRAM build (behavioural macros)
-make sim_ahb                                          # DMA + AHB arbiter, 64- and 32-bit bus
 ```
 
 `make vectors FUSION=eq` generates the equal-weight baseline. The window settings of the
