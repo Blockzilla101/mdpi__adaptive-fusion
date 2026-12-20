@@ -1,0 +1,32 @@
+[mariadb]
+plugin-load-add=ha_rocksdb.so
+rocksdb=FORCE
+default-storage-engine=ROCKSDB
+
+# Budget: block cache 4G + memtables <= 1G + MariaDB/InnoDB ~0.5G + locks/compaction ~1G = ~6.5G
+rocksdb_block_cache_size       = 4G
+rocksdb_db_write_buffer_size   = 1G          # hard cap on memtables across ALL column families
+rocksdb_max_open_files         = 1000        # default is unlimited: keeps every table file's metadata in RAM
+rocksdb_max_background_jobs    = 3
+rocksdb_max_subcompactions     = 1
+rocksdb_max_row_locks          = 1000000     # back to the default; 1G let one transaction eat RAM
+rocksdb_default_cf_options     = block_based_table_factory={cache_index_and_filter_blocks=1;pin_l0_filter_and_index_blocks_in_cache=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0;block_size=16384};compression=kLZ4Compression;bottommost_compression=kZSTD;level_compaction_dynamic_level_bytes=true;write_buffer_size=64m;max_write_buffer_number=2;target_file_size_base=64m;optimize_filters_for_hits=true
+rocksdb_override_cf_options    = cf_data={block_based_table_factory={block_size=65536};write_buffer_size=128m};cf_idx={block_based_table_factory={block_size=8192;filter_policy=bloomfilter:10:false;whole_key_filtering=0};prefix_extractor=capped:20}
+
+# the rest of MariaDB, kept small
+innodb_buffer_pool_size = 256M
+max_connections         = 20
+tmp_table_size          = 64M
+max_heap_table_size     = 64M
+performance_schema      = OFF
+
+#rocksdb_block_cache_size = 8G          # of your 22 GB; leave the rest for Python
+# default CF: LZ4 on upper levels, ZSTD on the bottom level (where ~90 % of the data lives)
+#rocksdb_default_cf_options = block_based_table_factory={cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0;block_size=16384};compression=kLZ4Compression;bottommost_compression=kZSTD;level_compaction_dynamic_level_bytes=true;write_buffer_size=128m;target_file_size_base=128m;optimize_filters_for_hits=true
+# cf_data = the primary keys (the rows): big blocks compress better for sequential scans
+# cf_idx  = the secondary indexes: small blocks, prefix bloom filter for (participant_id, ts) lookups
+#rocksdb_override_cf_options = cf_data={block_based_table_factory={block_size=65536};compression=kLZ4Compression;bottommost_compression=kZSTD;bottommost_compression_opts=-14:6:0;write_buffer_size=256m;target_file_size_base=256m};cf_idx={block_based_table_factory={block_size=8192;filter_policy=bloomfilter:10:false;whole_key_filtering=0};prefix_extractor=capped:20;compression=kLZ4Compression;bottommost_compression=kZSTD}
+#rocksdb_max_background_jobs = 6
+#rocksdb_max_row_locks = 1073741824     # default 1 M aborts big import transactions
+#rocksdb_bytes_per_sync = 1048576
+#rocksdb_wal_bytes_per_sync = 1048576

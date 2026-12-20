@@ -1,0 +1,14 @@
+services:
+  mariadb-rocks:
+    build: .
+    container_name: mariadb-rocksdb
+    mem_limit: 8g
+    memswap_limit: 8g
+#    mem_reservation: 7g
+    environment:
+      MARIADB_ROOT_PASSWORD: youshallnotpass
+    ports:
+      - "3305:3306"
+    volumes:
+      - ./rocksdb.cnf:/etc/mysql/conf.d/rocksdb.cnf:ro
+      - ./data:/var/lib/mysql

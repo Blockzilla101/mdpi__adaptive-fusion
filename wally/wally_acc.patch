@@ -1,0 +1,2444 @@
+diff --git a/config/rv32e/config.vh b/config/rv32e/config.vh
+index ffaca32..34e577f 100644
+--- a/config/rv32e/config.vh
++++ b/config/rv32e/config.vh
+@@ -180,6 +180,11 @@ localparam logic PWM_SUPPORTED = 0;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 0;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -206,6 +211,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd0; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 0;
+diff --git a/config/rv32gc/config.vh b/config/rv32gc/config.vh
+index 3f82869..7623d23 100644
+--- a/config/rv32gc/config.vh
++++ b/config/rv32gc/config.vh
+@@ -184,6 +184,11 @@ localparam logic PWM_SUPPORTED = 1;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 1;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -202,7 +207,7 @@ localparam UART_PRESCALE = 32'd1;
+ localparam PWM_WIDTH = 32'd16;
+ 
+ // Interrupt configuration
+-localparam PLIC_NUM_SRC = 32'd14;
++localparam PLIC_NUM_SRC = 32'd15;
+ // comment out the following if >=32 sources
+ localparam PLIC_NUM_SRC_LT_32 = (PLIC_NUM_SRC < 32);
+ localparam PLIC_GPIO_ID = 32'd3;
+@@ -210,6 +215,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd15; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 1;
+diff --git a/config/rv32i/config.vh b/config/rv32i/config.vh
+index e49d3e5..81b0d7a 100644
+--- a/config/rv32i/config.vh
++++ b/config/rv32i/config.vh
+@@ -180,6 +180,11 @@ localparam logic PWM_SUPPORTED = 0;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 0;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -206,6 +211,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd0; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 0;
+diff --git a/config/rv32imc/config.vh b/config/rv32imc/config.vh
+index 7224b15..a18aed8 100644
+--- a/config/rv32imc/config.vh
++++ b/config/rv32imc/config.vh
+@@ -180,6 +180,11 @@ localparam logic PWM_SUPPORTED = 1;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 0;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -206,6 +211,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd0; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 1;
+diff --git a/config/rv32imcb/config.vh b/config/rv32imcb/config.vh
+index d86667d..629ae45 100644
+--- a/config/rv32imcb/config.vh
++++ b/config/rv32imcb/config.vh
+@@ -182,6 +182,11 @@ localparam logic PWM_SUPPORTED = 1;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 0;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -208,6 +213,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd0; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 1;
+diff --git a/config/rv64gc/config.vh b/config/rv64gc/config.vh
+index 8cab74a..efdb2bd 100644
+--- a/config/rv64gc/config.vh
++++ b/config/rv64gc/config.vh
+@@ -185,6 +185,11 @@ localparam logic PWM_SUPPORTED = 1;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 1;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -203,7 +208,7 @@ localparam UART_PRESCALE = 32'd1;
+ localparam PWM_WIDTH = 32'd16;
+ 
+ // Interrupt configuration
+-localparam PLIC_NUM_SRC = 32'd14;
++localparam PLIC_NUM_SRC = 32'd15;
+ // comment out the following if >=32 sources
+ localparam PLIC_NUM_SRC_LT_32 = (PLIC_NUM_SRC < 32);
+ localparam PLIC_GPIO_ID = 32'd3;
+@@ -211,6 +216,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd15; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 1;
+diff --git a/config/rv64i/config.vh b/config/rv64i/config.vh
+index 053138e..184e539 100644
+--- a/config/rv64i/config.vh
++++ b/config/rv64i/config.vh
+@@ -179,6 +179,11 @@ localparam logic PWM_SUPPORTED = 0;
+ localparam logic [63:0] PWM_BASE         = 64'h10020000;
+ localparam logic [63:0] PWM_RANGE        = 64'h000000FF;
+ 
++// Fusion accelerator (reliability-aware EEG/ECG/PPG fusion, APB slave + AHB master)
++localparam logic ACC_SUPPORTED = 0;
++localparam logic [63:0] ACC_BASE         = 64'h10080000;
++localparam logic [63:0] ACC_RANGE        = 64'h00000FFF;
++
+ // Bus Interface width
+ localparam AHBW = (XLEN);
+ 
+@@ -205,6 +210,7 @@ localparam PLIC_UART_ID = 32'd10;
+ localparam PLIC_SPI_ID = 32'd6;
+ localparam PLIC_SDC_ID = 32'd9;
+ localparam PLIC_PWM_ID = 32'd11; // base of a contiguous block of 4, one per PWM comparator
++localparam PLIC_ACC_ID = 32'd0; // fusion accelerator
+ 
+ // Branch prediction
+ localparam logic BPRED_SUPPORTED = 0;
+diff --git a/config/shared/acc_cfg.vh b/config/shared/acc_cfg.vh
+new file mode 100644
+index 0000000..03cad42
+--- /dev/null
++++ b/config/shared/acc_cfg.vh
+@@ -0,0 +1,104 @@
++// Generated by acc_convert.py --emit-rtl. Network SHAPE only (no weights).
++// modalities eeg,ecg,ppg  emb 64  classes 6  window 10.0 s
++localparam integer ACC_LANES      = 8;
++localparam integer ACC_EMB        = 64;
++localparam integer ACC_NCLS       = 6;
++localparam [2:0]   ACC_MOD_PRESENT = 3'b111;
++localparam integer ACC_EEG_NCH    = 7;
++localparam integer ACC_HEAD_OP    = 18;
++localparam integer ACC_NOPS       = 19;
++localparam integer ACC_OPS_EEG = 0;
++localparam integer ACC_OPS_ECG = 6;
++localparam integer ACC_OPS_PPG = 12;
++localparam integer ACC_W_W  = 64;
++localparam integer ACC_W_NB = 2;
++localparam integer ACC_W_BD = 5376;
++localparam integer ACC_W_N  = 10558;   // words used
++localparam integer ACC_P_W  = 64;
++localparam integer ACC_P_NB = 1;
++localparam integer ACC_P_BD = 768;
++localparam integer ACC_P_N  = 680;   // words used
++localparam integer ACC_LUT_W  = 8;
++localparam integer ACC_LUT_NB = 1;
++localparam integer ACC_LUT_BD = 3072;
++localparam integer ACC_LUT_N  = 3072;   // words used
++localparam integer ACC_PLUT_W  = 16;
++localparam integer ACC_PLUT_NB = 1;
++localparam integer ACC_PLUT_BD = 256;
++localparam integer ACC_PLUT_N  = 256;   // words used
++localparam integer ACC_IN_W  = 8;
++localparam integer ACC_IN_NB = 2;
++localparam integer ACC_IN_BD = 5376;
++localparam integer ACC_IN_N  = 10670;   // words used
++localparam integer ACC_A_W  = 8;
++localparam integer ACC_A_NB = 2;
++localparam integer ACC_A_BD = 5120;
++localparam integer ACC_A_N  = 10240;   // words used
++localparam integer ACC_B_W  = 8;
++localparam integer ACC_B_NB = 2;
++localparam integer ACC_B_BD = 5120;
++localparam integer ACC_B_N  = 10240;   // words used
++// SQI IIR coefficients, signed Q2.29: [mod][filter band/all][section][b0 b1 b2 a1 a2]
++function automatic signed [31:0] acc_sqi_coef(input [1:0] mod, input f, input s, input [2:0] i);
++  reg [7:0] k; begin k = {mod, f, s, i}; acc_sqi_coef = 32'sd0; case (k)
++    8'd0: acc_sqi_coef = 32'sd223913475;
++    8'd1: acc_sqi_coef = 32'sd447826950;
++    8'd2: acc_sqi_coef = 32'sd223913475;
++    8'd3: acc_sqi_coef = 32'sd271410309;
++    8'd4: acc_sqi_coef = 32'sd120518748;
++    8'd8: acc_sqi_coef = 32'sd536870912;
++    8'd9: acc_sqi_coef = -32'sd1073741824;
++    8'd10: acc_sqi_coef = 32'sd536870912;
++    8'd11: acc_sqi_coef = -32'sd1035589609;
++    8'd12: acc_sqi_coef = 32'sd500070081;
++    8'd16: acc_sqi_coef = 32'sd482564018;
++    8'd17: acc_sqi_coef = 32'sd965128036;
++    8'd18: acc_sqi_coef = 32'sd482564018;
++    8'd19: acc_sqi_coef = 32'sd978540333;
++    8'd20: acc_sqi_coef = 32'sd449459178;
++    8'd24: acc_sqi_coef = 32'sd536870912;
++    8'd25: acc_sqi_coef = -32'sd1073741824;
++    8'd26: acc_sqi_coef = 32'sd536870912;
++    8'd27: acc_sqi_coef = -32'sd1054661267;
++    8'd28: acc_sqi_coef = 32'sd518124061;
++    8'd32: acc_sqi_coef = 32'sd75129333;
++    8'd33: acc_sqi_coef = 32'sd150258665;
++    8'd34: acc_sqi_coef = 32'sd75129333;
++    8'd35: acc_sqi_coef = -32'sd316447727;
++    8'd36: acc_sqi_coef = 32'sd187070201;
++    8'd40: acc_sqi_coef = 32'sd536870912;
++    8'd41: acc_sqi_coef = -32'sd1073741824;
++    8'd42: acc_sqi_coef = 32'sd536870912;
++    8'd43: acc_sqi_coef = -32'sd901282948;
++    8'd44: acc_sqi_coef = 32'sd399819917;
++    8'd48: acc_sqi_coef = 32'sd459204829;
++    8'd49: acc_sqi_coef = 32'sd918409658;
++    8'd50: acc_sqi_coef = 32'sd459204829;
++    8'd51: acc_sqi_coef = 32'sd925405142;
++    8'd52: acc_sqi_coef = 32'sd406708246;
++    8'd56: acc_sqi_coef = 32'sd536870912;
++    8'd57: acc_sqi_coef = -32'sd1073741824;
++    8'd58: acc_sqi_coef = 32'sd536870912;
++    8'd59: acc_sqi_coef = -32'sd1055108189;
++    8'd60: acc_sqi_coef = 32'sd518555920;
++    8'd64: acc_sqi_coef = 32'sd12672774;
++    8'd65: acc_sqi_coef = 32'sd25345548;
++    8'd66: acc_sqi_coef = 32'sd12672774;
++    8'd67: acc_sqi_coef = -32'sd833079982;
++    8'd68: acc_sqi_coef = 32'sd352243499;
++    8'd72: acc_sqi_coef = 32'sd536870912;
++    8'd73: acc_sqi_coef = -32'sd1073741824;
++    8'd74: acc_sqi_coef = 32'sd536870912;
++    8'd75: acc_sqi_coef = -32'sd1038768142;
++    8'd76: acc_sqi_coef = 32'sd503420834;
++    8'd80: acc_sqi_coef = 32'sd137695325;
++    8'd81: acc_sqi_coef = 32'sd275390650;
++    8'd82: acc_sqi_coef = 32'sd137695325;
++    8'd83: acc_sqi_coef = -32'sd72274679;
++    8'd84: acc_sqi_coef = 32'sd98242247;
++    8'd88: acc_sqi_coef = 32'sd536870912;
++    8'd89: acc_sqi_coef = -32'sd1073741824;
++    8'd90: acc_sqi_coef = 32'sd536870912;
++    8'd91: acc_sqi_coef = -32'sd1051392106;
++    8'd92: acc_sqi_coef = 32'sd514992171;
++    default: acc_sqi_coef = 32'sd0; endcase end endfunction
+diff --git a/config/shared/acc_defines.vh b/config/shared/acc_defines.vh
+new file mode 100644
+index 0000000..ae17fb0
+--- /dev/null
++++ b/config/shared/acc_defines.vh
+@@ -0,0 +1,17 @@
++// ---------------------------------------------------------------------------------------------
++// acc_defines.vh - build options for the fusion accelerator. Define these on the tool command
++// line (iverilog -D..., Genus: set_attr hdl_verilog_defines / read_hdl -define) or uncomment.
++//
++//   ACC_USE_SRAM     every memory (weights, requant params, GELU LUTs, fusion table, activation
++//                    buffers) is built from single-port SRAM macros (acc_sram_sp). Without it the
++//                    same memories are flip-flop arrays (acc_ff_ram). Read latency is 1 cycle in
++//                    both cases, so the rest of the RTL is identical.
++//   ACC_SRAM_BEHAV   with ACC_USE_SRAM: use a behavioural model in place of the compiler macros
++//                    (RTL simulation of the SRAM build without the macro Verilog models).
++//   ACC_ICG_CELL     name of the library integrated clock-gating cell to instantiate in acc_icg,
++//                    e.g. -DACC_ICG_CELL=CKLNQD4 for TSMC 65 nm (pins CP, E, TE, Q). Without it
++//                    acc_icg is a latch + AND, which Genus maps to an ICG anyway.
++//   ACC_NO_CG        tie every gated clock to the free-running clock (debug / FPGA).
++// ---------------------------------------------------------------------------------------------
++//`define ACC_USE_SRAM
++//`define ACC_SRAM_BEHAV
+diff --git a/config/shared/parameter-defs.vh b/config/shared/parameter-defs.vh
+index e505918..15f511e 100644
+--- a/config/shared/parameter-defs.vh
++++ b/config/shared/parameter-defs.vh
+@@ -94,6 +94,9 @@ localparam cvw_t P = '{
+   PWM_SUPPORTED :        PWM_SUPPORTED,
+   PWM_BASE :        PWM_BASE,
+   PWM_RANGE :        PWM_RANGE,
++  ACC_SUPPORTED :        ACC_SUPPORTED,
++  ACC_BASE :        ACC_BASE,
++  ACC_RANGE :        ACC_RANGE,
+   GPIO_LOOPBACK_TEST :        GPIO_LOOPBACK_TEST,
+   SPI_LOOPBACK_TEST :        SPI_LOOPBACK_TEST,
+   UART_PRESCALE :        UART_PRESCALE,
+@@ -105,6 +108,7 @@ localparam cvw_t P = '{
+   PLIC_SPI_ID :        PLIC_SPI_ID,
+   PLIC_SDC_ID :        PLIC_SDC_ID,
+   PLIC_PWM_ID :        PLIC_PWM_ID,
++  PLIC_ACC_ID :        PLIC_ACC_ID,
+   BPRED_SUPPORTED :        BPRED_SUPPORTED,
+   BPRED_TYPE :        BPRED_TYPE,
+   BPRED_SIZE :        BPRED_SIZE,
+diff --git a/src/acc/acc_ahb_arb.sv b/src/acc/acc_ahb_arb.sv
+new file mode 100644
+index 0000000..ca797a3
+--- /dev/null
++++ b/src/acc/acc_ahb_arb.sv
+@@ -0,0 +1,85 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_ahb_arb - two-master AHB-Lite arbiter for the Wally SoC: M0 = Wally core (EBU),
++// M1 = accelerator DMA. The arbitrated bus drives the uncore (and the external memory port).
++//
++// The grant moves only on a cycle where the bus is ready and the granted master is presenting
++// IDLE, so no transfer (or burst) is ever split and a master never has a data phase in flight
++// while it is not granted. A master that is not granted sees HREADY low, which holds its
++// address phase until it is granted (standard AHB-Lite behaviour: address held while HREADY is
++// low). The bus parks on the core. The DMA inserts an IDLE after every beat, so the core
++// regains the bus between DMA beats; the core releases the bus whenever it presents IDLE.
++// ---------------------------------------------------------------------------------------------
++module acc_ahb_arb #(
++  parameter integer AW = 32,
++  parameter integer DW = 64
++) (
++  input  wire            HCLK,
++  input  wire            HRESETn,
++  // M0: core
++  input  wire [AW-1:0]   m0_haddr,
++  input  wire [1:0]      m0_htrans,
++  input  wire            m0_hwrite,
++  input  wire [2:0]      m0_hsize,
++  input  wire [2:0]      m0_hburst,
++  input  wire [3:0]      m0_hprot,
++  input  wire            m0_hmastlock,
++  input  wire [DW-1:0]   m0_hwdata,
++  input  wire [DW/8-1:0] m0_hwstrb,
++  output wire            m0_hready,
++  // M1: accelerator DMA
++  input  wire [AW-1:0]   m1_haddr,
++  input  wire [1:0]      m1_htrans,
++  input  wire            m1_hwrite,
++  input  wire [2:0]      m1_hsize,
++  input  wire [2:0]      m1_hburst,
++  input  wire [3:0]      m1_hprot,
++  input  wire            m1_hmastlock,
++  input  wire [DW-1:0]   m1_hwdata,
++  input  wire [DW/8-1:0] m1_hwstrb,
++  output wire            m1_hready,
++  // to the uncore
++  output wire [AW-1:0]   s_haddr,
++  output wire [1:0]      s_htrans,
++  output wire            s_hwrite,
++  output wire [2:0]      s_hsize,
++  output wire [2:0]      s_hburst,
++  output wire [3:0]      s_hprot,
++  output wire            s_hmastlock,
++  output wire [DW-1:0]   s_hwdata,
++  output wire [DW/8-1:0] s_hwstrb,
++  input  wire            s_hready,
++  // HRDATA / HRESP go straight from the uncore to both masters (only the data-phase owner looks)
++  output wire            grant_m1     // for debug / performance counters
++);
++  reg g;      // address-phase owner
++  reg d;      // data-phase owner
++
++  wire g_idle = (g ? m1_htrans : m0_htrans) == 2'b00;
++  wire m0_req = m0_htrans[1];
++  wire m1_req = m1_htrans[1];
++
++  always @(posedge HCLK or negedge HRESETn) begin
++    if (!HRESETn) begin
++      g <= 1'b0;
++      d <= 1'b0;
++    end else if (s_hready) begin
++      d <= g;
++      if (g_idle) g <= g ? 1'b0 : m1_req;          // hand over, or park on the core
++    end
++  end
++
++  assign s_haddr     = g ? m1_haddr     : m0_haddr;
++  assign s_htrans    = g ? m1_htrans    : m0_htrans;
++  assign s_hwrite    = g ? m1_hwrite    : m0_hwrite;
++  assign s_hsize     = g ? m1_hsize     : m0_hsize;
++  assign s_hburst    = g ? m1_hburst    : m0_hburst;
++  assign s_hprot     = g ? m1_hprot     : m0_hprot;
++  assign s_hmastlock = g ? m1_hmastlock : m0_hmastlock;
++  assign s_hwdata    = d ? m1_hwdata    : m0_hwdata;
++  assign s_hwstrb    = d ? m1_hwstrb    : m0_hwstrb;
++
++  assign m0_hready = s_hready && !g;
++  assign m1_hready = s_hready &&  g;
++  assign grant_m1  = g;
++endmodule
+diff --git a/src/acc/acc_desc_rom.sv b/src/acc/acc_desc_rom.sv
+new file mode 100644
+index 0000000..cfd36ba
+--- /dev/null
++++ b/src/acc/acc_desc_rom.sv
+@@ -0,0 +1,125 @@
++/* verilator lint_off WIDTH */
++// Generated by acc_convert.py --emit-rtl: layer descriptor ROM.
++module acc_desc_rom (
++  input  wire [5:0]  idx,
++  output reg         op_type,   // 0 conv, 1 pool
++  output reg  [1:0]  mode,      // 0 int8 act + GELU LUT, 1 int16 embedding, 2 logits
++  output reg  [1:0]  src,       // 0 IN, 1 A, 2 B
++  output reg  [1:0]  dst,
++  output reg  [15:0] src_base,
++  output reg  [15:0] dst_base,
++  output reg  [9:0]  cin,
++  output reg  [9:0]  cout,
++  output reg  [3:0]  k,
++  output reg  [1:0]  stride,
++  output reg  [3:0]  pad,
++  output reg  [15:0] lin,
++  output reg  [15:0] lout,
++  output reg  [17:0] wbase,
++  output reg  [13:0] pbase,
++  output reg  [13:0] lutbase,
++  output reg  [1:0]  slot,
++  output reg  [23:0] pool_r
++);
++  always @(*) begin
++    {op_type,mode,src,dst,src_base,dst_base,cin,cout,k,stride,pad,lin,lout,wbase,pbase,lutbase,slot,pool_r} = 0;
++    case (idx)
++      6'd0: begin // eeg.conv0
++        op_type=0; mode=0; src=0; dst=1; src_base=0; dst_base=0;
++        cin=7; cout=16; k=7; stride=2; pad=3; lin=1250; lout=625;
++        wbase=0; pbase=0; lutbase=0; slot=0; pool_r=0;
++      end
++      6'd1: begin // eeg.conv1
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=16; cout=32; k=5; stride=2; pad=2; lin=625; lout=313;
++        wbase=98; pbase=16; lutbase=256; slot=0; pool_r=0;
++      end
++      6'd2: begin // eeg.conv2
++        op_type=0; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=32; cout=48; k=5; stride=2; pad=2; lin=313; lout=157;
++        wbase=418; pbase=48; lutbase=512; slot=0; pool_r=0;
++      end
++      6'd3: begin // eeg.conv3
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=48; cout=64; k=3; stride=2; pad=1; lin=157; lout=79;
++        wbase=1378; pbase=96; lutbase=768; slot=0; pool_r=0;
++      end
++      6'd4: begin // eeg.pool
++        op_type=1; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=64; cout=64; k=1; stride=1; pad=0; lin=79; lout=1;
++        wbase=0; pbase=0; lutbase=0; slot=0; pool_r=212370;
++      end
++      6'd5: begin // eeg.proj
++        op_type=0; mode=1; src=1; dst=1; src_base=0; dst_base=0;
++        cin=128; cout=64; k=1; stride=1; pad=0; lin=1; lout=1;
++        wbase=2530; pbase=160; lutbase=0; slot=0; pool_r=0;
++      end
++      6'd6: begin // ecg.conv0
++        op_type=0; mode=0; src=0; dst=1; src_base=8750; dst_base=0;
++        cin=1; cout=16; k=7; stride=2; pad=3; lin=1280; lout=640;
++        wbase=3554; pbase=224; lutbase=1024; slot=1; pool_r=0;
++      end
++      6'd7: begin // ecg.conv1
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=16; cout=32; k=5; stride=2; pad=2; lin=640; lout=320;
++        wbase=3568; pbase=240; lutbase=1280; slot=1; pool_r=0;
++      end
++      6'd8: begin // ecg.conv2
++        op_type=0; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=32; cout=48; k=5; stride=2; pad=2; lin=320; lout=160;
++        wbase=3888; pbase=272; lutbase=1536; slot=1; pool_r=0;
++      end
++      6'd9: begin // ecg.conv3
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=48; cout=64; k=3; stride=2; pad=1; lin=160; lout=80;
++        wbase=4848; pbase=320; lutbase=1792; slot=1; pool_r=0;
++      end
++      6'd10: begin // ecg.pool
++        op_type=1; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=64; cout=64; k=1; stride=1; pad=0; lin=80; lout=1;
++        wbase=0; pbase=0; lutbase=0; slot=1; pool_r=209715;
++      end
++      6'd11: begin // ecg.proj
++        op_type=0; mode=1; src=1; dst=1; src_base=0; dst_base=0;
++        cin=128; cout=64; k=1; stride=1; pad=0; lin=1; lout=1;
++        wbase=6000; pbase=384; lutbase=0; slot=1; pool_r=0;
++      end
++      6'd12: begin // ppg.conv0
++        op_type=0; mode=0; src=0; dst=1; src_base=10030; dst_base=0;
++        cin=1; cout=16; k=7; stride=2; pad=3; lin=640; lout=320;
++        wbase=7024; pbase=448; lutbase=2048; slot=2; pool_r=0;
++      end
++      6'd13: begin // ppg.conv1
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=16; cout=32; k=5; stride=2; pad=2; lin=320; lout=160;
++        wbase=7038; pbase=464; lutbase=2304; slot=2; pool_r=0;
++      end
++      6'd14: begin // ppg.conv2
++        op_type=0; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=32; cout=48; k=5; stride=2; pad=2; lin=160; lout=80;
++        wbase=7358; pbase=496; lutbase=2560; slot=2; pool_r=0;
++      end
++      6'd15: begin // ppg.conv3
++        op_type=0; mode=0; src=1; dst=2; src_base=0; dst_base=0;
++        cin=48; cout=64; k=3; stride=2; pad=1; lin=80; lout=40;
++        wbase=8318; pbase=544; lutbase=2816; slot=2; pool_r=0;
++      end
++      6'd16: begin // ppg.pool
++        op_type=1; mode=0; src=2; dst=1; src_base=0; dst_base=0;
++        cin=64; cout=64; k=1; stride=1; pad=0; lin=40; lout=1;
++        wbase=0; pbase=0; lutbase=0; slot=2; pool_r=419430;
++      end
++      6'd17: begin // ppg.proj
++        op_type=0; mode=1; src=1; dst=1; src_base=0; dst_base=0;
++        cin=128; cout=64; k=1; stride=1; pad=0; lin=1; lout=1;
++        wbase=9470; pbase=608; lutbase=0; slot=2; pool_r=0;
++      end
++      6'd18: begin // head
++        op_type=0; mode=2; src=2; dst=2; src_base=0; dst_base=0;
++        cin=64; cout=6; k=1; stride=1; pad=0; lin=1; lout=1;
++        wbase=10494; pbase=672; lutbase=0; slot=0; pool_r=0;
++      end
++      default: ;
++    endcase
++  end
++endmodule
+diff --git a/src/acc/acc_dma.sv b/src/acc/acc_dma.sv
+new file mode 100644
+index 0000000..8a446c4
+--- /dev/null
++++ b/src/acc/acc_dma.sv
+@@ -0,0 +1,188 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_dma - AHB-Lite bus master of the accelerator (connects to the Wally uncore bus through
++// acc_ahb_arb). Three jobs:
++//   LOAD   system memory -> one internal memory (weights, params, LUTs, input windows)
++//   STORE  one internal memory -> system memory (activations / buffers, debug)
++//   RESULT the 16-word result record of an inference -> system memory
++// Single transfers (HBURST = SINGLE) with an IDLE cycle between them, so the CPU always gets
++// the bus back between beats. Beats are HDW bits wide and aligned (HSIZE = log2(HDW/8));
++// result words are 32-bit (HSIZE = 2) with the matching HWSTRB lanes.
++// Little endian: byte k of a beat at address A is the byte at A + k, the same layout as the
++// C arrays in acc_weights.h.
++// ---------------------------------------------------------------------------------------------
++module acc_dma #(
++  parameter integer HDW = 32,        // AHB data width (Wally: XLEN = 32 or 64)
++  parameter integer HAW = 32         // AHB address width
++) (
++  input  wire              clk,
++  input  wire              rst_n,
++  // commands (one-cycle pulses, only while idle)
++  input  wire              go_load,
++  input  wire              go_store,
++  input  wire              go_result,
++  input  wire [HAW-1:0]    sys_addr,     // byte address in system memory (sampled with go)
++  input  wire [2:0]        sel,          // internal memory (0 W, 1 P, 2 LUT, 3 PLUT, 4 IN, 5 A, 6 B)
++  input  wire [15:0]       mem_start,    // first internal word
++  input  wire [16:0]       len,          // internal words
++  input  wire [511:0]      record,       // result record, word i = record[32*i +: 32]
++  output reg               busy,
++  output reg               done,         // pulse
++  output reg               err,          // HRESP error seen (sticky until next command)
++  // internal memory port (owned while busy)
++  output reg               m_en,
++  output reg               m_we,
++  output reg  [2:0]        m_sel,
++  output reg  [15:0]       m_addr,
++  output reg  [63:0]       m_wdata,
++  input  wire [63:0]       m_rdata,
++  // AHB-Lite master
++  output reg  [HAW-1:0]    HADDR,
++  output reg  [1:0]        HTRANS,
++  output reg               HWRITE,
++  output reg  [2:0]        HSIZE,
++  output wire [2:0]        HBURST,
++  output wire [3:0]        HPROT,
++  output wire              HMASTLOCK,
++  output reg  [HDW-1:0]    HWDATA,
++  output reg  [HDW/8-1:0]  HWSTRB,
++  input  wire [HDW-1:0]    HRDATA,
++  input  wire              HREADY,
++  input  wire              HRESP
++);
++  localparam integer BPB   = HDW / 8;               // bytes per beat
++  localparam [2:0]   BSIZE = (HDW == 64) ? 3'd3 : 3'd2;
++
++  assign HBURST    = 3'b000;     // SINGLE
++  assign HPROT     = 4'b0011;    // data, privileged, non-bufferable, non-cacheable
++  assign HMASTLOCK = 1'b0;
++
++  // bytes per internal word: W, P = 8; PLUT = 2; LUT, IN, A, B = 1
++  function [3:0] bpw_of(input [2:0] s);
++    bpw_of = (s == 3'd0 || s == 3'd1) ? 4'd8 : (s == 3'd3) ? 4'd2 : 4'd1;
++  endfunction
++
++  localparam S_IDLE = 4'd0, S_RD_A = 4'd1, S_RD_D = 4'd2, S_MWR = 4'd3, S_MRD = 4'd4,
++             S_MRD_W = 4'd5, S_WR_A = 4'd6, S_WR_D = 4'd7, S_RES_A = 4'd8, S_RES_D = 4'd9,
++             S_DONE = 4'd10;
++  reg [3:0]     st;
++  reg [HAW-1:0] addr;          // next system address
++  reg [HAW-1:0] rbase;         // result record base (sys_addr is only valid with the go pulse)
++  reg [16:0]    left;          // internal words still to move
++  reg [3:0]     bpw;           // bytes per internal word
++  reg [63:0]    buf_q;         // one chunk = max(bpw, BPB) bytes
++  reg [3:0]     nb, nbt;       // beat index / beats per chunk
++  reg [3:0]     nw, nwt;       // word index / words per chunk
++  reg [4:0]     ri;            // result word index (order 0..6, 8..15, 7: sequence word last)
++  wire [3:0]    chunk = (bpw > BPB) ? bpw : BPB;
++
++  wire [31:0]   res_word = record[32 * ri[3:0] +: 32];
++  wire [63:0]   word_mask = (bpw == 4'd8) ? 64'hffff_ffff_ffff_ffff :
++                            (bpw == 4'd2) ? 64'h0000_0000_0000_ffff : 64'h0000_0000_0000_00ff;
++
++  always @(*) begin
++    // AHB address phase is presented only in the *_A states
++    HTRANS = 2'b00;
++    HWRITE = 1'b0;
++    HSIZE  = BSIZE;
++    HADDR  = addr;
++    case (st)
++      S_RD_A:  begin HTRANS = 2'b10; end
++      S_WR_A:  begin HTRANS = 2'b10; HWRITE = 1'b1; end
++      S_RES_A: begin HTRANS = 2'b10; HWRITE = 1'b1; HSIZE = 3'd2; end
++      default: ;
++    endcase
++  end
++
++  always @(*) begin
++    m_en    = 1'b0;
++    m_we    = 1'b0;
++    m_wdata = (buf_q >> (8 * bpw * nw)) & word_mask;
++    if (st == S_MWR) begin m_en = 1'b1; m_we = 1'b1; end
++    if (st == S_MRD) begin m_en = 1'b1; end
++  end
++
++  integer i;
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      st <= S_IDLE; busy <= 1'b0; done <= 1'b0; err <= 1'b0; addr <= 0; left <= 0; bpw <= 4'd1;
++      buf_q <= 0; rbase <= 0; nb <= 0; nbt <= 0; nw <= 0; nwt <= 0; ri <= 0; m_sel <= 0; m_addr <= 0;
++      HWDATA <= 0; HWSTRB <= 0;
++    end else begin
++      done <= 1'b0;
++      case (st)
++        S_IDLE: begin
++          if (go_load || go_store) begin
++            busy <= 1'b1; err <= 1'b0;
++            addr <= sys_addr; left <= len; m_sel <= sel; m_addr <= mem_start;
++            bpw  <= bpw_of(sel);
++            nbt  <= ((bpw_of(sel) > BPB) ? bpw_of(sel) : BPB) / BPB;
++            nwt  <= ((bpw_of(sel) > BPB) ? bpw_of(sel) : BPB) / bpw_of(sel);
++            nb <= 0; nw <= 0; buf_q <= 0;
++            st <= (len == 0) ? S_DONE : go_load ? S_RD_A : S_MRD;
++          end else if (go_result) begin
++            busy <= 1'b1; err <= 1'b0; addr <= sys_addr; rbase <= sys_addr; ri <= 0;
++            st <= S_RES_A;
++          end
++        end
++        // ---------------- LOAD: beats into the chunk buffer, then words out of it
++        S_RD_A: if (HREADY) st <= S_RD_D;
++        S_RD_D: if (HREADY) begin
++          if (HRESP) begin err <= 1'b1; st <= S_DONE; end
++          else begin
++            for (i = 0; i < 8; i = i + 1)
++              if (i >= nb * BPB && i < (nb + 1) * BPB) buf_q[8*i +: 8] <= HRDATA[8*(i - nb*BPB) +: 8];
++            addr <= addr + BPB;
++            if (nb == nbt - 1) begin nb <= 0; nw <= 0; st <= S_MWR; end
++            else begin nb <= nb + 1'b1; st <= S_RD_A; end
++          end
++        end
++        S_MWR: begin
++          m_addr <= m_addr + 1'b1;
++          left   <= left - 1'b1;
++          if (left == 1) st <= S_DONE;
++          else if (nw == nwt - 1) begin nw <= 0; st <= S_RD_A; end
++          else nw <= nw + 1'b1;
++        end
++        // ---------------- STORE: words into the chunk buffer, then beats out of it
++        S_MRD: begin m_addr <= m_addr + 1'b1; st <= S_MRD_W; end
++        S_MRD_W: begin
++          for (i = 0; i < 8; i = i + 1)
++            if (i >= nw * bpw && i < (nw + 1) * bpw) buf_q[8*i +: 8] <= m_rdata[8*(i - nw*bpw) +: 8];
++          left <= left - 1'b1;
++          if (nw == nwt - 1 || left == 1) begin nw <= 0; nb <= 0; st <= S_WR_A; end
++          else begin nw <= nw + 1'b1; st <= S_MRD; end
++        end
++        S_WR_A: if (HREADY) begin
++          st     <= S_WR_D;
++          HWDATA <= buf_q[8 * BPB * nb +: HDW];
++          HWSTRB <= {(HDW/8){1'b1}};
++        end
++        S_WR_D: if (HREADY) begin
++          addr <= addr + BPB;
++          if (HRESP) begin err <= 1'b1; st <= S_DONE; end
++          else if (nb != nbt - 1) begin nb <= nb + 1'b1; st <= S_WR_A; end
++          else if (left == 0) st <= S_DONE;
++          else begin nb <= 0; buf_q <= 0; st <= S_MRD; end
++        end
++        // ---------------- RESULT record: 16 words, the sequence word (7) last
++        S_RES_A: if (HREADY) begin
++          st     <= S_RES_D;
++          HWDATA <= {(HDW/32){res_word}};
++          HWSTRB <= (HDW == 64) ? (addr[2] ? 8'hf0 : 8'h0f) : {(HDW/8){1'b1}};
++        end
++        S_RES_D: if (HREADY) begin
++          if (HRESP) begin err <= 1'b1; st <= S_DONE; end
++          else if (ri == 5'd7) st <= S_DONE;
++          else begin
++            ri   <= (ri == 5'd6) ? 5'd8 : (ri == 5'd15) ? 5'd7 : ri + 1'b1;
++            addr <= rbase + 4 * ((ri == 5'd6) ? 5'd8 : (ri == 5'd15) ? 5'd7 : ri + 1'b1);
++            st   <= S_RES_A;
++          end
++        end
++        S_DONE: begin busy <= 1'b0; done <= 1'b1; st <= S_IDLE; end
++        default: st <= S_IDLE;
++      endcase
++    end
++  end
++endmodule
+diff --git a/src/acc/acc_engine.sv b/src/acc/acc_engine.sv
+new file mode 100644
+index 0000000..ab6a20e
+--- /dev/null
++++ b/src/acc/acc_engine.sv
+@@ -0,0 +1,349 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_engine - fixed-point layer engine. Runs one descriptor from acc_desc_rom:
++//
++//   CONV  out[co][t] = requant( bias[co] + sum_ci sum_k w[co][ci][k] * x[ci][t*stride+k-pad] )
++//         LANES output channels in parallel (one int8 weight word = LANES weights per cycle,
++//         one int8 activation per cycle). Zero padding skips the memory reads.
++//         mode ACT   : int8 = clamp8(requant), then GELU LUT -> int8 activation in dst memory
++//         mode EMB   : int16 = clamp16(requant) -> embedding register (fusion unit)
++//         mode LOGIT : int32 requant -> logit register
++//   POOL  dst[c] = mean_t x[c][t], dst[C+c] = max_t x[c][t]  (int8, mean by reciprocal multiply)
++//
++// Pipeline: issue (addresses) -> MAC (LANES multipliers) -> shadow registers -> drain
++// (one lane per cycle: param read, bias + multiply, round/shift/clamp, LUT, write). The drain of
++// position t overlaps the MAC of position t+1.
++// requant(v) = (v * M + 2^(sh-1)) >>> sh, with {sh, M, bias} per output channel from param mem.
++// ---------------------------------------------------------------------------------------------
++module acc_engine #(
++  parameter integer LANES = 8
++) (
++  input  wire                 clk,
++  input  wire                 rst_n,
++  input  wire                 start,
++  output reg                  done,
++  // descriptor (held stable by the controller during the op)
++  input  wire                 d_type,
++  input  wire [1:0]           d_mode,
++  input  wire [15:0]          d_src_base,
++  input  wire [15:0]          d_dst_base,
++  input  wire [9:0]           d_cin,
++  input  wire [9:0]           d_cout,
++  input  wire [3:0]           d_k,
++  input  wire [1:0]           d_stride,
++  input  wire [3:0]           d_pad,
++  input  wire [15:0]          d_lin,
++  input  wire [15:0]          d_lout,
++  input  wire [17:0]          d_wbase,
++  input  wire [13:0]          d_pbase,
++  input  wire [13:0]          d_lutbase,
++  input  wire [23:0]          d_pool_r,
++  // source activations (IN / A / B, muxed outside)
++  output reg                  src_en,
++  output reg  [15:0]          src_addr,
++  input  wire [7:0]           src_rdata,
++  // destination activations
++  output reg                  dst_we,
++  output reg  [15:0]          dst_addr,
++  output reg  [7:0]           dst_wdata,
++  // weights
++  output reg                  w_en,
++  output reg  [17:0]          w_addr,
++  input  wire [8*LANES-1:0]   w_rdata,
++  // requant params {sh[53:48], M[47:32], bias[31:0]}
++  output reg                  p_en,
++  output reg  [13:0]          p_addr,
++  input  wire [63:0]          p_rdata,
++  // GELU LUT
++  output reg                  lut_en,
++  output reg  [13:0]          lut_addr,
++  input  wire [7:0]           lut_rdata,
++  // embedding / logit results
++  output reg                  emb_we,
++  output reg  [9:0]           emb_idx,
++  output reg  signed [15:0]   emb_val,
++  output reg                  lg_we,
++  output reg  [3:0]           lg_idx,
++  output reg  signed [31:0]   lg_val,
++  // activity counter (cycles with a MAC issued)
++  output reg                  mac_cycle
++);
++  localparam CONV = 1'b0, POOL = 1'b1;
++  localparam M_ACT = 2'd0, M_EMB = 2'd1, M_LOGIT = 2'd2;
++
++  // ------------------------------------------------------------------ issue state
++  reg               run;
++  reg  [9:0]        g;          // output-channel group
++  reg  [15:0]       t;          // output position (pool: position in channel)
++  reg  [9:0]        ci;         // input channel (pool: channel)
++  reg  [3:0]        kk;
++  reg  [17:0]       waddr;
++  reg  [17:0]       gbase;
++  reg  [15:0]       xrow;       // src_base + ci*lin
++  reg  signed [17:0] tpos0;     // t*stride - pad
++  reg  signed [17:0] pos;       // tpos0 + kk
++
++  wire [9:0]  ngroups   = (d_cout + LANES - 1) / LANES;
++  wire        last_k    = (kk == d_k - 1);
++  wire        last_ci   = (ci == d_cin - 1);
++  wire        last_t    = (t == d_lout - 1);
++  wire        last_g    = (g == ngroups - 1);
++  wire        pos_last  = last_k && last_ci;                 // last MAC of an output position
++  wire        xv        = (pos >= 0) && (pos < $signed({2'b0, d_lin}));
++
++  // MAC stage (s1)
++  reg               s1_v, s1_xv, s1_last, s1_first;
++  reg  [9:0]        s1_g;
++  reg  [15:0]       s1_t;
++  reg  [9:0]        s1_c;
++
++  // shadow + drain
++  reg  signed [31:0] acc    [0:LANES-1];
++  reg  signed [31:0] shadow [0:LANES-1];
++  reg               dr_busy;
++  reg  [3:0]        dr_lane;
++  reg  [9:0]        dr_g;
++  reg  [15:0]       dr_t;
++  wire [9:0]        dr_co    = dr_g * LANES + dr_lane;
++  wire              dr_lastl = (dr_lane == LANES - 1) || (dr_co == d_cout - 1);
++
++  // conv issue stalls on the last MAC of a position while the shadow registers are still in use
++  wire stall = (d_type == CONV) && pos_last && (dr_busy || (s1_v && s1_last));
++  // pool: two result writes per channel, the channel is >= 3 samples long, never stalls
++  wire issue = run && !stall;
++
++  // drain pipeline
++  reg               d1_v, d2_v, d3_v;
++  reg  signed [31:0] d1_acc;
++  reg  [9:0]        d1_co, d2_co, d3_co;
++  reg  [15:0]       d1_t, d2_t, d3_t;
++  reg  signed [53:0] d2_prod;
++  reg  [5:0]        d2_sh;
++
++  // pool result
++  reg  signed [23:0] psum;
++  reg  signed [7:0]  pmax;
++  reg  signed [23:0] cap_sum;
++  reg  signed [7:0]  cap_max;
++  reg  [9:0]        cap_c;
++  reg  [1:0]        pw;          // pending pool writes: 2 = mean next, 1 = max next
++
++  integer l;
++
++  // ------------------------------------------------------------------ issue
++  always @(*) begin
++    src_en   = 1'b0;
++    src_addr = 16'd0;
++    w_en     = 1'b0;
++    w_addr   = waddr;
++    mac_cycle = 1'b0;
++    if (issue) begin
++      if (d_type == CONV) begin
++        src_en    = xv;
++        src_addr  = xrow + pos[15:0];
++        w_en      = xv;
++        mac_cycle = xv;
++      end else begin
++        src_en   = 1'b1;
++        src_addr = xrow + t;
++      end
++    end
++  end
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      run <= 1'b0; g <= 0; t <= 0; ci <= 0; kk <= 0; waddr <= 0; gbase <= 0; xrow <= 0;
++      tpos0 <= 0; pos <= 0;
++      s1_v <= 1'b0; s1_xv <= 1'b0; s1_last <= 1'b0; s1_first <= 1'b0;
++      s1_g <= 0; s1_t <= 0; s1_c <= 0;
++    end else begin
++      s1_v <= 1'b0;
++      if (start) begin
++        run   <= 1'b1;
++        g     <= 0; t <= 0; ci <= 0; kk <= 0;
++        waddr <= d_wbase; gbase <= d_wbase;
++        xrow  <= d_src_base;
++        tpos0 <= -$signed({14'd0, d_pad});
++        pos   <= -$signed({14'd0, d_pad});
++      end else if (issue) begin
++        s1_v     <= 1'b1;
++        s1_g     <= g;
++        s1_t     <= t;
++        s1_c     <= ci;
++        if (d_type == CONV) begin
++          s1_xv   <= xv;
++          s1_last <= pos_last;
++          if (!last_k) begin
++            kk <= kk + 1'b1; pos <= pos + 1; waddr <= waddr + 1'b1;
++          end else if (!last_ci) begin
++            kk <= 0; ci <= ci + 1'b1; xrow <= xrow + d_lin; pos <= tpos0; waddr <= waddr + 1'b1;
++          end else begin
++            kk <= 0; ci <= 0; xrow <= d_src_base;
++            if (!last_t) begin
++              t     <= t + 1'b1;
++              tpos0 <= tpos0 + d_stride;
++              pos   <= tpos0 + d_stride;
++              waddr <= gbase;
++            end else begin
++              t     <= 0;
++              tpos0 <= -$signed({14'd0, d_pad});
++              pos   <= -$signed({14'd0, d_pad});
++              g     <= g + 1'b1;
++              gbase <= waddr + 1'b1;
++              waddr <= waddr + 1'b1;
++              if (last_g) run <= 1'b0;
++            end
++          end
++        end else begin
++          // POOL: channel ci, sample t (lin samples per channel, stored contiguously)
++          s1_xv    <= 1'b1;
++          s1_first <= (t == 0);
++          s1_last  <= (t == d_lin - 1);
++          if (t != d_lin - 1) t <= t + 1'b1;
++          else begin
++            t    <= 0;
++            xrow <= xrow + d_lin;
++            ci   <= ci + 1'b1;
++            if (ci == d_cin - 1) run <= 1'b0;
++          end
++        end
++      end
++    end
++  end
++
++  // ------------------------------------------------------------------ MAC + shadow capture
++  wire signed [7:0] xin = s1_xv ? $signed(src_rdata) : 8'sd0;
++  reg  signed [31:0] accn [0:LANES-1];
++  always @(*)
++    for (l = 0; l < LANES; l = l + 1)
++      accn[l] = s1_xv ? acc[l] + $signed(w_rdata[8*l +: 8]) * xin : acc[l];
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      for (l = 0; l < LANES; l = l + 1) begin acc[l] <= 0; shadow[l] <= 0; end
++      dr_busy <= 1'b0; dr_lane <= 0; dr_g <= 0; dr_t <= 0;
++      d1_v <= 1'b0; d1_acc <= 0; d1_co <= 0; d1_t <= 0;
++    end else begin
++      d1_v <= 1'b0;
++      if (start)
++        for (l = 0; l < LANES; l = l + 1) acc[l] <= 0;
++      if (s1_v && d_type == CONV) begin
++        if (s1_last) begin
++          for (l = 0; l < LANES; l = l + 1) begin shadow[l] <= accn[l]; acc[l] <= 0; end
++          dr_busy <= 1'b1; dr_lane <= 0; dr_g <= s1_g; dr_t <= s1_t;
++        end else if (s1_xv)
++          for (l = 0; l < LANES; l = l + 1) acc[l] <= accn[l];
++      end
++      // drain stage 0: pick one lane, read its params
++      if (dr_busy) begin
++        d1_v    <= 1'b1;
++        d1_acc  <= shadow[dr_lane];
++        d1_co   <= dr_co;
++        d1_t    <= dr_t;
++        dr_lane <= dr_lane + 1'b1;
++        if (dr_lastl) dr_busy <= 1'b0;
++      end
++    end
++  end
++
++  always @(*) begin
++    p_en   = dr_busy;
++    p_addr = d_pbase + dr_co;
++  end
++
++  // drain stage 1: bias add and multiply
++  wire signed [35:0] d1_sum = $signed({{4{d1_acc[31]}}, d1_acc}) + $signed({{4{p_rdata[31]}}, p_rdata[31:0]});
++  wire signed [17:0] d1_m   = $signed({2'b00, p_rdata[47:32]});
++  // drain stage 2: round, shift, clamp
++  wire signed [53:0] d2_rnd = (d2_sh == 6'd0) ? 54'sd0 : ($signed(54'sd1) <<< (d2_sh - 1'b1));
++  wire signed [53:0] d2_r   = (d2_prod + d2_rnd) >>> d2_sh;
++  wire signed [7:0]  d2_q8  = (d2_r > 127) ? 8'sd127 : (d2_r < -128) ? -8'sd128 : d2_r[7:0];
++  wire signed [15:0] d2_q16 = (d2_r > 32767) ? 16'sh7fff : (d2_r < -32768) ? -16'sh8000 : d2_r[15:0];
++  wire signed [31:0] d2_q32 = (d2_r > 54'sh7fffffff) ? 32'sh7fffffff :
++                              (d2_r < -54'sh80000000) ? -32'sh80000000 : d2_r[31:0];
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      d2_v <= 1'b0; d2_prod <= 0; d2_sh <= 0; d2_co <= 0; d2_t <= 0;
++      d3_v <= 1'b0; d3_co <= 0; d3_t <= 0;
++    end else begin
++      d2_v    <= d1_v;
++      d3_v    <= d2_v && (d_mode == M_ACT);
++      if (d1_v) begin
++        d2_prod <= d1_sum * d1_m;
++        d2_sh   <= p_rdata[53:48];
++        d2_co   <= d1_co;
++        d2_t    <= d1_t;
++      end
++      if (d2_v) begin
++        d3_co <= d2_co;
++        d3_t  <= d2_t;
++      end
++    end
++  end
++
++  always @(*) begin
++    lut_en   = d2_v && (d_mode == M_ACT);
++    lut_addr = d_lutbase + {6'd0, ~d2_q8[7], d2_q8[6:0]};
++    emb_we   = d2_v && (d_mode == M_EMB);
++    emb_idx  = d2_co;
++    emb_val  = d2_q16;
++    lg_we    = d2_v && (d_mode == M_LOGIT);
++    lg_idx   = d2_co[3:0];
++    lg_val   = d2_q32;
++  end
++
++  // ------------------------------------------------------------------ pooling
++  wire signed [7:0]  px    = $signed(src_rdata);
++  wire signed [23:0] psumn = (s1_first ? 24'sd0 : psum) + px;
++  wire signed [7:0]  pmaxn = (s1_first || px > pmax) ? px : pmax;
++  wire signed [48:0] pmul  = cap_sum * $signed({1'b0, d_pool_r}) + (49'sd1 <<< 23);
++  wire signed [48:0] pmean = pmul >>> 24;
++  wire signed [7:0]  pmean8 = (pmean > 127) ? 8'sd127 : (pmean < -128) ? -8'sd128 : pmean[7:0];
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      psum <= 0; pmax <= 0; cap_sum <= 0; cap_max <= 0; cap_c <= 0; pw <= 0;
++    end else begin
++      if (start) pw <= 0;
++      if (s1_v && d_type == POOL) begin
++        psum <= psumn;
++        pmax <= pmaxn;
++        if (s1_last) begin
++          cap_sum <= psumn; cap_max <= pmaxn; cap_c <= s1_c; pw <= 2'd2;
++        end
++      end
++      if (pw != 0 && !(s1_v && d_type == POOL && s1_last)) pw <= pw - 1'b1;
++    end
++  end
++
++  // ------------------------------------------------------------------ destination writes
++  always @(*) begin
++    dst_we    = 1'b0;
++    dst_addr  = 16'd0;
++    dst_wdata = 8'd0;
++    if (d_type == POOL) begin
++      if (pw == 2'd2) begin
++        dst_we = 1'b1; dst_addr = d_dst_base + cap_c;          dst_wdata = pmean8;
++      end else if (pw == 2'd1) begin
++        dst_we = 1'b1; dst_addr = d_dst_base + d_cin + cap_c;  dst_wdata = cap_max;
++      end
++    end else if (d3_v) begin
++      dst_we    = 1'b1;
++      dst_addr  = d_dst_base + d3_co * d_lout + d3_t;
++      dst_wdata = lut_rdata;
++    end
++  end
++
++  // ------------------------------------------------------------------ done
++  wire idle = !run && !s1_v && !dr_busy && !d1_v && !d2_v && !d3_v && (pw == 0);
++  reg  busy;
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin busy <= 1'b0; done <= 1'b0; end
++    else begin
++      done <= 1'b0;
++      if (start) busy <= 1'b1;
++      else if (busy && idle) begin busy <= 1'b0; done <= 1'b1; end
++    end
++  end
++endmodule
+diff --git a/src/acc/acc_fusion.sv b/src/acc/acc_fusion.sv
+new file mode 100644
+index 0000000..9da0800
+--- /dev/null
++++ b/src/acc/acc_fusion.sv
+@@ -0,0 +1,149 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_fusion - adaptive fusion weight unit and fusion datapath.
++//
++// Phase W (start_w): p_m = PLUT[q_m] (= 65535 * (q_m/255)^gamma, gamma learned in training),
++//   w_m = floor(p_m * 2^16 / sum(p)), sum = 0 -> all weights 0. A modality with p_m = 0 is
++//   BYPASSED: its encoder is not run at all (selective computation).
++// Phase Z (start_z): z_c = (sum_m w_m * emb_m[c] + 2^15) >>> 16           (int16 embedding scale)
++//                    z8  = clamp8((z_c * zM + 2^(zsh-1)) >>> zsh)          -> B[c] (head input)
++// One shared multiplier and a serial divider: fusion costs ~350 cycles, nothing next to the CNN.
++// ---------------------------------------------------------------------------------------------
++module acc_fusion #(
++  parameter integer EMB = 64
++) (
++  input  wire               clk,
++  input  wire               rst_n,
++  input  wire               start_w,
++  input  wire               start_z,
++  output reg                done,
++  input  wire [23:0]        q8,          // {ppg, ecg, eeg}
++  input  wire [2:0]         present,
++  input  wire [7:0]         thresh,
++  input  wire [15:0]        zM,
++  input  wire [5:0]         zsh,
++  // fusion power table
++  output reg                plut_en,
++  output reg  [7:0]         plut_addr,
++  input  wire [15:0]        plut_rdata,
++  // embedding registers (written by the engine)
++  input  wire               emb_we,
++  input  wire [1:0]         emb_slot,
++  input  wire [9:0]         emb_idx,
++  input  wire signed [15:0] emb_val,
++  // head-input writes into activation memory B
++  output reg                b_we,
++  output reg  [15:0]        b_addr,
++  output reg  [7:0]         b_wdata,
++  // results
++  output reg  [16:0]        w0, w1, w2,
++  output wire [2:0]         bypass
++);
++  reg signed [15:0] emb [0:3*EMB-1];
++  always @(posedge clk)
++    if (emb_we) emb[emb_slot * EMB + emb_idx] <= emb_val;
++
++  localparam S_IDLE = 4'd0, S_PRD = 4'd1, S_PWAIT = 4'd2, S_DIV = 4'd3, S_DNEXT = 4'd4,
++             S_ZMUL = 4'd5, S_ZOUT = 4'd6, S_DONE = 4'd7;
++  reg [3:0]  st;
++  reg [1:0]  m;
++  reg [15:0] p [0:2];
++  reg [17:0] psum;
++  reg [31:0] dividend;
++  reg [18:0] rem;
++  reg [16:0] quo;
++  reg [5:0]  bit_i;
++  reg [9:0]  c;
++  reg signed [39:0] zacc;
++
++  assign bypass = {p[2] == 16'd0, p[1] == 16'd0, p[0] == 16'd0};
++
++  // effective quality: not present or below threshold -> 0
++  wire [7:0] qm = (m == 2'd0) ? q8[7:0] : (m == 2'd1) ? q8[15:8] : q8[23:16];
++  wire       qok = present[m] && (qm != 8'd0) && (qm >= thresh);
++
++  wire [16:0] wm = (m == 2'd0) ? w0 : (m == 2'd1) ? w1 : w2;
++  wire signed [15:0] em = emb[m * EMB + c];
++  wire signed [35:0] prod = $signed({1'b0, wm}) * em;
++  wire signed [39:0] zacc_n = zacc + (bypass[m] ? 36'sd0 : prod);
++  wire signed [39:0] z16 = (zacc + 40'sd32768) >>> 16;
++  wire signed [57:0] zp = z16 * $signed({1'b0, zM});
++  wire signed [57:0] zrnd = (zsh == 6'd0) ? 58'sd0 : ($signed(58'sd1) <<< (zsh - 1'b1));
++  wire signed [57:0] zr = (zp + zrnd) >>> zsh;
++  wire signed [7:0]  z8 = (zr > 127) ? 8'sd127 : (zr < -128) ? -8'sd128 : zr[7:0];
++
++  wire [18:0] rem_sh = {rem[17:0], dividend[31]};
++
++  always @(*) begin
++    plut_en   = (st == S_PRD) && qok;
++    plut_addr = qm;
++    b_we      = (st == S_ZOUT);
++    b_addr    = {6'd0, c};
++    b_wdata   = z8;
++  end
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      st <= S_IDLE; done <= 1'b0; m <= 0; psum <= 0; dividend <= 0; rem <= 0; quo <= 0;
++      bit_i <= 0; c <= 0; zacc <= 0; w0 <= 0; w1 <= 0; w2 <= 0;
++      p[0] <= 0; p[1] <= 0; p[2] <= 0;
++    end else begin
++      done <= 1'b0;
++      case (st)
++        S_IDLE: begin
++          if (start_w) begin m <= 0; psum <= 0; st <= S_PRD; end
++          else if (start_z) begin m <= 0; c <= 0; zacc <= 0; st <= S_ZMUL; end
++        end
++        // read PLUT[q_m] (or 0), one modality per two cycles
++        S_PRD: st <= S_PWAIT;
++        S_PWAIT: begin
++          p[m] <= qok ? plut_rdata : 16'd0;
++          psum <= psum + (qok ? plut_rdata : 16'd0);
++          if (m == 2'd2) begin
++            m <= 0; st <= S_DNEXT;
++          end else begin
++            m <= m + 1'b1; st <= S_PRD;
++          end
++        end
++        // restoring division (p_m << 16) / psum, 32 steps per modality
++        S_DNEXT: begin
++          dividend <= {p[m], 16'd0};
++          rem <= 0; quo <= 0; bit_i <= 6'd32;
++          st <= S_DIV;
++        end
++        S_DIV: begin
++          if (bit_i != 0) begin
++            dividend <= dividend << 1;
++            if (psum != 0 && rem_sh >= {1'b0, psum}) begin
++              rem <= rem_sh - {1'b0, psum}; quo <= {quo[15:0], 1'b1};
++            end else begin
++              rem <= rem_sh; quo <= {quo[15:0], 1'b0};
++            end
++            bit_i <= bit_i - 1'b1;
++          end else begin
++            case (m)
++              2'd0: w0 <= (psum == 0) ? 17'd0 : quo;
++              2'd1: w1 <= (psum == 0) ? 17'd0 : quo;
++              default: w2 <= (psum == 0) ? 17'd0 : quo;
++            endcase
++            if (m == 2'd2) st <= S_DONE;
++            else begin m <= m + 1'b1; st <= S_DNEXT; end
++          end
++        end
++        // fused embedding, one modality per cycle, then write the int8 head input
++        S_ZMUL: begin
++          zacc <= zacc_n;
++          if (m == 2'd2) st <= S_ZOUT;
++          else m <= m + 1'b1;
++        end
++        S_ZOUT: begin
++          m <= 0; zacc <= 0;
++          if (c == EMB - 1) st <= S_DONE;
++          else begin c <= c + 1'b1; st <= S_ZMUL; end
++        end
++        S_DONE: begin done <= 1'b1; st <= S_IDLE; end
++        default: st <= S_IDLE;
++      endcase
++    end
++  end
++endmodule
+diff --git a/src/acc/acc_mem.sv b/src/acc/acc_mem.sv
+new file mode 100644
+index 0000000..961eda9
+--- /dev/null
++++ b/src/acc/acc_mem.sv
+@@ -0,0 +1,103 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_mem - single-port memory of NB banks x BD words, 1-cycle read latency.
++// Each bank is one SRAM macro (ACC_USE_SRAM) or one flip-flop array. Only the addressed bank is
++// enabled, so an idle bank draws no dynamic power (CEB high on a macro, no clock enable on FFs).
++// ---------------------------------------------------------------------------------------------
++`include "acc_defines.vh"
++
++module acc_mem #(
++  parameter integer WIDTH = 8,
++  parameter integer NB    = 1,     // banks
++  parameter integer BD    = 256,   // words per bank (128..8192, one macro)
++  parameter integer AW    = 16     // address width seen by the users
++) (
++  input  wire             clk,
++  input  wire             en,
++  input  wire             we,
++  input  wire [AW-1:0]    addr,
++  input  wire [WIDTH-1:0] wdata,
++  output wire [WIDTH-1:0] rdata
++);
++  localparam integer BAW = (BD > 1) ? $clog2(BD) : 1;
++  localparam integer SW  = (NB > 1) ? $clog2(NB) : 1;
++
++  reg  [SW-1:0]  bsel;
++  reg  [AW-1:0]  boff;
++  reg  [SW-1:0]  bsel_q;
++  wire [WIDTH-1:0] bq [0:NB-1];
++  integer i;
++
++  // bank decode (NB is small; compare chain against constant bank boundaries)
++  always @(*) begin
++    bsel = {SW{1'b0}};
++    boff = addr;
++    for (i = 1; i < NB; i = i + 1)
++      if (addr >= i * BD) begin
++        bsel = i;
++        boff = addr - i * BD;
++      end
++  end
++
++  always @(posedge clk)
++    if (en && !we) bsel_q <= bsel;
++
++  assign rdata = bq[bsel_q];
++
++  genvar b;
++  generate
++    for (b = 0; b < NB; b = b + 1) begin : g_bank
++      wire ben = en && (bsel == b);
++`ifdef ACC_USE_SRAM
++      acc_sram_sp #(.DEPTH(BD), .WIDTH(WIDTH)) u_ram (
++        .clk(clk), .en(ben), .we(we), .addr(boff[BAW-1:0]), .wdata(wdata), .rdata(bq[b]));
++`else
++      acc_ff_ram #(.DEPTH(BD), .WIDTH(WIDTH)) u_ram (
++        .clk(clk), .en(ben), .we(we), .addr(boff[BAW-1:0]), .wdata(wdata), .rdata(bq[b]));
++`endif
++    end
++  endgenerate
++endmodule
++
++
++// Flip-flop memory with a registered read port (same timing as a synchronous SRAM).
++module acc_ff_ram #(
++  parameter integer DEPTH = 256,
++  parameter integer WIDTH = 8
++) (
++  input  wire                     clk,
++  input  wire                     en,
++  input  wire                     we,
++  input  wire [$clog2(DEPTH)-1:0] addr,
++  input  wire [WIDTH-1:0]         wdata,
++  output reg  [WIDTH-1:0]         rdata
++);
++  reg [WIDTH-1:0] mem [0:DEPTH-1];
++  always @(posedge clk)
++    if (en) begin
++      if (we) mem[addr] <= wdata;
++      else    rdata     <= mem[addr];
++    end
++endmodule
++
++
++// Integrated clock gate. Library cell with ACC_ICG_CELL, else latch + AND (Genus maps it).
++module acc_icg (
++  input  wire clk,
++  input  wire en,
++  input  wire te,     // scan / test enable
++  output wire gclk
++);
++`ifdef ACC_NO_CG
++  assign gclk = clk;
++`elsif ACC_ICG_CELL
++  `ACC_ICG_CELL u_icg (.CP(clk), .E(en), .TE(te), .Q(gclk));
++`else
++  reg en_l;
++  // verilator lint_off LATCH
++  always @(clk or en or te)   // intentional transparent-low latch (glitch-free gate)
++    if (!clk) en_l = en | te;
++  // verilator lint_on LATCH
++  assign gclk = clk & en_l;
++`endif
++endmodule
+diff --git a/src/acc/acc_sqi.sv b/src/acc/acc_sqi.sv
+new file mode 100644
+index 0000000..49cb2e3
+--- /dev/null
++++ b/src/acc/acc_sqi.sv
+@@ -0,0 +1,197 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_sqi - hardware signal-quality estimators (EEG 7 channels, ECG, PPG).
++//
++// The training script's SQI is a band-power ratio (Welch PSD): EEG 1-40 / 0.5-60 Hz,
++// ECG 5-25 / 0.5-60 Hz, PPG 0.5-4 / 0.3-15 Hz, clipped to [0, 1], mean over EEG channels, and 0
++// for a flat / missing sensor. In hardware the same ratio is measured in the time domain: every
++// raw sample goes through two 4th-order Butterworth band-pass filters (2 biquads each, DF-I,
++// Q2.29 coefficients, signals int16 << 8), and the output energies are accumulated:
++//      q = E_band / E_all  (clip 1, 0 if E_all = 0)   -> q8 = round(q * 255)
++// Coefficients come from acc_cfg.vh (generated from the sample rates in config.json).
++// One shared 32x32 multiplier; 26 cycles per sample. The firmware can also compute the exact
++// Welch SQI itself and select it with CTRL.Q_SRC = 0.
++//
++// Commands: clr_state (filters + energies), clr_energy (energies only: stream a pre-roll first
++// to settle the filters, then clear the energies and stream the window), compute (ratios -> q8).
++// ---------------------------------------------------------------------------------------------
++module acc_sqi (
++  input  wire        clk,
++  input  wire        rst_n,
++  input  wire        in_valid,
++  input  wire [1:0]  in_mod,      // 0 EEG, 1 ECG, 2 PPG
++  input  wire [2:0]  in_ch,       // EEG channel slot 0..6
++  input  wire signed [15:0] in_sample,
++  input  wire        clr_state,
++  input  wire        clr_energy,
++  input  wire        compute,
++  input  wire [6:0]  eeg_mask,
++  output wire        busy,
++  output reg  [23:0] q8           // {ppg, ecg, eeg}
++);
++`include "acc_cfg.vh"
++  localparam integer NCH = 9;     // 7 EEG + ECG + PPG
++  localparam integer CF  = 29;
++
++  // state per channel and filter: x1 x2 s1y1 s1y2 s2y1 s2y2
++  reg signed [31:0] sx1 [0:2*NCH-1];
++  reg signed [31:0] sx2 [0:2*NCH-1];
++  reg signed [31:0] a1  [0:2*NCH-1];
++  reg signed [31:0] a2  [0:2*NCH-1];
++  reg signed [31:0] b1  [0:2*NCH-1];
++  reg signed [31:0] b2  [0:2*NCH-1];
++  reg        [63:0] en  [0:2*NCH-1];
++  reg        [15:0] r16 [0:NCH-1];
++
++  localparam S_IDLE = 3'd0, S_MAC = 3'd1, S_FIN = 3'd2, S_EN = 3'd3,
++             S_DIV = 3'd4, S_MEAN = 3'd5, S_Q = 3'd6;
++  reg [2:0]  st;
++  reg [1:0]  mod;
++  reg [3:0]  chi;            // channel index 0..8
++  reg        f, sec;
++  reg [2:0]  i;
++  reg signed [31:0] x0, y1;
++  reg signed [67:0] acc;
++  // division
++  reg [64:0] rem;
++  reg [15:0] quo;
++  reg [4:0]  nb;
++  reg [1:0]  qsel;
++  reg [20:0] qsum;
++
++  assign busy = (st != S_IDLE);
++
++  wire [4:0] fi = {chi, 1'b0} + f;   // chi*2 + f
++  wire signed [31:0] coef = acc_sqi_coef(mod, f, sec, i);
++  reg  signed [31:0] opnd;
++  always @(*) begin
++    case ({sec, i})
++      {1'b0, 3'd0}: opnd = x0;
++      {1'b0, 3'd1}: opnd = sx1[fi];
++      {1'b0, 3'd2}: opnd = sx2[fi];
++      {1'b0, 3'd3}: opnd = a1[fi];
++      {1'b0, 3'd4}: opnd = a2[fi];
++      {1'b1, 3'd0}: opnd = y1;
++      {1'b1, 3'd1}: opnd = a1[fi];
++      {1'b1, 3'd2}: opnd = a2[fi];
++      {1'b1, 3'd3}: opnd = b1[fi];
++      default:      opnd = b2[fi];
++    endcase
++  end
++  // shared multiplier: MAC operands, or energy square, or ratio mean
++  wire signed [63:0] prod = coef * opnd;
++  wire signed [67:0] accn = (i >= 3) ? acc - prod : acc + prod;
++  wire signed [67:0] yr   = (acc + (68'sd1 <<< (CF - 1))) >>> CF;
++  wire signed [31:0] ysat = (yr > 68'sh7fffffff) ? 32'sh7fffffff :
++                            (yr < -68'sh80000000) ? -32'sh80000000 : yr[31:0];
++  wire signed [23:0] e    = b1[fi] >>> 8;          // energy uses the section-2 output
++  wire        [47:0] esq  = e * e;
++  wire        [64:0] esum = {1'b0, en[fi]} + {17'd0, esq};
++
++  // ratio for channel chi: en[2chi] (band) / en[2chi+1] (all)
++  wire [63:0] eb = en[{chi, 1'b0}];
++  wire [63:0] ea = en[{chi, 1'b1}];
++  wire [64:0] rem_sh = {rem[63:0], 1'b0};
++
++  // mean of the EEG channel ratios
++  wire [2:0]  ncnt = eeg_mask[0] + eeg_mask[1] + eeg_mask[2] + eeg_mask[3] + eeg_mask[4] +
++                     eeg_mask[5] + eeg_mask[6];
++  reg  [16:0] recip;
++  always @(*) case (qsel == 2'd0 ? ncnt : 3'd1)
++    3'd1: recip = 17'd65536; 3'd2: recip = 17'd32768; 3'd3: recip = 17'd21845;
++    3'd4: recip = 17'd16384; 3'd5: recip = 17'd13107; 3'd6: recip = 17'd10923;
++    3'd7: recip = 17'd9362;  default: recip = 17'd0;
++  endcase
++  wire [37:0] qm   = qsum * recip + 38'd32768;
++  wire [21:0] q16w = qm[37:16];
++  wire [15:0] q16  = (q16w > 22'd65535) ? 16'd65535 : q16w[15:0];
++  wire [23:0] q8w  = q16 * 8'd255 + 24'd32768;
++
++  integer k;
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      st <= S_IDLE; mod <= 0; chi <= 0; f <= 0; sec <= 0; i <= 0; x0 <= 0; y1 <= 0; acc <= 0;
++      rem <= 0; quo <= 0; nb <= 0; qsel <= 0; qsum <= 0; q8 <= 0;
++      for (k = 0; k < 2*NCH; k = k + 1) begin
++        sx1[k] <= 0; sx2[k] <= 0; a1[k] <= 0; a2[k] <= 0; b1[k] <= 0; b2[k] <= 0; en[k] <= 0;
++      end
++      for (k = 0; k < NCH; k = k + 1) r16[k] <= 0;
++    end else begin
++      case (st)
++        S_IDLE: begin
++          if (clr_state)
++            for (k = 0; k < 2*NCH; k = k + 1) begin
++              sx1[k] <= 0; sx2[k] <= 0; a1[k] <= 0; a2[k] <= 0; b1[k] <= 0; b2[k] <= 0; en[k] <= 0;
++            end
++          else if (clr_energy)
++            for (k = 0; k < 2*NCH; k = k + 1) en[k] <= 0;
++          else if (compute) begin
++            chi <= 0; st <= S_DIV; nb <= 5'd17;
++          end else if (in_valid) begin
++            mod <= in_mod;
++            chi <= (in_mod == 2'd0) ? {1'b0, in_ch} : (in_mod == 2'd1) ? 4'd7 : 4'd8;
++            x0  <= {{8{in_sample[15]}}, in_sample, 8'd0};
++            f <= 0; sec <= 0; i <= 0; acc <= 0;
++            st <= S_MAC;
++          end
++        end
++        // five products of one biquad section
++        S_MAC: begin
++          acc <= accn;
++          if (i == 3'd4) st <= S_FIN;
++          else i <= i + 1'b1;
++        end
++        S_FIN: begin
++          i <= 0; acc <= 0;
++          if (!sec) begin
++            y1 <= ysat; sec <= 1'b1; st <= S_MAC;
++          end else begin
++            // shift the histories (section 2 output now in b1)
++            sx2[fi] <= sx1[fi]; sx1[fi] <= x0;
++            a2[fi]  <= a1[fi];  a1[fi]  <= y1;
++            b2[fi]  <= b1[fi];  b1[fi]  <= ysat;
++            sec <= 1'b0;
++            st <= S_EN;
++          end
++        end
++        S_EN: begin
++          en[fi] <= esum[64] ? 64'hffff_ffff_ffff_ffff : esum[63:0];
++          if (!f) begin f <= 1'b1; st <= S_MAC; end
++          else st <= S_IDLE;
++        end
++        // q16 = Eb >= Ea ? 65535 : floor(Eb * 2^16 / Ea); 0 if Ea == 0
++        S_DIV: begin
++          if (nb == 5'd17) begin
++            rem <= {1'b0, eb}; quo <= 0; nb <= 5'd16;
++          end else if (nb != 0) begin
++            if (rem_sh >= {1'b0, ea}) begin rem <= rem_sh - {1'b0, ea}; quo <= {quo[14:0], 1'b1}; end
++            else begin rem <= rem_sh; quo <= {quo[14:0], 1'b0}; end
++            nb <= nb - 1'b1;
++          end else begin
++            r16[chi] <= (ea == 0) ? 16'd0 : (eb >= ea) ? 16'd65535 : quo;
++            if (chi == NCH - 1) begin qsel <= 0; st <= S_MEAN; end
++            else begin chi <= chi + 1'b1; nb <= 5'd17; end
++          end
++        end
++        S_MEAN: begin
++          qsum <= (qsel == 2'd0) ?
++                  ((eeg_mask[0] ? r16[0] : 0) + (eeg_mask[1] ? r16[1] : 0) + (eeg_mask[2] ? r16[2] : 0) +
++                   (eeg_mask[3] ? r16[3] : 0) + (eeg_mask[4] ? r16[4] : 0) + (eeg_mask[5] ? r16[5] : 0) +
++                   (eeg_mask[6] ? r16[6] : 0)) :
++                  (qsel == 2'd1) ? r16[7] : r16[8];
++          st <= S_Q;
++        end
++        S_Q: begin
++          case (qsel)
++            2'd0: q8[7:0]   <= (ncnt == 0) ? 8'd0 : q8w[23:16];
++            2'd1: q8[15:8]  <= q8w[23:16];
++            default: q8[23:16] <= q8w[23:16];
++          endcase
++          if (qsel == 2'd2) st <= S_IDLE;
++          else begin qsel <= qsel + 1'b1; st <= S_MEAN; end
++        end
++        default: st <= S_IDLE;
++      endcase
++    end
++  end
++endmodule
+diff --git a/src/acc/acc_sram_sp.sv b/src/acc/acc_sram_sp.sv
+new file mode 100644
+index 0000000..e1e040c
+--- /dev/null
++++ b/src/acc/acc_sram_sp.sv
+@@ -0,0 +1,34 @@
++/* verilator lint_off WIDTH */
++// acc_sram_sp - compile only for ACC_USE_SRAM builds.
++`include "acc_defines.vh"
++`ifdef ACC_USE_SRAM  // whole module: only exists in the SRAM build
++
++// Single-port SRAM: compiler macro (selected in the generated acc_sram_macros.vh) or, with
++// ACC_SRAM_BEHAV, a behavioural model for RTL simulation.
++module acc_sram_sp #(
++  parameter integer DEPTH = 256,
++  parameter integer WIDTH = 8
++) (
++  input  wire                     clk,
++  input  wire                     en,
++  input  wire                     we,
++  input  wire [$clog2(DEPTH)-1:0] addr,
++  input  wire [WIDTH-1:0]         wdata,
++  output wire [WIDTH-1:0]         rdata
++);
++`ifdef ACC_SRAM_BEHAV
++  reg [WIDTH-1:0] mem [0:DEPTH-1];
++  reg [WIDTH-1:0] q;
++  always @(posedge clk)
++    if (en) begin
++      if (we) mem[addr] <= wdata;
++      else    q         <= mem[addr];
++    end
++  assign rdata = q;
++`else
++  generate
++`include "acc_sram_macros.vh"
++  endgenerate
++`endif
++endmodule
++`endif
+diff --git a/src/acc/acc_top.sv b/src/acc/acc_top.sv
+new file mode 100644
+index 0000000..105ec7c
+--- /dev/null
++++ b/src/acc/acc_top.sv
+@@ -0,0 +1,489 @@
++/* verilator lint_off WIDTH */
++// ---------------------------------------------------------------------------------------------
++// acc_top - reliability-aware multimodal fusion accelerator
++//          (APB slave for configuration, AHB-Lite master for DMA / results, interrupt).
++//
++//   SQI estimators -> adaptive fusion weights -> selective computation (bypass of modalities
++//   with zero weight) -> per-modality fixed-point CNN encoders (one shared engine, run in turn)
++//   -> quality-weighted fusion -> classifier head -> argmax -> IRQ.
++//
++// The network shape comes from the generated acc_cfg.vh / acc_desc_rom.v (acc_convert.py); the
++// weights, requantisation parameters and look-up tables are loaded at run time through the
++// memory window (MEM_SEL / MEM_ADDR / MEM_DATA_LO / MEM_DATA_HI), so new weights need no new RTL.
++//
++// Register map (byte offsets, 32-bit registers) -- see README.md for the full description
++//   0x00 CTRL      [0] START (write 1)  [1] IRQ_EN  [2] Q_SRC (0 = Q_SW, 1 = hardware SQI)
++//   0x04 STATUS    [0] BUSY  [1] DONE (write 1 to clear)  [4:2] BYPASS  [7:5] PRESENT
++//                  [11:8] CLASS  [12] SQI_BUSY
++//   0x08 Q_SW      [7:0] EEG  [15:8] ECG  [23:16] PPG   quality 0..255 written by software
++//   0x0C Q_THRESH  [7:0]  quality below this -> modality treated as missing (0 = as trained)
++//   0x10 Q_USED    quality values used by the last run (RO)
++//   0x14 ZQ        [15:0] zM  [21:16] zsh   (from acc_weights.h, ACC_ZQ_CSR)
++//   0x18 CYCLES    cycles of the last run (RO)
++//   0x1C MACS      cycles with a MAC issued in the last run (RO)
++//   0x20/24/28     fusion weight EEG / ECG / PPG of the last run, Q16 (RO)
++//   0x2C CLASS     predicted class (RO)
++//   0x30 MEM_SEL   0 W, 1 PARAM, 2 LUT, 3 PLUT, 4 IN, 5 A, 6 B
++//   0x34 MEM_ADDR  word address, auto-increments
++//   0x38 MEM_DATA_LO  0x3C MEM_DATA_HI  (64-bit memories: LO then HI, HI commits / advances;
++//                  narrower memories: LO only)
++//   0x40 SQI_CTRL  [0] CLR_STATE [1] CLR_ENERGY [2] COMPUTE (write 1)  [14:8] EEG channel mask
++//                  (stalls while the SQI unit is busy)
++//   0x44 SQI_DATA  [15:0] raw sample  [17:16] modality  [20:18] EEG channel  (stalls if busy)
++//   0x48 SQI_Q     hardware quality {PPG, ECG, EEG} (RO)
++//   0x4C INFO      [3:0] classes [13:4] emb [17:14] lanes/4 [20:18] present
++//   0x50..0x6C     LOGIT0..7, int32 (RO)
++//   0x80 DMA_SYS   system byte address for a DMA LOAD / STORE (aligned to the bus width)
++//   0x84 DMA_LEN   internal words to move (memory = MEM_SEL, first word = MEM_ADDR)
++//   0x88 DMA_CTRL  [0] LOAD go (system -> internal)  [1] STORE go (internal -> system)
++//                  RO: [8] DMA busy  [9] bus error
++//   0x8C RES_ADDR  result record address (64 bytes, 4-byte aligned), CTRL.RES_WB
++//   0x90 IN_ADDR   input windows address (ACC_IN_N bytes, bus aligned), CTRL.AUTO_IN
++//   0x94 SEQ       inferences completed (RO); also word 7 of the result record
++// CTRL [3] RES_WB: write the result record to RES_ADDR over the AHB bus after every inference
++//      [4] AUTO_IN: at START, DMA the input windows from IN_ADDR first
++// STATUS [13] DMA_BUSY [14] DMA_ERR [15] DMA_DONE (write 1 to clear, also raises the IRQ)
++// Result record (32-bit words): 0 class, 1 {bypass[2:0], q_used[23:0]}, 2-4 fusion weights
++//      EEG/ECG/PPG, 5 cycles, 6 MAC cycles, 7 sequence number (written last), 8-15 logits 0-7
++// ---------------------------------------------------------------------------------------------
++`include "acc_defines.vh"
++
++module acc_top #(
++  parameter integer HDW = 32,       // AHB master data width (Wally AHBW = XLEN)
++  parameter integer HAW = 32        // AHB master address width (Wally PA_BITS)
++) (
++  input  wire        clk,
++  input  wire        rst_n,
++  input  wire        test_en,      // scan mode: clock gates transparent
++  // APB3 slave
++  input  wire        psel,
++  input  wire        penable,
++  input  wire        pwrite,
++  input  wire [11:0] paddr,
++  input  wire [31:0] pwdata,
++  output reg  [31:0] prdata,
++  output wire        pready,
++  output wire        pslverr,
++  output wire        irq,
++  // AHB-Lite master (DMA and result write-back) to the SoC bus arbiter
++  output wire [HAW-1:0]   m_haddr,
++  output wire [1:0]       m_htrans,
++  output wire             m_hwrite,
++  output wire [2:0]       m_hsize,
++  output wire [2:0]       m_hburst,
++  output wire [3:0]       m_hprot,
++  output wire             m_hmastlock,
++  output wire [HDW-1:0]   m_hwdata,
++  output wire [HDW/8-1:0] m_hwstrb,
++  input  wire [HDW-1:0]   m_hrdata,
++  input  wire             m_hready,
++  input  wire             m_hresp
++);
++`include "acc_cfg.vh"
++  localparam integer LANES = ACC_LANES;
++  localparam [16:0]  IN_WORDS = ACC_IN_N;
++  localparam integer WAW   = $clog2(ACC_W_NB * ACC_W_BD);
++  localparam integer PAW   = $clog2(ACC_P_NB * ACC_P_BD);
++  localparam integer LAW   = $clog2(ACC_LUT_NB * ACC_LUT_BD);
++  localparam integer IAW   = $clog2(ACC_IN_NB * ACC_IN_BD);
++  localparam integer AAW   = $clog2(ACC_A_NB * ACC_A_BD);
++  localparam integer BAW   = $clog2(ACC_B_NB * ACC_B_BD);
++
++  // ------------------------------------------------------------------ registers
++  reg        irq_en, q_src, done_flag;
++  reg [23:0] q_sw, q_used;
++  reg [7:0]  q_thresh;
++  reg [15:0] zM;
++  reg [5:0]  zsh;
++  reg [31:0] cycles, macs;
++  reg [2:0]  mem_sel;
++  reg [15:0] mem_addr;
++  reg [31:0] lo_latch, hi_latch;
++  reg [6:0]  eeg_mask;
++  reg [3:0]  cls;
++  reg signed [31:0] logit [0:7];
++  reg [2:0]  bypass_q;
++  reg        res_wb, auto_in, dma_done_flag;
++  reg [31:0] dma_sys, res_addr, in_addr, seq;
++  reg [16:0] dma_len;
++
++  // ------------------------------------------------------------------ controller
++  localparam C_IDLE = 4'd0, C_FW = 4'd1, C_FWW = 4'd2, C_MOD = 4'd3, C_OP = 4'd4, C_OPW = 4'd5,
++             C_FZ = 4'd6, C_FZW = 4'd7, C_HEAD = 4'd8, C_HEADW = 4'd9, C_ARG = 4'd10,
++             C_DMAIN = 4'd11, C_DMAINW = 4'd12, C_RES = 4'd13, C_RESW = 4'd14;
++  reg [3:0]  cst;
++  reg [1:0]  mi;
++  reg [5:0]  op;
++  reg [2:0]  opcnt;
++  reg        eng_start, fus_start_w, fus_start_z;
++  reg [3:0]  am_i;
++  reg signed [31:0] am_v;
++  wire       busy = (cst != C_IDLE);
++  // the engine / fusion unit own the memories, except while the DMA moves the inputs / result
++  wire       eng_own = busy && !(cst == C_DMAIN || cst == C_DMAINW || cst == C_RES || cst == C_RESW);
++  wire       dma_busy, dma_done, dma_err;
++  wire       mem_lock = busy || dma_busy;
++  reg        dma_go_in, dma_go_res;
++
++  wire       eng_done, fus_done;
++  wire [2:0] bypass;
++  wire [16:0] fw0, fw1, fw2;
++
++  // APB decode
++  wire apb_setup  = psel && !penable;
++  wire apb_access = psel && penable;
++  wire [9:0] ra   = paddr[11:2];
++  wire wr_ctrl    = apb_access && pwrite && (ra == 10'h00);
++  wire start_req  = wr_ctrl && pwdata[0] && !busy && !dma_busy;
++  wire sqi_busy;
++  wire sqi_wr     = apb_access && pwrite && (ra == 10'h11);
++  wire sqi_valid  = sqi_wr && !sqi_busy;
++  wire sqi_ctl_wr = apb_access && pwrite && (ra == 10'h10) && !sqi_busy;
++  wire sqi_ctl_wt = apb_access && pwrite && (ra == 10'h10) && sqi_busy;
++  wire mem_wide   = (mem_sel == 3'd0) || (mem_sel == 3'd1);
++  wire mem_lo     = (ra == 10'h0E);
++  wire mem_hi     = (ra == 10'h0F);
++  // memory port use by the bus: read issued in the setup phase, data returned in the access phase
++  wire bus_rd     = apb_setup && !pwrite && mem_lo && !mem_lock;
++  wire bus_wr     = apb_access && pwrite && !mem_lock && (mem_wide ? mem_hi : mem_lo);
++  wire bus_en     = bus_rd || bus_wr;
++  wire [63:0] bus_wdata = mem_wide ? {pwdata, lo_latch} : {32'd0, pwdata};
++  wire dma_ctl_wr = apb_access && pwrite && (ra == 10'h22) && !mem_lock;
++  wire mem_err    = apb_access && mem_lock && (mem_lo || mem_hi || (pwrite && ra == 10'h22));
++
++  assign pready  = !((sqi_wr || sqi_ctl_wt) && sqi_busy);   // SQI writes wait while it works
++  assign pslverr = mem_err;
++  assign irq     = irq_en && (done_flag || dma_done_flag);
++
++  // ------------------------------------------------------------------ clock gating
++  wire gclk_core, gclk_sqi, gclk_dma;
++  acc_icg u_icg_dma  (.clk(clk), .en(dma_busy || dma_done || dma_ctl_wr || dma_go_in || dma_go_res), .te(test_en),
++                      .gclk(gclk_dma));
++  acc_icg u_icg_core (.clk(clk), .en(busy || start_req), .te(test_en), .gclk(gclk_core));
++  acc_icg u_icg_sqi  (.clk(clk), .en(sqi_busy || sqi_valid || sqi_ctl_wr), .te(test_en),
++                      .gclk(gclk_sqi));
++
++  // ------------------------------------------------------------------ descriptor ROM
++  wire        d_type;
++  wire [1:0]  d_mode, d_src, d_dst, d_slot;
++  wire [15:0] d_src_base, d_dst_base, d_lin, d_lout;
++  wire [9:0]  d_cin, d_cout;
++  wire [3:0]  d_k, d_pad;
++  wire [1:0]  d_stride;
++  wire [17:0] d_wbase;
++  wire [13:0] d_pbase, d_lutbase;
++  wire [23:0] d_pool_r;
++  acc_desc_rom u_rom (
++    .idx(op), .op_type(d_type), .mode(d_mode), .src(d_src), .dst(d_dst), .src_base(d_src_base),
++    .dst_base(d_dst_base), .cin(d_cin), .cout(d_cout), .k(d_k), .stride(d_stride), .pad(d_pad),
++    .lin(d_lin), .lout(d_lout), .wbase(d_wbase), .pbase(d_pbase), .lutbase(d_lutbase),
++    .slot(d_slot), .pool_r(d_pool_r));
++
++  // ------------------------------------------------------------------ engine
++  wire        e_src_en, e_dst_we, e_w_en, e_p_en, e_lut_en, e_emb_we, e_lg_we, e_mac;
++  wire [15:0] e_src_addr, e_dst_addr;
++  wire [7:0]  e_dst_wdata;
++  wire [17:0] e_w_addr;
++  wire [13:0] e_p_addr, e_lut_addr;
++  wire [9:0]  e_emb_idx;
++  wire signed [15:0] e_emb_val;
++  wire [3:0]  e_lg_idx;
++  wire signed [31:0] e_lg_val;
++  wire [8*LANES-1:0] w_rdata;
++  wire [63:0] p_rdata;
++  wire [7:0]  in_rdata, a_rdata, b_rdata, lut_rdata;
++  wire [15:0] plut_rdata;
++  reg  [7:0]  e_src_rdata;
++
++  always @(*)
++    case (d_src)
++      2'd0: e_src_rdata = in_rdata;
++      2'd1: e_src_rdata = a_rdata;
++      default: e_src_rdata = b_rdata;
++    endcase
++
++  acc_engine #(.LANES(LANES)) u_engine (
++    .clk(gclk_core), .rst_n(rst_n), .start(eng_start), .done(eng_done),
++    .d_type(d_type), .d_mode(d_mode), .d_src_base(d_src_base), .d_dst_base(d_dst_base),
++    .d_cin(d_cin), .d_cout(d_cout), .d_k(d_k), .d_stride(d_stride), .d_pad(d_pad),
++    .d_lin(d_lin), .d_lout(d_lout), .d_wbase(d_wbase), .d_pbase(d_pbase),
++    .d_lutbase(d_lutbase), .d_pool_r(d_pool_r),
++    .src_en(e_src_en), .src_addr(e_src_addr), .src_rdata(e_src_rdata),
++    .dst_we(e_dst_we), .dst_addr(e_dst_addr), .dst_wdata(e_dst_wdata),
++    .w_en(e_w_en), .w_addr(e_w_addr), .w_rdata(w_rdata),
++    .p_en(e_p_en), .p_addr(e_p_addr), .p_rdata(p_rdata),
++    .lut_en(e_lut_en), .lut_addr(e_lut_addr), .lut_rdata(lut_rdata),
++    .emb_we(e_emb_we), .emb_idx(e_emb_idx), .emb_val(e_emb_val),
++    .lg_we(e_lg_we), .lg_idx(e_lg_idx), .lg_val(e_lg_val), .mac_cycle(e_mac));
++
++  // ------------------------------------------------------------------ fusion
++  wire        f_plut_en, f_b_we;
++  wire [7:0]  f_plut_addr, f_b_wdata;
++  wire [15:0] f_b_addr;
++  acc_fusion #(.EMB(ACC_EMB)) u_fusion (
++    .clk(gclk_core), .rst_n(rst_n), .start_w(fus_start_w), .start_z(fus_start_z), .done(fus_done),
++    .q8(q_used), .present(ACC_MOD_PRESENT), .thresh(q_thresh), .zM(zM), .zsh(zsh),
++    .plut_en(f_plut_en), .plut_addr(f_plut_addr), .plut_rdata(plut_rdata),
++    .emb_we(e_emb_we), .emb_slot(d_slot), .emb_idx(e_emb_idx), .emb_val(e_emb_val),
++    .b_we(f_b_we), .b_addr(f_b_addr), .b_wdata(f_b_wdata),
++    .w0(fw0), .w1(fw1), .w2(fw2), .bypass(bypass));
++
++  // ------------------------------------------------------------------ SQI
++  wire [23:0] sqi_q8;
++  acc_sqi u_sqi (
++    .clk(gclk_sqi), .rst_n(rst_n), .in_valid(sqi_valid), .in_mod(pwdata[17:16]),
++    .in_ch(pwdata[20:18]), .in_sample(pwdata[15:0]),
++    .clr_state(sqi_ctl_wr && pwdata[0]), .clr_energy(sqi_ctl_wr && pwdata[1]),
++    .compute(sqi_ctl_wr && pwdata[2]), .eeg_mask(eeg_mask), .busy(sqi_busy), .q8(sqi_q8));
++
++  // ------------------------------------------------------------------ memories + port muxes
++  // Each memory has one port: the bus owns it when idle, the engine / fusion unit when busy.
++  // An op never reads and writes the same activation memory (IN->A->B->A->B->A, fusion -> B).
++  // bus side of every memory: the APB memory window, or the DMA while it runs
++  wire        dm_en, dm_we;
++  wire [2:0]  dm_sel;
++  wire [15:0] dm_addr;
++  wire [63:0] dm_wdata;
++  wire        xb_en    = dma_busy ? dm_en    : bus_en;
++  wire        xb_we    = dma_busy ? dm_we    : bus_wr;
++  wire [2:0]  xb_sel   = dma_busy ? dm_sel   : mem_sel;
++  wire [15:0] xb_addr  = dma_busy ? dm_addr  : mem_addr;
++  wire [63:0] xb_wdata = dma_busy ? dm_wdata : bus_wdata;
++
++  wire        w_en   = eng_own ? e_w_en : (xb_en && xb_sel == 3'd0);
++  wire [WAW-1:0] w_a = eng_own ? e_w_addr[WAW-1:0] : xb_addr[WAW-1:0];
++  acc_mem #(.WIDTH(8*LANES), .NB(ACC_W_NB), .BD(ACC_W_BD), .AW(WAW)) u_wmem (
++    .clk(clk), .en(w_en), .we(!eng_own && xb_we), .addr(w_a), .wdata(xb_wdata[8*LANES-1:0]),
++    .rdata(w_rdata));
++
++  wire        p_en   = eng_own ? e_p_en : (xb_en && xb_sel == 3'd1);
++  wire [PAW-1:0] p_a = eng_own ? e_p_addr[PAW-1:0] : xb_addr[PAW-1:0];
++  acc_mem #(.WIDTH(64), .NB(ACC_P_NB), .BD(ACC_P_BD), .AW(PAW)) u_pmem (
++    .clk(clk), .en(p_en), .we(!eng_own && xb_we), .addr(p_a), .wdata(xb_wdata), .rdata(p_rdata));
++
++  wire        l_en   = eng_own ? e_lut_en : (xb_en && xb_sel == 3'd2);
++  wire [LAW-1:0] l_a = eng_own ? e_lut_addr[LAW-1:0] : xb_addr[LAW-1:0];
++  acc_mem #(.WIDTH(8), .NB(ACC_LUT_NB), .BD(ACC_LUT_BD), .AW(LAW)) u_lutmem (
++    .clk(clk), .en(l_en), .we(!eng_own && xb_we), .addr(l_a), .wdata(xb_wdata[7:0]),
++    .rdata(lut_rdata));
++
++  wire        q_en   = eng_own ? f_plut_en : (xb_en && xb_sel == 3'd3);
++  wire [7:0]  q_a    = eng_own ? f_plut_addr : xb_addr[7:0];
++  acc_mem #(.WIDTH(16), .NB(ACC_PLUT_NB), .BD(ACC_PLUT_BD), .AW(8)) u_plutmem (
++    .clk(clk), .en(q_en), .we(!eng_own && xb_we), .addr(q_a), .wdata(xb_wdata[15:0]),
++    .rdata(plut_rdata));
++
++  wire        i_en   = eng_own ? (e_src_en && d_src == 2'd0) : (xb_en && xb_sel == 3'd4);
++  wire [IAW-1:0] i_a = eng_own ? e_src_addr[IAW-1:0] : xb_addr[IAW-1:0];
++  acc_mem #(.WIDTH(8), .NB(ACC_IN_NB), .BD(ACC_IN_BD), .AW(IAW)) u_inmem (
++    .clk(clk), .en(i_en), .we(!eng_own && xb_we), .addr(i_a), .wdata(xb_wdata[7:0]),
++    .rdata(in_rdata));
++
++  wire a_rd = eng_own && e_src_en && d_src == 2'd1;
++  wire a_wr = eng_own && e_dst_we && d_dst == 2'd1;
++  wire        a_en   = eng_own ? (a_rd || a_wr) : (xb_en && xb_sel == 3'd5);
++  wire        a_we   = eng_own ? a_wr : xb_we;
++  wire [AAW-1:0] a_a = eng_own ? (a_wr ? e_dst_addr[AAW-1:0] : e_src_addr[AAW-1:0]) : xb_addr[AAW-1:0];
++  wire [7:0]  a_d    = eng_own ? e_dst_wdata : xb_wdata[7:0];
++  acc_mem #(.WIDTH(8), .NB(ACC_A_NB), .BD(ACC_A_BD), .AW(AAW)) u_amem (
++    .clk(clk), .en(a_en), .we(a_we), .addr(a_a), .wdata(a_d), .rdata(a_rdata));
++
++  wire b_rd = eng_own && e_src_en && d_src == 2'd2;
++  wire b_wr = eng_own && ((e_dst_we && d_dst == 2'd2) || f_b_we);
++  wire        b_en   = eng_own ? (b_rd || b_wr) : (xb_en && xb_sel == 3'd6);
++  wire        b_we   = eng_own ? b_wr : xb_we;
++  wire [BAW-1:0] b_a = eng_own ? (f_b_we ? f_b_addr[BAW-1:0] : b_wr ? e_dst_addr[BAW-1:0] :
++                                e_src_addr[BAW-1:0]) : xb_addr[BAW-1:0];
++  wire [7:0]  b_d    = eng_own ? (f_b_we ? f_b_wdata : e_dst_wdata) : xb_wdata[7:0];
++  acc_mem #(.WIDTH(8), .NB(ACC_B_NB), .BD(ACC_B_BD), .AW(BAW)) u_bmem (
++    .clk(clk), .en(b_en), .we(b_we), .addr(b_a), .wdata(b_d), .rdata(b_rdata));
++
++  // bus read data of the selected memory (valid in the access phase)
++  reg [63:0] bus_rdata;
++  always @(*)
++    case (xb_sel)
++      3'd0: bus_rdata = {{(64-8*LANES){1'b0}}, w_rdata};
++      3'd1: bus_rdata = p_rdata;
++      3'd2: bus_rdata = {56'd0, lut_rdata};
++      3'd3: bus_rdata = {48'd0, plut_rdata};
++      3'd4: bus_rdata = {56'd0, in_rdata};
++      3'd5: bus_rdata = {56'd0, a_rdata};
++      default: bus_rdata = {56'd0, b_rdata};
++    endcase
++
++  // ------------------------------------------------------------------ DMA / AHB master
++  wire [511:0] record;
++  assign record[32*0  +: 32] = {28'd0, cls};
++  assign record[32*1  +: 32] = {5'd0, bypass_q, q_used};
++  assign record[32*2  +: 32] = {15'd0, fw0};
++  assign record[32*3  +: 32] = {15'd0, fw1};
++  assign record[32*4  +: 32] = {15'd0, fw2};
++  assign record[32*5  +: 32] = cycles;
++  assign record[32*6  +: 32] = macs;
++  assign record[32*7  +: 32] = seq;
++  genvar gi;
++  generate for (gi = 0; gi < 8; gi = gi + 1) begin : g_rec
++    assign record[32*(8+gi) +: 32] = logit[gi];
++  end endgenerate
++
++  acc_dma #(.HDW(HDW), .HAW(HAW)) u_dma (
++    .clk(gclk_dma), .rst_n(rst_n),
++    .go_load((dma_ctl_wr && pwdata[0]) || dma_go_in), .go_store(dma_ctl_wr && pwdata[1] && !pwdata[0]),
++    .go_result(dma_go_res),
++    .sys_addr(dma_go_in ? in_addr[HAW-1:0] : dma_go_res ? res_addr[HAW-1:0] : dma_sys[HAW-1:0]),
++    .sel(dma_go_in ? 3'd4 : mem_sel), .mem_start(dma_go_in ? 16'd0 : mem_addr),
++    .len(dma_go_in ? IN_WORDS : dma_len), .record(record),
++    .busy(dma_busy), .done(dma_done), .err(dma_err),
++    .m_en(dm_en), .m_we(dm_we), .m_sel(dm_sel), .m_addr(dm_addr), .m_wdata(dm_wdata),
++    .m_rdata(bus_rdata),
++    .HADDR(m_haddr), .HTRANS(m_htrans), .HWRITE(m_hwrite), .HSIZE(m_hsize), .HBURST(m_hburst),
++    .HPROT(m_hprot), .HMASTLOCK(m_hmastlock), .HWDATA(m_hwdata), .HWSTRB(m_hwstrb),
++    .HRDATA(m_hrdata), .HREADY(m_hready), .HRESP(m_hresp));
++
++  // ------------------------------------------------------------------ controller FSM
++  wire run_m = ACC_MOD_PRESENT[mi] && !bypass[mi];
++  wire [5:0] op_start = (mi == 2'd0) ? ACC_OPS_EEG : (mi == 2'd1) ? ACC_OPS_ECG : ACC_OPS_PPG;
++  integer j;
++
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      cst <= C_IDLE; mi <= 0; op <= 0; opcnt <= 0;
++      eng_start <= 1'b0; fus_start_w <= 1'b0; fus_start_z <= 1'b0;
++      dma_go_in <= 1'b0; dma_go_res <= 1'b0; seq <= 0;
++      cycles <= 0; macs <= 0; cls <= 0; am_i <= 0; am_v <= 0; bypass_q <= 0;
++      for (j = 0; j < 8; j = j + 1) logit[j] <= 0;
++    end else begin
++      eng_start <= 1'b0; fus_start_w <= 1'b0; fus_start_z <= 1'b0;
++      dma_go_in <= 1'b0; dma_go_res <= 1'b0;
++      if (busy) cycles <= cycles + 1'b1;
++      if (busy && e_mac) macs <= macs + 1'b1;
++      if (e_lg_we) logit[e_lg_idx[2:0]] <= e_lg_val;
++      case (cst)
++        C_IDLE: if (start_req) begin
++          cycles <= 0; macs <= 0;
++          if (pwdata[4]) begin dma_go_in <= 1'b1; cst <= C_DMAINW; end   // AUTO_IN of this write
++          else cst <= C_FW;
++        end
++        C_DMAINW: if (dma_done) cst <= dma_err ? C_IDLE : C_FW;
++        C_FW:  begin fus_start_w <= 1'b1; cst <= C_FWW; end
++        C_FWW: if (fus_done) begin mi <= 0; bypass_q <= bypass; cst <= C_MOD; end
++        C_MOD: begin
++          if (mi == 2'd3) cst <= C_FZ;
++          else if (run_m) begin op <= op_start; opcnt <= 0; cst <= C_OP; end
++          else mi <= mi + 1'b1;
++        end
++        C_OP:  begin eng_start <= 1'b1; cst <= C_OPW; end
++        C_OPW: if (eng_done) begin
++          if (opcnt == 3'd5) begin mi <= mi + 1'b1; cst <= C_MOD; end
++          else begin op <= op + 1'b1; opcnt <= opcnt + 1'b1; cst <= C_OP; end
++        end
++        C_FZ:  begin fus_start_z <= 1'b1; cst <= C_FZW; end
++        C_FZW: if (fus_done) begin op <= ACC_HEAD_OP; cst <= C_HEAD; end
++        C_HEAD:  begin eng_start <= 1'b1; cst <= C_HEADW; end
++        C_HEADW: if (eng_done) begin am_i <= 1; am_v <= logit[0]; cls <= 0; cst <= C_ARG; end
++        // argmax, first maximum wins (as numpy / torch)
++        C_ARG: begin
++          if (am_i == ACC_NCLS) begin
++            seq <= seq + 1'b1;
++            if (res_wb) begin dma_go_res <= 1'b1; cst <= C_RESW; end
++            else cst <= C_IDLE;
++          end
++          else begin
++            if (logit[am_i[2:0]] > am_v) begin am_v <= logit[am_i[2:0]]; cls <= am_i; end
++            am_i <= am_i + 1'b1;
++          end
++        end
++        C_RESW: if (dma_done) cst <= C_IDLE;
++        default: cst <= C_IDLE;
++      endcase
++    end
++  end
++
++  // ------------------------------------------------------------------ APB registers
++  always @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      irq_en <= 1'b0; q_src <= 1'b0; done_flag <= 1'b0; q_sw <= 24'hffffff; q_used <= 0;
++      q_thresh <= 0; zM <= 16'd32768; zsh <= 6'd8; mem_sel <= 0; mem_addr <= 0;
++      lo_latch <= 0; hi_latch <= 0; eeg_mask <= 7'h7f;
++      res_wb <= 1'b0; auto_in <= 1'b0; dma_done_flag <= 1'b0;
++      dma_sys <= 0; res_addr <= 0; in_addr <= 0; dma_len <= 0;
++    end else begin
++      if ((cst == C_ARG && am_i == ACC_NCLS && !res_wb) || (cst == C_RESW && dma_done) ||
++          (cst == C_DMAINW && dma_done && dma_err)) done_flag <= 1'b1;
++      if (dma_done && !busy) dma_done_flag <= 1'b1;
++      if (start_req) begin
++        q_used <= pwdata[2] ? sqi_q8 : q_sw;   // Q_SRC of this same write
++        done_flag <= 1'b0;
++      end
++      if (apb_access && pwrite) begin
++        case (ra)
++          10'h00: begin irq_en <= pwdata[1]; q_src <= pwdata[2]; res_wb <= pwdata[3]; auto_in <= pwdata[4]; end
++          10'h01: begin if (pwdata[1]) done_flag <= 1'b0; if (pwdata[15]) dma_done_flag <= 1'b0; end
++          10'h20: dma_sys <= pwdata;
++          10'h21: dma_len <= pwdata[16:0];
++          10'h23: res_addr <= pwdata;
++          10'h24: in_addr <= pwdata;
++          10'h02: q_sw <= pwdata[23:0];
++          10'h03: q_thresh <= pwdata[7:0];
++          10'h05: begin zM <= pwdata[15:0]; zsh <= pwdata[21:16]; end
++          10'h0C: mem_sel <= pwdata[2:0];
++          10'h0D: mem_addr <= pwdata[15:0];
++          10'h0E: if (!mem_lock) begin
++                    lo_latch <= pwdata;
++                    if (!mem_wide) mem_addr <= mem_addr + 1'b1;
++                  end
++          10'h0F: if (!mem_lock && mem_wide) mem_addr <= mem_addr + 1'b1;
++          10'h10: if (!sqi_busy) eeg_mask <= pwdata[14:8];
++          default: ;
++        endcase
++      end
++      if (apb_access && !pwrite && !mem_lock) begin
++        if (mem_lo) begin
++          hi_latch <= bus_rdata[63:32];
++          if (!mem_wide) mem_addr <= mem_addr + 1'b1;
++        end
++        if (mem_hi && mem_wide) mem_addr <= mem_addr + 1'b1;
++      end
++    end
++  end
++
++  always @(*) begin
++    prdata = 32'd0;
++    case (ra)
++      10'h00: prdata = {27'd0, auto_in, res_wb, q_src, irq_en, 1'b0};
++      10'h01: prdata = {16'd0, dma_done_flag, dma_err, dma_busy, sqi_busy, cls, ACC_MOD_PRESENT, bypass_q, done_flag, busy};
++      10'h02: prdata = {8'd0, q_sw};
++      10'h03: prdata = {24'd0, q_thresh};
++      10'h04: prdata = {8'd0, q_used};
++      10'h05: prdata = {10'd0, zsh, zM};
++      10'h06: prdata = cycles;
++      10'h07: prdata = macs;
++      10'h08: prdata = {15'd0, fw0};
++      10'h09: prdata = {15'd0, fw1};
++      10'h0A: prdata = {15'd0, fw2};
++      10'h0B: prdata = {28'd0, cls};
++      10'h0C: prdata = {29'd0, mem_sel};
++      10'h0D: prdata = {16'd0, mem_addr};
++      10'h0E: prdata = mem_lock ? 32'd0 : bus_rdata[31:0];
++      10'h0F: prdata = hi_latch;
++      10'h10: prdata = {17'd0, eeg_mask, 8'd0};
++      10'h12: prdata = {8'd0, sqi_q8};
++      10'h13: prdata = {11'd0, ACC_MOD_PRESENT, ACC_LANES[5:2], ACC_EMB[9:0], ACC_NCLS[3:0]};
++      10'h14: prdata = logit[0];
++      10'h15: prdata = logit[1];
++      10'h16: prdata = logit[2];
++      10'h17: prdata = logit[3];
++      10'h18: prdata = logit[4];
++      10'h19: prdata = logit[5];
++      10'h1A: prdata = logit[6];
++      10'h1B: prdata = logit[7];
++      10'h20: prdata = dma_sys;
++      10'h21: prdata = {15'd0, dma_len};
++      10'h22: prdata = {22'd0, dma_err, dma_busy, 8'd0};
++      10'h23: prdata = res_addr;
++      10'h24: prdata = in_addr;
++      10'h25: prdata = seq;
++      default: prdata = 32'd0;
++    endcase
++  end
++endmodule
+diff --git a/src/acc/acc_wally.sv b/src/acc/acc_wally.sv
+new file mode 100644
+index 0000000..fe4a520
+--- /dev/null
++++ b/src/acc/acc_wally.sv
+@@ -0,0 +1,55 @@
++///////////////////////////////////////////
++// acc_wally.sv
++//
++// Purpose: CORE-V Wally wrapper of the reliability-aware fusion accelerator (acc_top).
++//   - APB slave on slot 7 of Wally's AHB->APB bridge (registers, memory window)
++//   - AHB-Lite master (DMA of weights / inputs from memory, result record write-back),
++//     arbitrated with the core by acc_ahb_arb in wallypipelinedsoc
++//   - one PLIC source (PLIC_ACC_ID)
++// Registers are 32 bits; on RV64 the 32-bit store data is taken from PWDATA[31:0] and the read
++// data is returned on both halves, as gpio_apb and pwm_apb do.
++////////////////////////////////////////////////////////////////////////////////////////////////
++
++module acc_wally import cvw::*; #(parameter cvw_t P) (
++  input  logic                 PCLK, PRESETn,
++  input  logic                 PSEL,
++  input  logic [11:0]          PADDR,
++  input  logic [P.XLEN-1:0]    PWDATA,
++  input  logic [P.XLEN/8-1:0]  PSTRB,
++  input  logic                 PWRITE,
++  input  logic                 PENABLE,
++  output logic [P.XLEN-1:0]    PRDATA,
++  output logic                 PREADY,
++  output logic                 ACCIntr,
++  // AHB-Lite master
++  output logic [P.PA_BITS-1:0] HADDR,
++  output logic [1:0]           HTRANS,
++  output logic                 HWRITE,
++  output logic [2:0]           HSIZE, HBURST,
++  output logic [3:0]           HPROT,
++  output logic                 HMASTLOCK,
++  output logic [P.AHBW-1:0]    HWDATA,
++  output logic [P.XLEN/8-1:0]  HWSTRB,
++  input  logic [P.AHBW-1:0]    HRDATA,
++  input  logic                 HREADY,
++  input  logic                 HRESP
++);
++  logic [31:0] Dout;
++  logic        pslverr;
++
++  /* verilator lint_off UNUSEDSIGNAL */
++  logic [P.XLEN/8-1:0] unused_pstrb;
++  assign unused_pstrb = PSTRB;   // registers are written as whole words
++  /* verilator lint_on UNUSEDSIGNAL */
++
++  acc_top #(.HDW(P.AHBW), .HAW(P.PA_BITS)) acc (
++    .clk(PCLK), .rst_n(PRESETn), .test_en(1'b0),
++    .psel(PSEL), .penable(PENABLE), .pwrite(PWRITE), .paddr(PADDR), .pwdata(PWDATA[31:0]),
++    .prdata(Dout), .pready(PREADY), .pslverr(pslverr), .irq(ACCIntr),
++    .m_haddr(HADDR), .m_htrans(HTRANS), .m_hwrite(HWRITE), .m_hsize(HSIZE), .m_hburst(HBURST),
++    .m_hprot(HPROT), .m_hmastlock(HMASTLOCK), .m_hwdata(HWDATA), .m_hwstrb(HWSTRB),
++    .m_hrdata(HRDATA), .m_hready(HREADY), .m_hresp(HRESP));
++
++  if (P.XLEN == 64) assign PRDATA = {Dout, Dout};
++  else              assign PRDATA = Dout;
++endmodule
+diff --git a/src/cvw.sv b/src/cvw.sv
+index 4c4e482..8e431ea 100644
+--- a/src/cvw.sv
++++ b/src/cvw.sv
+@@ -188,6 +188,9 @@ typedef struct packed {
+   logic         PWM_SUPPORTED;
+   logic [63:0]  PWM_BASE;
+   logic [63:0]  PWM_RANGE;
++  logic         ACC_SUPPORTED;
++  logic [63:0]  ACC_BASE;
++  logic [63:0]  ACC_RANGE;
+ 
+   // Test modes
+ 
+@@ -207,6 +210,7 @@ typedef struct packed {
+   int           PLIC_SPI_ID;
+   int           PLIC_SDC_ID;
+   int           PLIC_PWM_ID;
++  int           PLIC_ACC_ID;
+ 
+   logic         BPRED_SUPPORTED;
+   bpred_type_t  BPRED_TYPE;
+diff --git a/src/mmu/adrdecs.sv b/src/mmu/adrdecs.sv
+index 21db7bd..86bd72f 100644
+--- a/src/mmu/adrdecs.sv
++++ b/src/mmu/adrdecs.sv
+@@ -20,10 +20,10 @@ module adrdecs import cvw::*; #(parameter cvw_t P) (
+   input  logic [P.PA_BITS-1:0] PhysicalAddress,
+   input  logic                 AccessRW, AccessRX, AccessRWXC,
+   input  logic [1:0]           Size,
+-  output logic [12:0]          SelRegions
++  output logic [13:0]          SelRegions
+ );
+ 
+-  logic [12:1]                 Sel;
++  logic [13:1]                 Sel;
+ 
+   // SizeMask bit i permits 2^i-byte accesses
+   localparam logic [3:0]       SIZE_B             = 4'b0001; // byte only
+@@ -46,6 +46,7 @@ module adrdecs import cvw::*; #(parameter cvw_t P) (
+   adrdec #(P.PA_BITS) sdcdec(PhysicalAddress, P.SDC_BASE[P.PA_BITS-1:0], P.SDC_RANGE[P.PA_BITS-1:0], P.SDC_SUPPORTED, AccessRW, Size, SUPPORTED_SIZE & SIZE_WD, Sel[10]);
+   adrdec #(P.PA_BITS) spidec(PhysicalAddress, P.SPI_BASE[P.PA_BITS-1:0], P.SPI_RANGE[P.PA_BITS-1:0], P.SPI_SUPPORTED, AccessRW, Size, SIZE_W, Sel[11]);
+   adrdec #(P.PA_BITS) pwmdec(PhysicalAddress, P.PWM_BASE[P.PA_BITS-1:0], P.PWM_RANGE[P.PA_BITS-1:0], P.PWM_SUPPORTED, AccessRW, Size, SIZE_W, Sel[12]);
++  adrdec #(P.PA_BITS) accdec(PhysicalAddress, P.ACC_BASE[P.PA_BITS-1:0], P.ACC_RANGE[P.PA_BITS-1:0], P.ACC_SUPPORTED, AccessRW, Size, SIZE_W, Sel[13]);  // fusion accelerator: word access only
+ 
+   assign SelRegions = {Sel, ~|Sel}; // SelRegions[0]: none of the regions are selected
+ endmodule
+diff --git a/src/mmu/pmachecker.sv b/src/mmu/pmachecker.sv
+index 6ae77b9..2d2d31d 100644
+--- a/src/mmu/pmachecker.sv
++++ b/src/mmu/pmachecker.sv
+@@ -36,7 +36,7 @@ module pmachecker import cvw::*; #(parameter cvw_t P) (
+ 
+   logic                        PMAAccessFault, PMADataAccessFault;
+   logic                        AccessRW, AccessRWXC, AccessRX;
+-  logic [12:0]                 SelRegions;
++  logic [13:0]                 SelRegions;
+   logic                        AtomicAllowed;
+   logic                        CacheableRegion, IdempotentRegion;
+   logic                        SelExtIO, SelExtMem;
+@@ -47,7 +47,7 @@ module pmachecker import cvw::*; #(parameter cvw_t P) (
+   assign AccessRX  = ReadAccessM | ExecuteAccessF; // exclusion-tag: pma-access-rx
+ 
+   // Determine which region of physical memory (if any) is being accessed
+-  // SelRegions: 0 none, 1 DTIM, 2 IROM, 3 EXT_MEM, 4 BOOTROM, 5 UNCORE_RAM, 6 CLINT, 7 GPIO, 8 UART, 9 PLIC, 10 SDC, 11 SPI, 12 PWM
++  // SelRegions: 0 none, 1 DTIM, 2 IROM, 3 EXT_MEM, 4 BOOTROM, 5 UNCORE_RAM, 6 CLINT, 7 GPIO, 8 UART, 9 PLIC, 10 SDC, 11 SPI, 12 PWM, 13 ACC
+   adrdecs #(P) adrdecs(PhysicalAddress, AccessRW, AccessRX, AccessRWXC, Size[1:0], SelRegions);
+ 
+   // Optional I/O window inside EXT_MEM (e.g. control registers of an external
+diff --git a/src/uncore/plic_apb.sv b/src/uncore/plic_apb.sv
+index 5e9a59c..be20ccd 100644
+--- a/src/uncore/plic_apb.sv
++++ b/src/uncore/plic_apb.sv
+@@ -34,6 +34,7 @@ module plic_apb import cvw::*; #(parameter cvw_t P) (
+   output logic                PREADY,
+   input  logic                UARTIntr, GPIOIntr, SPIIntr, SDCIntr,
+   input  logic [3:0]          PWMIntr,                        // one source per PWM comparator
++  input  logic                ACCIntr,                        // fusion accelerator done
+   output logic                MExtInt, SExtInt
+ );
+ 
+@@ -172,6 +173,7 @@ module plic_apb import cvw::*; #(parameter cvw_t P) (
+     // the four PWM comparators occupy a contiguous block starting at PLIC_PWM_ID
+     if (P.PLIC_PWM_ID != 0)
+       for (int i = 0; i < 4; i++) requests[P.PLIC_PWM_ID+i] = PWMIntr[i];
++    if (P.PLIC_ACC_ID != 0)  requests[P.PLIC_ACC_ID]  = ACCIntr;
+   end
+ 
+   // pending interrupt request
+diff --git a/src/uncore/uncore.sv b/src/uncore/uncore.sv
+index 0f36e24..28b6eb9 100644
+--- a/src/uncore/uncore.sv
++++ b/src/uncore/uncore.sv
+@@ -49,29 +49,39 @@ module uncore import cvw::*; #(parameter cvw_t P) (
+   output logic                 SDCCmd,
+   output logic [3:0]           SDCCS,
+   output logic                 SDCCLK,
+-  output logic [3:0]           PWMGPIO
++  output logic [3:0]           PWMGPIO,
++  // fusion accelerator AHB master (DMA, result write-back) -> acc_ahb_arb in wallypipelinedsoc
++  output logic [P.PA_BITS-1:0] AccHADDR,
++  output logic [1:0]           AccHTRANS,
++  output logic                 AccHWRITE,
++  output logic [2:0]           AccHSIZE, AccHBURST,
++  output logic [3:0]           AccHPROT,
++  output logic                 AccHMASTLOCK,
++  output logic [P.AHBW-1:0]    AccHWDATA,
++  output logic [P.XLEN/8-1:0]  AccHWSTRB,
++  input  logic                 AccHREADY
+ );
+ 
+   logic [P.XLEN-1:0]           HREADRam;
+ 
+-  logic [12:0]                 HSELRegions;
+-  logic                        HSELDTIM, HSELIROM, HSELRam, HSELCLINT, HSELPLIC, HSELGPIO, HSELUART, HSELSDC, HSELSPI, HSELPWM;
+-  logic                        HSELDTIMD, HSELIROMD, HSELEXTD, HSELRamD, HSELCLINTD, HSELPLICD, HSELGPIOD, HSELUARTD, HSELSDCD, HSELSPID, HSELPWMD;
++  logic [13:0]                 HSELRegions;
++  logic                        HSELDTIM, HSELIROM, HSELRam, HSELCLINT, HSELPLIC, HSELGPIO, HSELUART, HSELSDC, HSELSPI, HSELPWM, HSELACC;
++  logic                        HSELDTIMD, HSELIROMD, HSELEXTD, HSELRamD, HSELCLINTD, HSELPLICD, HSELGPIOD, HSELUARTD, HSELSDCD, HSELSPID, HSELPWMD, HSELACCD;
+   logic                        HRESPRam, HREADYRam;
+   logic [P.XLEN-1:0]           HREADBootRom;
+   logic                        HSELBootRom, HSELBootRomD, HRESPBootRom, HREADYBootRom;
+   logic                        HSELNone, HSELNoneD, HRESPNoPeriphErr1, HRESPNoPeriphErr2;
+-  logic                        UARTIntr, GPIOIntr, SPIIntr;
++  logic                        UARTIntr, GPIOIntr, SPIIntr, ACCIntr;
+   logic [3:0]                  PWMIntr;                     // one PLIC source per PWM comparator, as in the FU540
+ 
+   logic                        PCLK, PRESETn, PWRITE, PENABLE;
+-  logic [6:0]                  PSEL;
++  logic [7:0]                  PSEL;
+   logic [31:0]                 PADDR;
+   logic [P.XLEN-1:0]           PWDATA;
+   logic [P.XLEN/8-1:0]         PSTRB;
+   /* verilator lint_off UNDRIVEN */ // undriven in rv32e configuration
+-  logic [6:0]                  PREADY;
+-  logic [6:0][P.XLEN-1:0]      PRDATA;
++  logic [7:0]                  PREADY;
++  logic [7:0][P.XLEN-1:0]      PRDATA;
+   /* verilator lint_on UNDRIVEN */
+   logic [P.XLEN-1:0]           HREADBRIDGE;
+   logic                        HRESPBRIDGE, HREADYBRIDGE, HSELBRIDGE, HSELBRIDGED;
+@@ -84,16 +94,16 @@ module uncore import cvw::*; #(parameter cvw_t P) (
+   adrdecs #(P) adrdecs(HADDR, 1'b1, 1'b1, 1'b1, HSIZE[1:0], HSELRegions);
+ 
+   // unswizzle HSEL signals
+-  assign {HSELPWM, HSELSPI, HSELSDC, HSELPLIC, HSELUART, HSELGPIO, HSELCLINT, HSELRam, HSELBootRom, HSELEXT, HSELIROM, HSELDTIM} = HSELRegions[12:1];
++  assign {HSELACC, HSELPWM, HSELSPI, HSELSDC, HSELPLIC, HSELUART, HSELGPIO, HSELCLINT, HSELRam, HSELBootRom, HSELEXT, HSELIROM, HSELDTIM} = HSELRegions[13:1];
+   // The IROM and DTIM are inside the core, not on the bus: the default subordinate answers for their ranges
+   assign HSELNone = HSELRegions[0] | HSELIROM | HSELDTIM;
+ 
+   // AHB -> APB bridge
+-  ahbapbbridge #(P, 7) ahbapbbridge (
+-    .HCLK, .HRESETn, .HSEL({HSELPWM, HSELSDC, HSELSPI, HSELUART, HSELPLIC, HSELCLINT, HSELGPIO}), .HADDR, .HWDATA, .HWSTRB, .HWRITE, .HTRANS, .HREADY,
++  ahbapbbridge #(P, 8) ahbapbbridge (
++    .HCLK, .HRESETn, .HSEL({HSELACC, HSELPWM, HSELSDC, HSELSPI, HSELUART, HSELPLIC, HSELCLINT, HSELGPIO}), .HADDR, .HWDATA, .HWSTRB, .HWRITE, .HTRANS, .HREADY,
+     .HRDATA(HREADBRIDGE), .HRESP(HRESPBRIDGE), .HREADYOUT(HREADYBRIDGE),
+     .PCLK, .PRESETn, .PSEL, .PWRITE, .PENABLE, .PADDR, .PWDATA, .PSTRB, .PREADY, .PRDATA);
+-  assign HSELBRIDGE = HSELGPIO | HSELCLINT | HSELPLIC | HSELUART | HSELSPI | HSELSDC | HSELPWM; // if any of the bridge signals are selected
++  assign HSELBRIDGE = HSELGPIO | HSELCLINT | HSELPLIC | HSELUART | HSELSPI | HSELSDC | HSELPWM | HSELACC; // if any of the bridge signals are selected
+ 
+   // on-chip RAM
+   if (P.UNCORE_RAM_SUPPORTED) begin : ram
+@@ -119,7 +129,7 @@ module uncore import cvw::*; #(parameter cvw_t P) (
+ 
+   if (P.PLIC_SUPPORTED == 1) begin : plic
+     plic_apb #(P) plic(.PCLK, .PRESETn, .PSEL(PSEL[2]), .PADDR(PADDR[27:0]), .PWDATA, .PSTRB, .PWRITE, .PENABLE,
+-      .PRDATA(PRDATA[2]), .PREADY(PREADY[2]), .UARTIntr, .GPIOIntr, .SDCIntr, .SPIIntr, .PWMIntr, .MExtInt, .SExtInt);
++      .PRDATA(PRDATA[2]), .PREADY(PREADY[2]), .UARTIntr, .GPIOIntr, .SDCIntr, .SPIIntr, .PWMIntr, .ACCIntr, .MExtInt, .SExtInt);
+   end else begin : plic
+     assign MExtInt = 1'b0;
+     assign SExtInt = 1'b0;
+@@ -173,6 +183,19 @@ module uncore import cvw::*; #(parameter cvw_t P) (
+     assign PWMIntr = '0; assign PWMGPIO = '0;
+   end
+ 
++  // fusion accelerator: APB slave on bridge slot 7, AHB master out to the SoC arbiter
++  if (P.ACC_SUPPORTED == 1) begin : acc
++    acc_wally #(P) acc(
++      .PCLK, .PRESETn, .PSEL(PSEL[7]), .PADDR(PADDR[11:0]), .PWDATA, .PSTRB, .PWRITE, .PENABLE,
++      .PRDATA(PRDATA[7]), .PREADY(PREADY[7]), .ACCIntr,
++      .HADDR(AccHADDR), .HTRANS(AccHTRANS), .HWRITE(AccHWRITE), .HSIZE(AccHSIZE), .HBURST(AccHBURST),
++      .HPROT(AccHPROT), .HMASTLOCK(AccHMASTLOCK), .HWDATA(AccHWDATA), .HWSTRB(AccHWSTRB),
++      .HRDATA, .HREADY(AccHREADY), .HRESP);
++  end else begin : acc
++    assign ACCIntr = 1'b0;
++    assign {AccHADDR, AccHTRANS, AccHWRITE, AccHSIZE, AccHBURST, AccHPROT, AccHMASTLOCK, AccHWDATA, AccHWSTRB} = '0;
++  end
++
+   // AHB Read Multiplexer
+   assign HRDATA = ({P.XLEN{HSELRamD}} & HREADRam) |
+                   ({P.XLEN{HSELEXTD}} & HRDATAEXT) |
+@@ -201,8 +224,9 @@ module uncore import cvw::*; #(parameter cvw_t P) (
+   // takes more than 1 cycle to respond it needs to hold on to the old select until the
+   // device is ready.  Hence this register must be selectively enabled by HREADY.
+   // However on reset None must be selected.
+-  flopenl #(13) hseldelayreg(HCLK, ~HRESETn, HREADY, {HSELRegions[12:1], HSELNone}, 13'b1,
+-    {HSELPWMD, HSELSPID, HSELSDCD, HSELPLICD, HSELUARTD, HSELGPIOD, HSELCLINTD,
++  flopenl #(14) hseldelayreg(HCLK, ~HRESETn, HREADY, {HSELRegions[13:1], HSELNone}, 14'b1,
++    {HSELACCD, HSELPWMD, HSELSPID, HSELSDCD, HSELPLICD, HSELUARTD, HSELGPIOD, HSELCLINTD,
+       HSELRamD, HSELBootRomD, HSELEXTD, HSELIROMD, HSELDTIMD, HSELNoneD});
++  /* verilator lint_off UNUSEDSIGNAL */ // HSELACCD: the accelerator answers through the bridge
+   flopenr #(1) hselbridgedelayreg(HCLK, ~HRESETn, HREADY, HSELBRIDGE, HSELBRIDGED);
+ endmodule
+diff --git a/src/wally/wallypipelinedsoc.sv b/src/wally/wallypipelinedsoc.sv
+index a0291e4..baf22b7 100644
+--- a/src/wally/wallypipelinedsoc.sv
++++ b/src/wally/wallypipelinedsoc.sv
+@@ -61,6 +61,14 @@ module wallypipelinedsoc import cvw::*; #(parameter cvw_t P) (
+   logic                       MTimerInt, MSwInt; // timer and software interrupts from CLINT
+   logic [63:0]                MTIME_CLINT;       // from CLINT to CSRs
+   logic                       MExtInt, SExtInt;  // from PLIC
++  // core bus master before arbitration, accelerator DMA master
++  logic [P.PA_BITS-1:0]       CoreHADDR, AccHADDR;
++  logic [P.AHBW-1:0]          CoreHWDATA, AccHWDATA;
++  logic [P.XLEN/8-1:0]        CoreHWSTRB, AccHWSTRB;
++  logic                       CoreHWRITE, AccHWRITE, CoreHMASTLOCK, AccHMASTLOCK, CoreHREADY, AccHREADY;
++  logic [2:0]                 CoreHSIZE, AccHSIZE, CoreHBURST, AccHBURST;
++  logic [3:0]                 CoreHPROT, AccHPROT;
++  logic [1:0]                 CoreHTRANS, AccHTRANS;
+ 
+   // synchronize reset to SOC clock domain
+   synchronizer resetsync(.clk, .d(reset_ext), .q(reset));
+@@ -68,20 +76,43 @@ module wallypipelinedsoc import cvw::*; #(parameter cvw_t P) (
+   // instantiate processor and internal memories
+   wallypipelinedcore #(P) core(.clk, .reset,
+     .MTimerInt, .MExtInt, .SExtInt, .MSwInt, .MTIME_CLINT,
+-    .HRDATA, .HREADY, .HRESP, .HCLK, .HRESETn, .HADDR, .HWDATA, .HWSTRB,
+-    .HWRITE, .HSIZE, .HBURST, .HPROT, .HTRANS, .HMASTLOCK, .ExternalStall
++    .HRDATA, .HREADY(CoreHREADY), .HRESP, .HCLK, .HRESETn, .HADDR(CoreHADDR), .HWDATA(CoreHWDATA),
++    .HWSTRB(CoreHWSTRB), .HWRITE(CoreHWRITE), .HSIZE(CoreHSIZE), .HBURST(CoreHBURST), .HPROT(CoreHPROT),
++    .HTRANS(CoreHTRANS), .HMASTLOCK(CoreHMASTLOCK), .ExternalStall
+   );
+ 
++  // two-master AHB-Lite arbiter: core (M0) and fusion accelerator DMA (M1)
++  if (P.BUS_SUPPORTED & P.ACC_SUPPORTED) begin : accarb
++    acc_ahb_arb #(.AW(P.PA_BITS), .DW(P.AHBW)) arb(.HCLK, .HRESETn,
++      .m0_haddr(CoreHADDR), .m0_htrans(CoreHTRANS), .m0_hwrite(CoreHWRITE), .m0_hsize(CoreHSIZE),
++      .m0_hburst(CoreHBURST), .m0_hprot(CoreHPROT), .m0_hmastlock(CoreHMASTLOCK), .m0_hwdata(CoreHWDATA),
++      .m0_hwstrb(CoreHWSTRB), .m0_hready(CoreHREADY),
++      .m1_haddr(AccHADDR), .m1_htrans(AccHTRANS), .m1_hwrite(AccHWRITE), .m1_hsize(AccHSIZE),
++      .m1_hburst(AccHBURST), .m1_hprot(AccHPROT), .m1_hmastlock(AccHMASTLOCK), .m1_hwdata(AccHWDATA),
++      .m1_hwstrb(AccHWSTRB), .m1_hready(AccHREADY),
++      .s_haddr(HADDR), .s_htrans(HTRANS), .s_hwrite(HWRITE), .s_hsize(HSIZE), .s_hburst(HBURST),
++      .s_hprot(HPROT), .s_hmastlock(HMASTLOCK), .s_hwdata(HWDATA), .s_hwstrb(HWSTRB),
++      .s_hready(HREADY), .grant_m1());
++  end else begin : noaccarb
++    assign {HADDR, HTRANS, HWRITE, HSIZE, HBURST, HPROT, HMASTLOCK, HWDATA, HWSTRB} =
++           {CoreHADDR, CoreHTRANS, CoreHWRITE, CoreHSIZE, CoreHBURST, CoreHPROT, CoreHMASTLOCK, CoreHWDATA, CoreHWSTRB};
++    assign CoreHREADY = HREADY;
++    assign AccHREADY  = 1'b0;
++  end
++
+   // instantiate uncore if a bus interface exists
+   if (P.BUS_SUPPORTED) begin : uncoregen
+     uncore #(P) uncore(.HCLK, .HRESETn,
+       .HADDR, .HWDATA, .HWSTRB, .HWRITE, .HSIZE, .HBURST, .HPROT, .HTRANS, .HMASTLOCK, .HRDATAEXT,
+       .HREADYEXT, .HRESPEXT, .HRDATA, .HREADY, .HRESP, .HSELEXT,
+       .MTimerInt, .MSwInt, .MExtInt, .SExtInt, .GPIOIN, .GPIOOUT, .GPIOEN, .UARTSin,
+-      .UARTSout, .MTIME_CLINT, .SPIIn, .SPIOut, .SPICS, .SPICLK, .SDCIn, .SDCCmd, .SDCCS, .SDCCLK, .PWMGPIO);
++      .UARTSout, .MTIME_CLINT, .SPIIn, .SPIOut, .SPICS, .SPICLK, .SDCIn, .SDCCmd, .SDCCS, .SDCCLK, .PWMGPIO,
++      .AccHADDR, .AccHTRANS, .AccHWRITE, .AccHSIZE, .AccHBURST, .AccHPROT, .AccHMASTLOCK, .AccHWDATA,
++      .AccHWSTRB, .AccHREADY);
+   end else begin
+     assign {HRDATA, HREADY, HRESP, HSELEXT, MTimerInt, MSwInt, MExtInt, SExtInt,
+             MTIME_CLINT, GPIOOUT, GPIOEN, UARTSout, SPIOut, SPICS, SPICLK, SDCCmd, SDCCS, SDCCLK, PWMGPIO} = '0;
++    assign {AccHADDR, AccHTRANS, AccHWRITE, AccHSIZE, AccHBURST, AccHPROT, AccHMASTLOCK, AccHWDATA, AccHWSTRB} = '0;
+   end
+ 
+ endmodule

@@ -1,0 +1,41 @@
+Post-layout results per MODEL_TYPE
+
+      model  die mm2  std mm2  SRAM mm2  SQI mm2  clk MHz  fmax MHz  WNS ns  WHS ns   P mW  Pidle mW  lat ms      E uJ  Eovh uJ  ovh %  skip ECG %  skip PPG %  N ECG  N PPG  P noSQI  Pidle noSQI   E noSQI
+qw_emotion6    1.434    0.136     0.986   0.0640      100     100.9   0.087   0.012  17.60     8.458   17.90   324.266  14.5663   4.49        37.1        18.7      1      1      n/a          n/a       n/a
+eq_emotion6    1.434    0.136     0.986   0.0640      100     100.9   0.087   0.012  17.59     8.458   17.90   314.793      n/a    n/a         0.3         0.3    n/a    n/a    17.29        8.158   309.411
+qw_valence3    3.199    0.139     2.622   0.0638      100     100.5   0.049   0.005  25.71    15.530   72.80  1877.512  27.6583   1.47        39.4        20.0      1      1      n/a          n/a       n/a
+eq_valence3    3.199    0.139     2.622   0.0638      100     100.5   0.049   0.005  25.70    15.530   72.80  1870.808      n/a    n/a         0.3         0.3    n/a    n/a    25.40       15.230  1849.028
+ qw_binary2    2.159    0.134     1.674   0.0640      100     100.2   0.017   0.013  20.89    11.272   45.65   963.077  22.9195   2.38        38.5        19.6      1      1      n/a          n/a       n/a
+ eq_binary2    2.159    0.134     1.674   0.0640      100     100.2   0.017   0.013  20.88    11.272   45.65   953.158      n/a    n/a         0.4         0.4    n/a    n/a    20.58       10.971   939.426
+
+Power by unit, clean inference (mW; share of the total in %)
+        model         memory       engine       fusion          sqi          dma          icg          top      buffers    unassigned   total
+  qw_emotion6  12.644 (71.8)  0.982 (5.6)  0.221 (1.3)  0.317 (1.8)  0.010 (0.1)  0.011 (0.1)  0.342 (1.9)  0.364 (2.1)  2.712 (15.4)  17.603
+  eq_emotion6  12.644 (71.9)  0.982 (5.6)  0.221 (1.3)  0.301 (1.7)  0.010 (0.1)  0.011 (0.1)  0.342 (1.9)  0.364 (2.1)  2.712 (15.4)  17.587
+  qw_valence3  20.254 (78.8)  0.930 (3.6)  0.207 (0.8)  0.311 (1.2)  0.011 (0.0)  0.009 (0.0)  0.411 (1.6)  0.657 (2.6)  2.922 (11.4)  25.711
+  eq_valence3  20.254 (78.8)  0.930 (3.6)  0.207 (0.8)  0.299 (1.2)  0.011 (0.0)  0.009 (0.0)  0.411 (1.6)  0.657 (2.6)  2.922 (11.4)  25.700
+   qw_binary2  15.971 (76.4)  0.955 (4.6)  0.175 (0.8)  0.317 (1.5)  0.010 (0.0)  0.005 (0.0)  0.389 (1.9)  0.557 (2.7)  2.516 (12.0)  20.894
+   eq_binary2  15.971 (76.5)  0.955 (4.6)  0.175 (0.8)  0.301 (1.4)  0.010 (0.0)  0.005 (0.0)  0.389 (1.9)  0.557 (2.7)  2.516 (12.0)  20.878
+  memory = SRAM macros, buffers = clock tree / optimisation buffers, top = remaining top-level logic; unassigned = report_power total minus the per-instance sums (power report_power does not attach to any instance)
+
+Energy per inference by case (uJ, inference + SQI estimate)
+  model                        clean       PPG corrupted   ECG flat (HW SQI)         ECG missing     PPG low quality         all missing
+  qw_emotion6               324.2660            324.0051            207.1574            198.0427            256.1593              0.0305
+  eq_emotion6               314.7931            314.2136            314.4768            313.7143            313.7778            313.6045
+    no SQI                  309.4113            308.8317            309.0950            308.3325            308.3959            308.2227
+  qw_valence3              1877.5115           1871.9791           1141.8369           1134.8903           1497.4868              0.0519
+  eq_valence3              1870.8078           1865.2317           1869.8593           1865.8315           1865.3531           1865.7572
+    no SQI                 1849.0281           1843.4520           1848.0795           1844.0518           1843.5734           1843.9775
+  qw_binary2                963.0766            959.7805            596.6846            587.0801            767.3745              0.0328
+  eq_binary2                953.1577            949.6431            952.4802            949.1156            949.2955            948.7889
+    no SQI                  939.4259            935.9113            938.7484            935.3838            935.5637            935.0571
+
+eq baseline without its unused SQI unit (subtracted SQI block power, mW): eq_emotion6 0.301, eq_valence3 0.299, eq_binary2 0.301
+
+Quality weights + bypass (qw) against the equal-weight baseline (eq, without the SQI unit), energy saving
+  emotion6   clean -4.8 %, PPG corrupted -4.9 %, ECG flat (HW SQI) +33.0 %, ECG missing +35.8 %, PPG low quality +16.9 %, all missing +100.0 %
+             clean-signal cost of the quality path: 324.2660 vs 309.4113 uJ
+  valence3   clean -1.5 %, PPG corrupted -1.5 %, ECG flat (HW SQI) +38.2 %, ECG missing +38.5 %, PPG low quality +18.8 %, all missing +100.0 %
+             clean-signal cost of the quality path: 1877.5115 vs 1849.0281 uJ
+  binary2    clean -2.5 %, PPG corrupted -2.6 %, ECG flat (HW SQI) +36.4 %, ECG missing +37.2 %, PPG low quality +18.0 %, all missing +100.0 %
+             clean-signal cost of the quality path: 963.0766 vs 939.4259 uJ

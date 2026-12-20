@@ -1,0 +1,20 @@
+[project]
+name = "vlsi-rtl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Blockzilla101", email = "blockzilla101@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+vlsi-rtl = "vlsi_rtl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"

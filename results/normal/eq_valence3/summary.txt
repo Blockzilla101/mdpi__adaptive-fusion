@@ -1,0 +1,58 @@
+Post-layout results: eq_valence3 (baseline, equal weights, no bypass)
+
+Area
+  die              2738.8 x 1168.2 um = 3.199 mm2 (core 3.106 mm2)
+  cells            2.761 mm2 = macros 2.622 (15) + std cells 0.139 (std utilization 28.7 %)
+    sqi            0.0638 mm2 (12781 cells)
+    engine         0.024 mm2 (5005 cells)
+    dma            0.0022 mm2 (339 cells)
+    fusion         0.021 mm2 (3984 cells)
+    icg            0.0 mm2 (3 cells)
+    memory         2.6221 mm2 (15 cells)
+    top            0.0233 mm2 (7333 cells)
+    buffers        0.0045 mm2 (1929 cells)
+    filler         0.1916 mm2 (56765 cells)
+    macro amem     0.3131 mm2
+    macro bmem     0.3131 mm2
+    macro inmem    0.1691 mm2
+    macro lutmem   0.0337 mm2
+    macro plutmem  0.0105 mm2
+    macro pmem     0.0857 mm2
+    macro wmem     1.6968 mm2
+
+Timing (setup ss 0.9 V 125.0 C)
+  clock            10.0 ns = 100.0 MHz, timing met: yes (signoff timing)
+  setup WNS        0.049 ns -> fmax 100.5 MHz
+  hold WHS         0.005 ns
+
+Power and energy (tt 1.0 V 25.0 C, gate-level SAIF, zero-delay simulation)
+  window           P_mW         t_us       E_uJ   bypass  case
+  idle           15.530        200.0     3.1059      000  idle
+  inf_c0         25.700      72795.4  1870.8078      000  eq_all_good
+  inf_c1         25.623      72795.4  1865.2317      000  eq_ppg_corrupted
+  inf_c2         25.687      72795.4  1869.8593      000  eq_ecg_flat_5eeg
+  inf_c3         25.631      72795.4  1865.8315      000  eq_ecg_missing
+  inf_c4         25.625      72795.4  1865.3531      000  eq_ppg_below_thresh
+  inf_c5         25.630      72795.4  1865.7572      000  eq_all_missing
+
+  idle power               15.53 mW (leakage 15.073 mW, SQI unit leakage 0.2992 mW)
+  inference power, clean   25.7 mW, latency 72.795 ms
+  energy per inference     1870.8078 uJ (inference 1870.8078 uJ)
+  estimator overhead       n/a uJ = n/a % of the clean inference
+  ECG skipped (case 3)     saves 0.3 % (4.9763 uJ), break-even after n/a skipped passes
+  PPG skipped (case 4)     saves 0.3 % (5.4547 uJ), break-even after n/a skipped passes
+  flat ECG, hw SQI (case 2) saves 0.1 % incl. the estimator
+
+  power by block, clean inference (mW):
+    sqi            0.299
+    engine         0.93
+    dma            0.011
+    fusion         0.207
+    icg            0.009
+    memory         20.254
+    top            0.411
+    buffers        0.657
+    filler         0.0
+
+Figures (figures/): layout_routed, layout_placement, layout_blocks, layout_clock_tree, floorplan
+  layout_blocks colors: sqi red engine blue dma yellow fusion green icg white top magenta buffers cyan  memory orange
