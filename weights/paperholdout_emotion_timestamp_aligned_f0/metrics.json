@@ -1,0 +1,2123 @@
+{
+  "task": "emotion",
+  "labels": [
+    "neutral",
+    "fear",
+    "sad",
+    "happy",
+    "anger",
+    "disgust"
+  ],
+  "modalities": [
+    "eeg",
+    "ecg",
+    "ppg"
+  ],
+  "alignment_version": "timestamp_grid_v2",
+  "fold": 0,
+  "n_train_windows": 6912,
+  "n_val_windows": 1832,
+  "n_val_participants": 18,
+  "parameters": 209167,
+  "chance": 0.16666666666666666,
+  "gpus": 1,
+  "window_s": 30.0,
+  "stride_s": 15.0,
+  "hyper": {
+    "lr": 0.005,
+    "wd": 0.01,
+    "width": 1.5,
+    "drop": 0.5,
+    "sdrop": 0.0,
+    "smooth": 0.2,
+    "video_balanced_loss": false,
+    "emb": 128,
+    "batch": 512,
+    "mod_dropout": 0.4,
+    "shift": 0.2,
+    "ch_drop": 0.1,
+    "epochs": 55
+  },
+  "selection": {
+    "on": "fixed_epochs",
+    "metric": "video_macro_f1",
+    "best_score": null,
+    "best_epoch": 55,
+    "best_macro_f1": null,
+    "best_window_accuracy": null,
+    "best_window_macro_f1": null,
+    "best_video_accuracy": null,
+    "best_video_macro_f1": null,
+    "n_participants": null
+  },
+  "val": {
+    "accuracy": 0.45360262008733626,
+    "macro_f1": 0.43561354251608203,
+    "video_accuracy": 0.5555555555555556,
+    "video_macro_f1": 0.5439386755176229,
+    "n_videos": 108
+  },
+  "video_prediction_aggregation": "mean window softmax probabilities per participant/video; predicted class is argmax",
+  "video_predictions": [
+    {
+      "participant_id": "002",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.25558102627595264,
+        "fear": 0.1187231337858571,
+        "sad": 0.18852345355682903,
+        "happy": 0.174133257733451,
+        "anger": 0.10721024788088268,
+        "disgust": 0.15582887455821037
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.20601516962051392,
+        "fear": 0.12858842080459,
+        "sad": 0.21160033252090216,
+        "happy": 0.18097895476967096,
+        "anger": 0.09315300546586514,
+        "disgust": 0.17966411542147398
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "3",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.4405984302361806,
+        "fear": 0.10924692352612814,
+        "sad": 0.1405597339073817,
+        "happy": 0.11649856517712275,
+        "anger": 0.07219501535097758,
+        "disgust": 0.12090131491422654
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.09687853486914384,
+        "fear": 0.06027217150518769,
+        "sad": 0.10127175579729833,
+        "happy": 0.641248323415455,
+        "anger": 0.028864140867402677,
+        "disgust": 0.07146506991825606
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.17296510231163767,
+        "fear": 0.11099280913670857,
+        "sad": 0.21250318901406395,
+        "happy": 0.24633157460225952,
+        "anger": 0.07450877150727643,
+        "disgust": 0.1826985507375664
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.21823915373533964,
+        "fear": 0.14366486435756087,
+        "sad": 0.17835257202386856,
+        "happy": 0.2100278027355671,
+        "anger": 0.08227478642947972,
+        "disgust": 0.16744082607328892
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "1",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.2227591504653295,
+        "fear": 0.1753058249751727,
+        "sad": 0.1614886278907458,
+        "happy": 0.08294180730978648,
+        "anger": 0.16577361822128295,
+        "disgust": 0.1917309820652008
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.17132034773627916,
+        "fear": 0.10471811931994227,
+        "sad": 0.24274436798360613,
+        "happy": 0.07201800195293294,
+        "anger": 0.1740207816991541,
+        "disgust": 0.235178389483028
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.15185157116502523,
+        "fear": 0.1433446272276342,
+        "sad": 0.20303375087678432,
+        "happy": 0.10911687603220344,
+        "anger": 0.15682807518169284,
+        "disgust": 0.23582509998232126
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.15499204985405268,
+        "fear": 0.13448047794793783,
+        "sad": 0.18288982816432653,
+        "happy": 0.23803680194051643,
+        "anger": 0.12094522894997346,
+        "disgust": 0.16865561588814384
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.1658721367518107,
+        "fear": 0.1340369793275992,
+        "sad": 0.19847503635618421,
+        "happy": 0.0946659158087439,
+        "anger": 0.17597984936502245,
+        "disgust": 0.2309700780444675
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.17916671698912978,
+        "fear": 0.16740554803982377,
+        "sad": 0.17713071964681149,
+        "happy": 0.09581722458824515,
+        "anger": 0.16345623321831226,
+        "disgust": 0.21702356822788715
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.18488765549328592,
+        "fear": 0.16375054750177595,
+        "sad": 0.1556145805451605,
+        "happy": 0.13658064251972568,
+        "anger": 0.1731746391289764,
+        "disgust": 0.1859919387433264
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "2",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.18014744023482004,
+        "fear": 0.18431554436683656,
+        "sad": 0.16430235157410303,
+        "happy": 0.09826628019412359,
+        "anger": 0.17530488123496374,
+        "disgust": 0.19766349295775096
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.19611037010326982,
+        "fear": 0.20392805337905884,
+        "sad": 0.14916978357359767,
+        "happy": 0.07741484558209777,
+        "anger": 0.18415410723537207,
+        "disgust": 0.1892228377982974
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.16479498437709278,
+        "fear": 0.16926520648929808,
+        "sad": 0.19454431202676561,
+        "happy": 0.09622322188483344,
+        "anger": 0.17263761907815933,
+        "disgust": 0.2025346706310908
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.1098911203444004,
+        "fear": 0.16901517938822508,
+        "sad": 0.16477735480293632,
+        "happy": 0.07912961184047163,
+        "anger": 0.2204862884245813,
+        "disgust": 0.256700430996716
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.08225609166057486,
+        "fear": 0.1272941816009973,
+        "sad": 0.16586428253274216,
+        "happy": 0.3087250574638969,
+        "anger": 0.13590752725538455,
+        "disgust": 0.17995286223135495
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.27283693022198147,
+        "fear": 0.16671402152213785,
+        "sad": 0.28453754302528167,
+        "happy": 0.042961687625696264,
+        "anger": 0.10200307414763504,
+        "disgust": 0.13094674526817268
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "2",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.6341831485430399,
+        "fear": 0.16422714988390605,
+        "sad": 0.0776101943726341,
+        "happy": 0.039852850024666014,
+        "anger": 0.0395169863011688,
+        "disgust": 0.04460967406630516
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.2815423711306519,
+        "fear": 0.1703332376976808,
+        "sad": 0.2512300167646673,
+        "happy": 0.0775725832208991,
+        "anger": 0.08456372050568461,
+        "disgust": 0.13475807481962773
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.184624939924106,
+        "fear": 0.33550141379237175,
+        "sad": 0.1702088126912713,
+        "happy": 0.05234736188140232,
+        "anger": 0.12087940261699259,
+        "disgust": 0.13643807242624462
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.01299413002868134,
+        "fear": 0.023024815784179066,
+        "sad": 0.025573311410354155,
+        "happy": 0.9158586734219601,
+        "anger": 0.00642518432026631,
+        "disgust": 0.01612388881805696
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.22836733818985522,
+        "fear": 0.15642370574641973,
+        "sad": 0.2611456410959363,
+        "happy": 0.04182063788175583,
+        "anger": 0.1427657820750028,
+        "disgust": 0.16947690257802606
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.14609803031716082,
+        "fear": 0.21256458593739402,
+        "sad": 0.1350680273026228,
+        "happy": 0.11781475615377228,
+        "anger": 0.18650564758314025,
+        "disgust": 0.20194895399941337
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1571250492706895,
+        "fear": 0.3171110227704048,
+        "sad": 0.1311910948716104,
+        "happy": 0.0754086822271347,
+        "anger": 0.15022408729419112,
+        "disgust": 0.16894004959613085
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.1194200176331732,
+        "fear": 0.15894017906652558,
+        "sad": 0.18214507732126448,
+        "happy": 0.11479290512700875,
+        "anger": 0.21986941248178482,
+        "disgust": 0.20483241395817864
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1350902379490435,
+        "fear": 0.22992700804024935,
+        "sad": 0.11861833464354277,
+        "happy": 0.08180286292918026,
+        "anger": 0.2288155322894454,
+        "disgust": 0.2057460118085146
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "5",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.17495659838120142,
+        "fear": 0.2067584753036499,
+        "sad": 0.16100198676188787,
+        "happy": 0.064541461567084,
+        "anger": 0.21356557657321293,
+        "disgust": 0.17917590141296386
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.08782106775202249,
+        "fear": 0.14291450224424662,
+        "sad": 0.1451661316187758,
+        "happy": 0.37819664258705943,
+        "anger": 0.11558134540131218,
+        "disgust": 0.13032032000391106
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.16118126776483324,
+        "fear": 0.17661085228125253,
+        "sad": 0.19071851008468205,
+        "happy": 0.11316514553295241,
+        "anger": 0.17839006293151113,
+        "disgust": 0.1799341638882955
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.11671214085072279,
+        "fear": 0.1978408508002758,
+        "sad": 0.15250737080350518,
+        "happy": 0.11017998843453825,
+        "anger": 0.2202290166169405,
+        "disgust": 0.20253064017742872
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.1732824556529522,
+        "fear": 0.18863092031743792,
+        "sad": 0.1660209165679084,
+        "happy": 0.10297503632803758,
+        "anger": 0.15509517615040144,
+        "disgust": 0.21399548567003673
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.09676331477729898,
+        "fear": 0.21040149817341253,
+        "sad": 0.1439295983628223,
+        "happy": 0.22990166670397708,
+        "anger": 0.1597905758964388,
+        "disgust": 0.1592133433410996
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1467317515052855,
+        "fear": 0.21621002536267042,
+        "sad": 0.17883697198703885,
+        "happy": 0.08604674623347819,
+        "anger": 0.17638744041323662,
+        "disgust": 0.19578707963228226
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "6",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.22510548333326977,
+        "fear": 0.23238353729248046,
+        "sad": 0.1257877623041471,
+        "happy": 0.08282677779595057,
+        "anger": 0.1645350341995557,
+        "disgust": 0.16936138172944387
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.14277303156753382,
+        "fear": 0.09237312898039818,
+        "sad": 0.2887276104754872,
+        "happy": 0.1213026311662462,
+        "anger": 0.16488347368107903,
+        "disgust": 0.18994011812739903
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "2",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.30079298218091327,
+        "fear": 0.11639402161041895,
+        "sad": 0.20787386298179628,
+        "happy": 0.06548870553572973,
+        "anger": 0.1496694028377533,
+        "disgust": 0.159781014919281
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.1310640200972557,
+        "fear": 0.09859380332960023,
+        "sad": 0.2842400057448281,
+        "happy": 0.14191054118176302,
+        "anger": 0.15806451605425942,
+        "disgust": 0.18612709807025063
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.172453248873353,
+        "fear": 0.12122354097664356,
+        "sad": 0.23767154663801193,
+        "happy": 0.09820298966951668,
+        "anger": 0.15827247966080904,
+        "disgust": 0.21217620931565762
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.2062183665111661,
+        "fear": 0.19238925725221634,
+        "sad": 0.16555348690599203,
+        "happy": 0.1545743178576231,
+        "anger": 0.11373934242874384,
+        "disgust": 0.1675252402201295
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.08014465143021784,
+        "fear": 0.07681600024041377,
+        "sad": 0.18765581046280108,
+        "happy": 0.44021787847343247,
+        "anger": 0.09884209323086236,
+        "disgust": 0.11632356812295161
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.17913113604299724,
+        "fear": 0.35675820149481297,
+        "sad": 0.12582274310989305,
+        "happy": 0.03532857517711818,
+        "anger": 0.16335633513517678,
+        "disgust": 0.139603016898036
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.10328220343217254,
+        "fear": 0.13980049908989006,
+        "sad": 0.23998928401205274,
+        "happy": 0.06278237336987837,
+        "anger": 0.25256357342004776,
+        "disgust": 0.20158206795652708
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.1269020578927464,
+        "fear": 0.10832291184407142,
+        "sad": 0.42091240278548664,
+        "happy": 0.053880912833847106,
+        "anger": 0.14418891527586514,
+        "disgust": 0.14579278313451344
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.10264975804296371,
+        "fear": 0.16884282902863465,
+        "sad": 0.06942607707491047,
+        "happy": 0.5628146594880443,
+        "anger": 0.05109663615248313,
+        "disgust": 0.045170041009489646
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "5",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.5606621781984965,
+        "fear": 0.16596502922475337,
+        "sad": 0.09887098247806231,
+        "happy": 0.01421044525098599,
+        "anger": 0.07892170920968056,
+        "disgust": 0.08136966622744997
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.20369496662169695,
+        "fear": 0.19788936129771173,
+        "sad": 0.1428390285000205,
+        "happy": 0.06034569675830426,
+        "anger": 0.20327447820454836,
+        "disgust": 0.19195646606385708
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.19072545622475445,
+        "fear": 0.32714073825627565,
+        "sad": 0.1315383603796363,
+        "happy": 0.14260981333791278,
+        "anger": 0.09147934673819691,
+        "disgust": 0.11650628526695073
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.23375502368435264,
+        "fear": 0.14479740732349455,
+        "sad": 0.19292090192902833,
+        "happy": 0.058807317618629895,
+        "anger": 0.17335480032488704,
+        "disgust": 0.1963645515497774
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.04779543637567641,
+        "fear": 0.09989530764716237,
+        "sad": 0.05896035861223936,
+        "happy": 0.7618672141903325,
+        "anger": 0.013747292938397118,
+        "disgust": 0.017734383079713506
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.1743317765908109,
+        "fear": 0.16892734252744251,
+        "sad": 0.2505002435710695,
+        "happy": 0.026817496937130474,
+        "anger": 0.22356022728814018,
+        "disgust": 0.15586292495330176
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.1979599503489832,
+        "fear": 0.1522283717058599,
+        "sad": 0.24660329955319563,
+        "happy": 0.0650481173078232,
+        "anger": 0.18025854680066308,
+        "disgust": 0.1579017142454783
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "6",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.6631387650966645,
+        "fear": 0.12419756998618443,
+        "sad": 0.1005772774418195,
+        "happy": 0.00877492626508077,
+        "anger": 0.05990340902159611,
+        "disgust": 0.04340805631751816
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.17652471736073494,
+        "fear": 0.11141686224275166,
+        "sad": 0.24848242517974642,
+        "happy": 0.1570351906120777,
+        "anger": 0.12244517314765188,
+        "disgust": 0.18409561034705904
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.14615732348627514,
+        "fear": 0.12833391523195636,
+        "sad": 0.19337512511346075,
+        "happy": 0.11539807377590074,
+        "anger": 0.18834956197275055,
+        "disgust": 0.22838600973288217
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "3",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.269163786371549,
+        "fear": 0.1638514424363772,
+        "sad": 0.15345477312803268,
+        "happy": 0.09862503359715144,
+        "anger": 0.14123243192831675,
+        "disgust": 0.17367254793643952
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.13248599087819457,
+        "fear": 0.1283079944550991,
+        "sad": 0.17552906461060047,
+        "happy": 0.1162773824762553,
+        "anger": 0.20250646024942398,
+        "disgust": 0.24489310942590237
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.101247966877724,
+        "fear": 0.11320877173229267,
+        "sad": 0.13173778453155569,
+        "happy": 0.44446512115629094,
+        "anger": 0.09015644773056633,
+        "disgust": 0.11918391738283007
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.17808740865439177,
+        "fear": 0.16617730492725968,
+        "sad": 0.1284919804893434,
+        "happy": 0.08439840422943234,
+        "anger": 0.20440013334155083,
+        "disgust": 0.23844475019723177
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1482218150049448,
+        "fear": 0.20652031106874347,
+        "sad": 0.17268013837747276,
+        "happy": 0.12880959804169834,
+        "anger": 0.1581981093622744,
+        "disgust": 0.1855700323358178
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.269145383603043,
+        "fear": 0.15971864387392998,
+        "sad": 0.19634797092941073,
+        "happy": 0.05823291139677167,
+        "anger": 0.18425421085622576,
+        "disgust": 0.1323008831176493
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.32931989224420655,
+        "fear": 0.15543761000865036,
+        "sad": 0.19940772362881237,
+        "happy": 0.061664266201357044,
+        "anger": 0.1418818160891533,
+        "disgust": 0.11228867351180977
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "4",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.523284500837326,
+        "fear": 0.15620735387007395,
+        "sad": 0.11711483846108119,
+        "happy": 0.0206825219715635,
+        "anger": 0.09405735184748967,
+        "disgust": 0.08865343555808067
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.16819922390737033,
+        "fear": 0.16889785504654833,
+        "sad": 0.15938193037321693,
+        "happy": 0.3544710592219704,
+        "anger": 0.07088539386658292,
+        "disgust": 0.07816454160370324
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.15067840134724975,
+        "fear": 0.1980713759548962,
+        "sad": 0.18192222202196717,
+        "happy": 0.07811035425402224,
+        "anger": 0.18958768108859658,
+        "disgust": 0.20162998884916306
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "1",
+      "n_windows": 13,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.2900210027224742,
+        "fear": 0.5362520528097565,
+        "sad": 0.01903109599907811,
+        "happy": 0.04524435119730277,
+        "anger": 0.008748691654405914,
+        "disgust": 0.1007028090266081
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.09403608418587181,
+        "fear": 0.10376139326641957,
+        "sad": 0.43438200569815105,
+        "happy": 0.0878720241275409,
+        "anger": 0.12010733617676629,
+        "disgust": 0.1598411463201046
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.023971266199001355,
+        "fear": 0.04205659392142767,
+        "sad": 0.07358168874328073,
+        "happy": 0.8267426757436049,
+        "anger": 0.012803767109289765,
+        "disgust": 0.020844013479195143
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.09019615702951948,
+        "fear": 0.11965534473872846,
+        "sad": 0.3955985998941792,
+        "happy": 0.027329956407710496,
+        "anger": 0.16445432520574993,
+        "disgust": 0.20276562579803997
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.050498463737312704,
+        "fear": 0.14420188311487436,
+        "sad": 0.24844132806174457,
+        "happy": 0.02497857896378264,
+        "anger": 0.21465283259749413,
+        "disgust": 0.3172269072383642
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.2226609333883971,
+        "fear": 0.2667350652627647,
+        "sad": 0.1676817019470036,
+        "happy": 0.023940239887451753,
+        "anger": 0.13233356340788305,
+        "disgust": 0.18664850236382335
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "1",
+      "n_windows": 14,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.15501415809350355,
+        "fear": 0.13132273166307382,
+        "sad": 0.20782669207879476,
+        "happy": 0.09018765336700849,
+        "anger": 0.1872349993458816,
+        "disgust": 0.2284137744988714
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "2",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.0975950495585015,
+        "fear": 0.10987589253406775,
+        "sad": 0.1657948674339997,
+        "happy": 0.39155128911921855,
+        "anger": 0.10326250779785608,
+        "disgust": 0.13192039179174522
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.12620957614853978,
+        "fear": 0.16863157507032156,
+        "sad": 0.17812679801136255,
+        "happy": 0.11549341701902449,
+        "anger": 0.18661240069195628,
+        "disgust": 0.2249262360855937
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.09631776437163353,
+        "fear": 0.11708439182904032,
+        "sad": 0.21982788625690672,
+        "happy": 0.16931375943952137,
+        "anger": 0.1817437791162067,
+        "disgust": 0.2157124256094297
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.10394562245346606,
+        "fear": 0.17558630742132664,
+        "sad": 0.17465076129883528,
+        "happy": 0.06272007338702679,
+        "anger": 0.23183547612279654,
+        "disgust": 0.25126176606863737
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "6",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.12775174114439222,
+        "fear": 0.1725380089547899,
+        "sad": 0.20249924022290441,
+        "happy": 0.07639523699051803,
+        "anger": 0.21266663571198782,
+        "disgust": 0.20814913676844704
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "1",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.17144732922315598,
+        "fear": 0.23866515656312307,
+        "sad": 0.17938816050688425,
+        "happy": 0.16685332208871842,
+        "anger": 0.08540930648644765,
+        "disgust": 0.15823672612508138
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "2",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.13489492708130887,
+        "fear": 0.21287845545693448,
+        "sad": 0.16889495755496778,
+        "happy": 0.2524589394268237,
+        "anger": 0.08901678770780563,
+        "disgust": 0.14185592492944316
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.17978428966469234,
+        "fear": 0.23259351899226507,
+        "sad": 0.1664380580186844,
+        "happy": 0.1231983175708188,
+        "anger": 0.12770865402287906,
+        "disgust": 0.17027716835339865
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.16841892711818218,
+        "fear": 0.23889520578086376,
+        "sad": 0.15206176042556763,
+        "happy": 0.1684974473901093,
+        "anger": 0.11798500875011086,
+        "disgust": 0.15414163563400507
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.17144974983400768,
+        "fear": 0.22087274574571186,
+        "sad": 0.14776071533560753,
+        "happy": 0.17899728980329302,
+        "anger": 0.12603545188903809,
+        "disgust": 0.15488404822018412
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1767033371143043,
+        "fear": 0.22322457749396563,
+        "sad": 0.16712658572942019,
+        "happy": 0.15979565773159266,
+        "anger": 0.11291487701237202,
+        "disgust": 0.1602349877357483
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "1",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.06293998933152149,
+        "fear": 0.10437718778848648,
+        "sad": 0.1671647907871949,
+        "happy": 0.47082698345184326,
+        "anger": 0.07909338431138742,
+        "disgust": 0.11559765648685004
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.15670541021972895,
+        "fear": 0.24859658628702164,
+        "sad": 0.15044377138838172,
+        "happy": 0.1234687534160912,
+        "anger": 0.14276313269510865,
+        "disgust": 0.17802235297858715
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.11608728932009803,
+        "fear": 0.16976233199238777,
+        "sad": 0.15359637389580408,
+        "happy": 0.09908972597784466,
+        "anger": 0.23140563484695223,
+        "disgust": 0.23005865017573038
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.09746278718941742,
+        "fear": 0.13426042513714898,
+        "sad": 0.24777260174353918,
+        "happy": 0.13426834634608692,
+        "anger": 0.16945698774523205,
+        "disgust": 0.21677885370122063
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "5",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.24333992799123128,
+        "fear": 0.2366181343793869,
+        "sad": 0.16089297731717428,
+        "happy": 0.07447523847222329,
+        "anger": 0.13365281174580257,
+        "disgust": 0.15102090885241826
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.1760241207666695,
+        "fear": 0.1936105415225029,
+        "sad": 0.17042609117925167,
+        "happy": 0.09805569332093,
+        "anger": 0.14135111076757312,
+        "disgust": 0.22053245455026627
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "1",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.21838309466838837,
+        "fear": 0.24542235136032103,
+        "sad": 0.15105642428000768,
+        "happy": 0.05728106517344713,
+        "anger": 0.1384776823222637,
+        "disgust": 0.18937939206759136
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.15906662576728398,
+        "fear": 0.22965586640768582,
+        "sad": 0.12010402356584866,
+        "happy": 0.06246319682233863,
+        "anger": 0.19863894747363198,
+        "disgust": 0.23007133354743323
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.06846422407972186,
+        "fear": 0.10058347449490898,
+        "sad": 0.12207626786671187,
+        "happy": 0.5451406287519556,
+        "anger": 0.06169795127291428,
+        "disgust": 0.10203745921975688
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.13571749161928892,
+        "fear": 0.14352263929322362,
+        "sad": 0.1488217320293188,
+        "happy": 0.07958920253440738,
+        "anger": 0.24819369055330753,
+        "disgust": 0.2441552458330989
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 5,
+      "predicted_label": "disgust",
+      "mean_probabilities": {
+        "neutral": 0.140339657664299,
+        "fear": 0.18329374326599968,
+        "sad": 0.1794284882230891,
+        "happy": 0.06096274498850107,
+        "anger": 0.2102423691087299,
+        "disgust": 0.22573300037119123
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 1,
+      "predicted_label": "fear",
+      "mean_probabilities": {
+        "neutral": 0.1785271931439638,
+        "fear": 0.25799084082245827,
+        "sad": 0.1618993910960853,
+        "happy": 0.06326600501779467,
+        "anger": 0.13220707373693585,
+        "disgust": 0.2061095181852579
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.2118042171932757,
+        "fear": 0.19867207296192646,
+        "sad": 0.17444787081331015,
+        "happy": 0.11218516225926578,
+        "anger": 0.15208255033940077,
+        "disgust": 0.15080812433734536
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 4,
+      "predicted_label": "anger",
+      "mean_probabilities": {
+        "neutral": 0.20386265135473675,
+        "fear": 0.1819711277882258,
+        "sad": 0.15896238055494097,
+        "happy": 0.06683431358800994,
+        "anger": 0.20695649998055565,
+        "disgust": 0.1814130296309789
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.1304221933609561,
+        "fear": 0.14255363533371374,
+        "sad": 0.21006418764591217,
+        "happy": 0.23988831356952064,
+        "anger": 0.12758982416830564,
+        "disgust": 0.14948184827440664
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.20748183669315445,
+        "fear": 0.15351822930905554,
+        "sad": 0.25024479627609253,
+        "happy": 0.08259371606012185,
+        "anger": 0.15471096295449469,
+        "disgust": 0.15145045808619922
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "5",
+      "n_windows": 15,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.3198283990224203,
+        "fear": 0.16163614342610041,
+        "sad": 0.20238945484161378,
+        "happy": 0.06706518977880478,
+        "anger": 0.11350632707277934,
+        "disgust": 0.13557449181874592
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.1519098966382444,
+        "fear": 0.12858261726796627,
+        "sad": 0.27473286632448435,
+        "happy": 0.07552772830240428,
+        "anger": 0.1634567561559379,
+        "disgust": 0.20579011552035809
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "1",
+      "n_windows": 14,
+      "true_label_id": 0,
+      "true_label": "neutral",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.24051554926804133,
+        "fear": 0.15308733337691852,
+        "sad": 0.15924015534775599,
+        "happy": 0.16019874012895993,
+        "anger": 0.12748813895242556,
+        "disgust": 0.1594700664281845
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 5,
+      "true_label": "disgust",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.20096811698749661,
+        "fear": 0.15363789396360517,
+        "sad": 0.21805822383612394,
+        "happy": 0.09761265246197581,
+        "anger": 0.1396649992093444,
+        "disgust": 0.19005810841917992
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 4,
+      "true_label": "anger",
+      "predicted_label_id": 0,
+      "predicted_label": "neutral",
+      "mean_probabilities": {
+        "neutral": 0.20420656270451015,
+        "fear": 0.19359118822548124,
+        "sad": 0.16560316499736574,
+        "happy": 0.0904596998459763,
+        "anger": 0.16748878318402502,
+        "disgust": 0.1786506026983261
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 2,
+      "true_label": "sad",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.2053299169573519,
+        "fear": 0.14174823587139448,
+        "sad": 0.258470152815183,
+        "happy": 0.11556968568927711,
+        "anger": 0.11967025448878606,
+        "disgust": 0.1592117626633909
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 3,
+      "true_label": "happy",
+      "predicted_label_id": 3,
+      "predicted_label": "happy",
+      "mean_probabilities": {
+        "neutral": 0.11199251444716203,
+        "fear": 0.14046297143948705,
+        "sad": 0.17109621002485878,
+        "happy": 0.34683730806175034,
+        "anger": 0.10516235742129777,
+        "disgust": 0.12444864409534555
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 1,
+      "true_label": "fear",
+      "predicted_label_id": 2,
+      "predicted_label": "sad",
+      "mean_probabilities": {
+        "neutral": 0.22347947861999273,
+        "fear": 0.1710395128466189,
+        "sad": 0.2353040613234043,
+        "happy": 0.08450962114147842,
+        "anger": 0.11461205128580332,
+        "disgust": 0.171055281534791
+      }
+    }
+  ],
+  "video_confusion_matrix": [
+    [
+      11,
+      4,
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      11,
+      2,
+      0,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      9,
+      1,
+      1,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      18,
+      0,
+      0
+    ],
+    [
+      3,
+      2,
+      6,
+      0,
+      4,
+      3
+    ],
+    [
+      3,
+      2,
+      4,
+      0,
+      2,
+      7
+    ]
+  ],
+  "confusion_matrix": [
+    [
+      152,
+      52,
+      22,
+      4,
+      12,
+      24
+    ],
+    [
+      57,
+      107,
+      44,
+      15,
+      15,
+      50
+    ],
+    [
+      54,
+      38,
+      137,
+      24,
+      20,
+      51
+    ],
+    [
+      5,
+      24,
+      17,
+      290,
+      0,
+      6
+    ],
+    [
+      66,
+      53,
+      78,
+      13,
+      62,
+      52
+    ],
+    [
+      41,
+      50,
+      49,
+      15,
+      50,
+      83
+    ]
+  ],
+  "scenarios": {
+    "normal": {
+      "accuracy": 0.45360262008733626,
+      "macro_f1": 0.43561354251608203,
+      "equal_weights": {
+        "accuracy": 0.45032751091703055,
+        "macro_f1": 0.4347585938455123
+      }
+    },
+    "EEG corrupted (noticed)": {
+      "accuracy": 0.38100436681222705,
+      "macro_f1": 0.36381254361475945,
+      "equal_weights": {
+        "accuracy": 0.37827510917030566,
+        "macro_f1": 0.3587253902930824
+      }
+    },
+    "EEG corrupted (missed)": {
+      "accuracy": 0.38973799126637554,
+      "macro_f1": 0.37026872866973476,
+      "equal_weights": {
+        "accuracy": 0.37827510917030566,
+        "macro_f1": 0.3587253902930824
+      }
+    },
+    "ECG corrupted (noticed)": {
+      "accuracy": 0.4596069868995633,
+      "macro_f1": 0.4372354907127762,
+      "equal_weights": {
+        "accuracy": 0.4596069868995633,
+        "macro_f1": 0.4409854035377785
+      }
+    },
+    "ECG corrupted (missed)": {
+      "accuracy": 0.4574235807860262,
+      "macro_f1": 0.43480422899870175,
+      "equal_weights": {
+        "accuracy": 0.4596069868995633,
+        "macro_f1": 0.4409854035377785
+      }
+    },
+    "PPG corrupted (noticed)": {
+      "accuracy": 0.42903930131004364,
+      "macro_f1": 0.39814573258145725,
+      "equal_weights": {
+        "accuracy": 0.4181222707423581,
+        "macro_f1": 0.39906026992656435
+      }
+    },
+    "PPG corrupted (missed)": {
+      "accuracy": 0.41320960698689957,
+      "macro_f1": 0.38118137075445424,
+      "equal_weights": {
+        "accuracy": 0.4181222707423581,
+        "macro_f1": 0.39906026992656435
+      }
+    },
+    "EEG missing": {
+      "accuracy": 0.16375545851528384,
+      "macro_f1": 0.1566200444035775,
+      "equal_weights": {
+        "accuracy": 0.16266375545851527,
+        "macro_f1": 0.140113990470691
+      }
+    },
+    "only EEG": {
+      "accuracy": 0.4661572052401747,
+      "macro_f1": 0.4448858773976585,
+      "equal_weights": {
+        "accuracy": 0.44541484716157204,
+        "macro_f1": 0.4022319136979509
+      }
+    },
+    "ECG missing": {
+      "accuracy": 0.4623362445414847,
+      "macro_f1": 0.4405624411663378,
+      "equal_weights": {
+        "accuracy": 0.4672489082969432,
+        "macro_f1": 0.44649143900112165
+      }
+    },
+    "only ECG": {
+      "accuracy": 0.1697598253275109,
+      "macro_f1": 0.1512094574790747,
+      "equal_weights": {
+        "accuracy": 0.17467248908296942,
+        "macro_f1": 0.12222929471208589
+      }
+    },
+    "PPG missing": {
+      "accuracy": 0.4574235807860262,
+      "macro_f1": 0.4407799865040936,
+      "equal_weights": {
+        "accuracy": 0.43995633187772926,
+        "macro_f1": 0.4062867141771859
+      }
+    },
+    "only PPG": {
+      "accuracy": 0.18013100436681223,
+      "macro_f1": 0.16351947976951856,
+      "equal_weights": {
+        "accuracy": 0.14847161572052403,
+        "macro_f1": 0.07472539090528997
+      }
+    }
+  },
+  "fixed_point_weights": {
+    "int16": {
+      "accuracy": 0.45360262008733626,
+      "macro_f1": 0.43561354251608203
+    },
+    "int8": {
+      "accuracy": 0.45524017467248906,
+      "macro_f1": 0.4381098123816229
+    }
+  },
+  "test": {
+    "accuracy": 0.45360262008733626,
+    "macro_f1": 0.43561354251608203,
+    "video_accuracy": 0.5555555555555556,
+    "video_macro_f1": 0.5439386755176229,
+    "n_videos": 108
+  },
+  "evaluation_split": "held-out test participants"
+}

@@ -1,0 +1,1448 @@
+{
+  "task": "binary",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "modalities": [
+    "eeg",
+    "ecg",
+    "ppg"
+  ],
+  "alignment_version": "timestamp_grid_v2",
+  "fold": 0,
+  "seed": 42,
+  "split_seed": 1729,
+  "n_train_windows": 5907,
+  "n_val_windows": 1566,
+  "n_val_participants": 18,
+  "parameters": 105303,
+  "accelerator_memory": {
+    "source": "acc_convert.py dense int8 network layout; mirrors frozen generated-memory scheme",
+    "width": 1.25,
+    "embedding": 24,
+    "channels": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "used_bytes": 224850,
+    "allocated_sram_bytes": 229888,
+    "allocated_sram_kib": 224.5,
+    "memories": {
+      "W": {
+        "words": 13353,
+        "bits": 64,
+        "banks": 2,
+        "depth": 6912,
+        "used_bytes": 106824,
+        "allocated_bytes": 110592
+      },
+      "P": {
+        "words": 704,
+        "bits": 64,
+        "banks": 1,
+        "depth": 768,
+        "used_bytes": 5632,
+        "allocated_bytes": 6144
+      },
+      "LUT": {
+        "words": 3072,
+        "bits": 8,
+        "banks": 1,
+        "depth": 3072,
+        "used_bytes": 3072,
+        "allocated_bytes": 3072
+      },
+      "PLUT": {
+        "words": 256,
+        "bits": 16,
+        "banks": 1,
+        "depth": 256,
+        "used_bytes": 512,
+        "allocated_bytes": 512
+      },
+      "IN": {
+        "words": 32010,
+        "bits": 8,
+        "banks": 4,
+        "depth": 8192,
+        "used_bytes": 32010,
+        "allocated_bytes": 32768
+      },
+      "A": {
+        "words": 38400,
+        "bits": 8,
+        "banks": 5,
+        "depth": 7680,
+        "used_bytes": 38400,
+        "allocated_bytes": 38400
+      },
+      "B": {
+        "words": 38400,
+        "bits": 8,
+        "banks": 5,
+        "depth": 7680,
+        "used_bytes": 38400,
+        "allocated_bytes": 38400
+      }
+    },
+    "note": "Includes W/P/LUT/PLUT and input/activation SRAM; excludes SRAM compiler overhead and peripheral/register logic."
+  },
+  "chance": 0.5,
+  "gpus": 1,
+  "window_s": 30.0,
+  "stride_s": 15.0,
+  "hyper": {
+    "lr": 0.002,
+    "wd": 0.05,
+    "width": 1.25,
+    "drop": 0.5,
+    "sdrop": 0.0,
+    "smooth": 0.0,
+    "video_balanced_loss": false,
+    "emb": 24,
+    "batch": 256,
+    "mod_dropout": 0.4,
+    "shift": 0.2,
+    "ch_drop": 0.1,
+    "epochs": 26
+  },
+  "selection": {
+    "on": "fixed_epochs",
+    "metric": "video_macro_f1",
+    "best_score": null,
+    "best_epoch": 26,
+    "best_macro_f1": null,
+    "best_window_accuracy": null,
+    "best_window_macro_f1": null,
+    "best_video_accuracy": null,
+    "best_video_macro_f1": null,
+    "n_participants": null
+  },
+  "val": {
+    "accuracy": 0.8805874840357599,
+    "macro_f1": 0.8368236438050076,
+    "video_accuracy": 0.9555555555555556,
+    "video_macro_f1": 0.9305555555555556,
+    "n_videos": 90
+  },
+  "video_prediction_aggregation": "mean window softmax probabilities per participant/video; predicted class is argmax",
+  "video_predictions": [
+    {
+      "participant_id": "002",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6686632649766074,
+        "positive": 0.33133673916260403
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7025543805211782,
+        "positive": 0.2974456148222089
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.04255131543859055,
+        "positive": 0.9574486832869681
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5179734230041504,
+        "positive": 0.4820265861021148
+      }
+    },
+    {
+      "participant_id": "002",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5773731311783195,
+        "positive": 0.4226268697530031
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8217315342691209,
+        "positive": 0.1782684719396962
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6825300306081772,
+        "positive": 0.3174699670635164
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.3643218760231608,
+        "positive": 0.6356781297608426
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7916444920831256,
+        "positive": 0.20835551112476322
+      }
+    },
+    {
+      "participant_id": "005",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7425212059170008,
+        "positive": 0.25747879780828953
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6445454061031342,
+        "positive": 0.35545460879802704
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7915263939648867,
+        "positive": 0.2084736069664359
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6272119142942958,
+        "positive": 0.37278809108667904
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8716873750090599,
+        "positive": 0.1283126346534118
+      }
+    },
+    {
+      "participant_id": "013",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.2641156829501453,
+        "positive": 0.7358843103835457
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8864236813452508,
+        "positive": 0.11357632439386281
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9162318607171377,
+        "positive": 0.08376813904437262
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9476655088365078,
+        "positive": 0.05233447156405191
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.00029614497718978924,
+        "positive": 0.9997038590280634
+      }
+    },
+    {
+      "participant_id": "016",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9685237109661102,
+        "positive": 0.031476294570893515
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7619114882416196,
+        "positive": 0.23808849954770672
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9005508422851562,
+        "positive": 0.09944916883250698
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7043422129419115,
+        "positive": 0.29565778084927136
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8759956173598766,
+        "positive": 0.12400437868200243
+      }
+    },
+    {
+      "participant_id": "018",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.1271551627861826,
+        "positive": 0.8728448340767309
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8253641741143333,
+        "positive": 0.17463582133253416
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8306255154311657,
+        "positive": 0.16937448387034237
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8621688865953021,
+        "positive": 0.13783112339054546
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6296412176207492,
+        "positive": 0.3703587929669179
+      }
+    },
+    {
+      "participant_id": "029",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9086145516484976,
+        "positive": 0.09138545143650845
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7216529250144958,
+        "positive": 0.27834708160824245
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6452314986122979,
+        "positive": 0.35476850469907123
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7650824338197708,
+        "positive": 0.23491756711155176
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5339519390836358,
+        "positive": 0.4660480674356222
+      }
+    },
+    {
+      "participant_id": "042",
+      "video_id": "6",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.09431957865231916,
+        "positive": 0.9056804305628726
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9302313383668661,
+        "positive": 0.06976865437523116
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8498688323630227,
+        "positive": 0.15013116682853755
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8799783802694745,
+        "positive": 0.12002162053977372
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "4",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.28900425923501116,
+        "positive": 0.7109957341300813
+      }
+    },
+    {
+      "participant_id": "046",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8885856550186872,
+        "positive": 0.11141434586443211
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.765334399708081,
+        "positive": 0.23466559621465422
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7623319923877716,
+        "positive": 0.23766801241254143
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.10858231441584633,
+        "positive": 0.8914176947192142
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9943975806236267,
+        "positive": 0.005602423425999505
+      }
+    },
+    {
+      "participant_id": "049",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9742145107852088,
+        "positive": 0.025785504337212235
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "1",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7676524602704577,
+        "positive": 0.23234755421678224
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8855581829945246,
+        "positive": 0.11444181793679793
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.866559486836195,
+        "positive": 0.1334405235829763
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.4096139901758809,
+        "positive": 0.5903860036479799
+      }
+    },
+    {
+      "participant_id": "055",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9199202135205269,
+        "positive": 0.08007978700334206
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8167705498635769,
+        "positive": 0.18322944326791912
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9406912095016904,
+        "positive": 0.059308781870640814
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9353242814540863,
+        "positive": 0.06467571788622688
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.31554338767340306,
+        "positive": 0.6844566127187327
+      }
+    },
+    {
+      "participant_id": "056",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.866210088133812,
+        "positive": 0.13378991489298642
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.67879764844353,
+        "positive": 0.3212023527983345
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.005793642802880066,
+        "positive": 0.9942063438264948
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8099875930282805,
+        "positive": 0.19001242010340824
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9698438234627247,
+        "positive": 0.030156190969137242
+      }
+    },
+    {
+      "participant_id": "057",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9928325600922108,
+        "positive": 0.007167448351083294
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "2",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.34660418949236993,
+        "positive": 0.6533958080567812
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "3",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7744243908673525,
+        "positive": 0.22557560144923627
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5975010610289044,
+        "positive": 0.40249893483188415
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "5",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9197350256145,
+        "positive": 0.0802649746183306
+      }
+    },
+    {
+      "participant_id": "065",
+      "video_id": "6",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9117939836449094,
+        "positive": 0.08820601128455666
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "2",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.35583451154984924,
+        "positive": 0.6441655002142254
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5888208283318414,
+        "positive": 0.41117918656931984
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.4938384359702468,
+        "positive": 0.5061615686863661
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.47441810369491577,
+        "positive": 0.5255818963050842
+      }
+    },
+    {
+      "participant_id": "068",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5347499586641788,
+        "positive": 0.46525004506111145
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "1",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.10839861709820597,
+        "positive": 0.8916013805489791
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6691247634589672,
+        "positive": 0.33087523677386343
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8432571225696139,
+        "positive": 0.15674289481507409
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.6331097980340322,
+        "positive": 0.366890213969681
+      }
+    },
+    {
+      "participant_id": "070",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7537689991295338,
+        "positive": 0.24623100738972425
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.909562047984865,
+        "positive": 0.09043796047464842
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.05270557134951416,
+        "positive": 0.947294439140119
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "4",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.860343499109149,
+        "positive": 0.13965650676982477
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "5",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9317959249019623,
+        "positive": 0.06820407941833967
+      }
+    },
+    {
+      "participant_id": "074",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9245343804359436,
+        "positive": 0.07546562431525672
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "1",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.7823682203888893,
+        "positive": 0.2176317824050784
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "2",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9495693643887838,
+        "positive": 0.05043062942826913
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "3",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 1,
+      "predicted_label": "positive",
+      "mean_probabilities": {
+        "negative": 0.31472796260526303,
+        "positive": 0.6852720254345944
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.900027765168084,
+        "positive": 0.09997224735303058
+      }
+    },
+    {
+      "participant_id": "077",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.8581375945359468,
+        "positive": 0.14186240290291607
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "2",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9550355672836304,
+        "positive": 0.04496442852541804
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "3",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9670112861527337,
+        "positive": 0.032988713692045875
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "4",
+      "n_windows": 18,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9474306735727522,
+        "positive": 0.05256931628617975
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "5",
+      "n_windows": 19,
+      "true_label_id": 1,
+      "true_label": "positive",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.5346006923600247,
+        "positive": 0.4653993033264813
+      }
+    },
+    {
+      "participant_id": "078",
+      "video_id": "6",
+      "n_windows": 16,
+      "true_label_id": 0,
+      "true_label": "negative",
+      "predicted_label_id": 0,
+      "predicted_label": "negative",
+      "mean_probabilities": {
+        "negative": 0.9689623229205608,
+        "positive": 0.031037685548653826
+      }
+    }
+  ],
+  "video_confusion_matrix": [
+    [
+      70,
+      2
+    ],
+    [
+      2,
+      16
+    ]
+  ],
+  "confusion_matrix": [
+    [
+      1095,
+      129
+    ],
+    [
+      58,
+      284
+    ]
+  ],
+  "scenarios": {
+    "normal": {
+      "accuracy": 0.8805874840357599,
+      "macro_f1": 0.8368236438050076,
+      "equal_weights": {
+        "accuracy": 0.8742017879948915,
+        "macro_f1": 0.8293255998322588
+      }
+    },
+    "EEG corrupted (noticed)": {
+      "accuracy": 0.8352490421455939,
+      "macro_f1": 0.7708885279814184,
+      "equal_weights": {
+        "accuracy": 0.8397190293742018,
+        "macro_f1": 0.7789671683588115
+      }
+    },
+    "EEG corrupted (missed)": {
+      "accuracy": 0.8461047254150702,
+      "macro_f1": 0.7841463937750045,
+      "equal_weights": {
+        "accuracy": 0.8397190293742018,
+        "macro_f1": 0.7789671683588115
+      }
+    },
+    "ECG corrupted (noticed)": {
+      "accuracy": 0.8869731800766284,
+      "macro_f1": 0.8441322262928672,
+      "equal_weights": {
+        "accuracy": 0.8825031928480205,
+        "macro_f1": 0.8390041122832113
+      }
+    },
+    "ECG corrupted (missed)": {
+      "accuracy": 0.8901660280970626,
+      "macro_f1": 0.8478306065262587,
+      "equal_weights": {
+        "accuracy": 0.8825031928480205,
+        "macro_f1": 0.8390041122832113
+      }
+    },
+    "PPG corrupted (noticed)": {
+      "accuracy": 0.8837803320561941,
+      "macro_f1": 0.8401711050497075,
+      "equal_weights": {
+        "accuracy": 0.8793103448275862,
+        "macro_f1": 0.8344785700823933
+      }
+    },
+    "PPG corrupted (missed)": {
+      "accuracy": 0.8869731800766284,
+      "macro_f1": 0.8435529998628459,
+      "equal_weights": {
+        "accuracy": 0.8793103448275862,
+        "macro_f1": 0.8344785700823933
+      }
+    },
+    "EEG missing": {
+      "accuracy": 0.5836526181353767,
+      "macro_f1": 0.46967090501121916,
+      "equal_weights": {
+        "accuracy": 0.7707535121328225,
+        "macro_f1": 0.4611836260179588
+      }
+    },
+    "only EEG": {
+      "accuracy": 0.8844189016602809,
+      "macro_f1": 0.8420592488166116,
+      "equal_weights": {
+        "accuracy": 0.8601532567049809,
+        "macro_f1": 0.8183847846405998
+      }
+    },
+    "ECG missing": {
+      "accuracy": 0.8825031928480205,
+      "macro_f1": 0.8398748091127941,
+      "equal_weights": {
+        "accuracy": 0.8748403575989783,
+        "macro_f1": 0.8321154149090718
+      }
+    },
+    "only ECG": {
+      "accuracy": 0.6372924648786717,
+      "macro_f1": 0.4753694581280788,
+      "equal_weights": {
+        "accuracy": 0.7515964240102171,
+        "macro_f1": 0.46839141396291323
+      }
+    },
+    "PPG missing": {
+      "accuracy": 0.8812260536398467,
+      "macro_f1": 0.8375493304004658,
+      "equal_weights": {
+        "accuracy": 0.8697318007662835,
+        "macro_f1": 0.8273335567350204
+      }
+    },
+    "only PPG": {
+      "accuracy": 0.5561941251596424,
+      "macro_f1": 0.4641620161927573,
+      "equal_weights": {
+        "accuracy": 0.7816091954022989,
+        "macro_f1": 0.43870967741935485
+      }
+    }
+  },
+  "fixed_point_weights": {
+    "int16": {
+      "accuracy": 0.8805874840357599,
+      "macro_f1": 0.8368236438050076
+    },
+    "int8": {
+      "accuracy": 0.8831417624521073,
+      "macro_f1": 0.8397332186512062
+    }
+  },
+  "test": {
+    "accuracy": 0.8805874840357599,
+    "macro_f1": 0.8368236438050076,
+    "video_accuracy": 0.9555555555555556,
+    "video_macro_f1": 0.9305555555555556,
+    "n_videos": 90
+  },
+  "evaluation_split": "held-out test participants"
+}

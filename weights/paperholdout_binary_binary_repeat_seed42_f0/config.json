@@ -1,0 +1,60 @@
+{
+  "task": "binary",
+  "task_definition": "positive versus negative; neutral windows excluded",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "modalities": [
+    "eeg",
+    "ecg",
+    "ppg"
+  ],
+  "alignment_version": "timestamp_grid_v2",
+  "alignment": "per-sample timestamp interpolation to EEG-anchored video time grid; shared window starts across modalities",
+  "fs": {
+    "eeg": 125,
+    "ecg": 128,
+    "ppg": 64
+  },
+  "window_s": 30.0,
+  "emb": 32,
+  "width": 2.0,
+  "eeg_channels": 7,
+  "eeg_channel_names": [
+    "FP1",
+    "FPZ",
+    "FP2",
+    "AF3",
+    "AF4",
+    "F7",
+    "F8"
+  ],
+  "source_fs": {
+    "eeg": 250.0,
+    "ecg": 512.0,
+    "ppg": 64.0
+  },
+  "bands_hz": {
+    "eeg": [
+      1,
+      45
+    ],
+    "ecg": [
+      0.5,
+      40
+    ],
+    "ppg": [
+      0.5,
+      8
+    ]
+  },
+  "normalisation": "per participant, per channel: (x - median) / IQR, clipped to +-20",
+  "sqi": {
+    "eeg": "power 1-40 Hz / 0.5-60 Hz",
+    "ecg": "power 5-25 Hz / 0.5-60 Hz",
+    "ppg": "power 0.5-4 Hz / 0.3-15 Hz",
+    "missing_or_flat": 0
+  },
+  "fusion": "weights = sqi^exp(log_gamma), normalised to sum 1"
+}

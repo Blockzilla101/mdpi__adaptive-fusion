@@ -1,0 +1,134 @@
+{
+  "task": "valence",
+  "task_definition": "three labels: negative, neutral, positive",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "modalities": [
+    "eeg",
+    "ecg",
+    "ppg"
+  ],
+  "alignment_version": "timestamp_grid_v2",
+  "alignment": "per-sample timestamp interpolation to EEG-anchored video time grid; shared window starts across modalities",
+  "fs": {
+    "eeg": 125,
+    "ecg": 128,
+    "ppg": 64
+  },
+  "window_s": 20.0,
+  "emb": 32,
+  "width": 2.0,
+  "accelerator_memory": {
+    "source": "acc_convert.py dense int8 network layout; mirrors frozen generated-memory scheme",
+    "width": 2.0,
+    "embedding": 32,
+    "channels": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "used_bytes": 375676,
+    "allocated_sram_bytes": 379392,
+    "allocated_sram_kib": 370.5,
+    "memories": {
+      "W": {
+        "words": 32540,
+        "bits": 64,
+        "banks": 4,
+        "depth": 8192,
+        "used_bytes": 260320,
+        "allocated_bytes": 262144
+      },
+      "P": {
+        "words": 1064,
+        "bits": 64,
+        "banks": 1,
+        "depth": 1280,
+        "used_bytes": 8512,
+        "allocated_bytes": 10240
+      },
+      "LUT": {
+        "words": 3072,
+        "bits": 8,
+        "banks": 1,
+        "depth": 3072,
+        "used_bytes": 3072,
+        "allocated_bytes": 3072
+      },
+      "PLUT": {
+        "words": 256,
+        "bits": 16,
+        "banks": 1,
+        "depth": 256,
+        "used_bytes": 512,
+        "allocated_bytes": 512
+      },
+      "IN": {
+        "words": 21340,
+        "bits": 8,
+        "banks": 3,
+        "depth": 7168,
+        "used_bytes": 21340,
+        "allocated_bytes": 21504
+      },
+      "A": {
+        "words": 40960,
+        "bits": 8,
+        "banks": 5,
+        "depth": 8192,
+        "used_bytes": 40960,
+        "allocated_bytes": 40960
+      },
+      "B": {
+        "words": 40960,
+        "bits": 8,
+        "banks": 5,
+        "depth": 8192,
+        "used_bytes": 40960,
+        "allocated_bytes": 40960
+      }
+    },
+    "note": "Includes W/P/LUT/PLUT and input/activation SRAM; excludes SRAM compiler overhead and peripheral/register logic."
+  },
+  "eeg_channels": 7,
+  "eeg_channel_names": [
+    "FP1",
+    "FPZ",
+    "FP2",
+    "AF3",
+    "AF4",
+    "F7",
+    "F8"
+  ],
+  "source_fs": {
+    "eeg": 250.0,
+    "ecg": 512.0,
+    "ppg": 64.0
+  },
+  "bands_hz": {
+    "eeg": [
+      1,
+      45
+    ],
+    "ecg": [
+      0.5,
+      40
+    ],
+    "ppg": [
+      0.5,
+      8
+    ]
+  },
+  "normalisation": "per participant, per channel: (x - median) / IQR, clipped to +-20",
+  "sqi": {
+    "eeg": "power 1-40 Hz / 0.5-60 Hz",
+    "ecg": "power 5-25 Hz / 0.5-60 Hz",
+    "ppg": "power 0.5-4 Hz / 0.3-15 Hz",
+    "missing_or_flat": 0
+  },
+  "fusion": "weights = sqi^exp(log_gamma), normalised to sum 1"
+}

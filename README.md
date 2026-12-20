@@ -9,8 +9,11 @@ The accelerator is attached to the open-source CORE-V Wally RISC-V core.
 
 ```
 model/         data import, training and evaluation of the fusion network (Python, PyTorch)
-accelerator/   accelerator RTL, int8 converter, bit-exact golden model, testbenches, C driver
+accelerator/   accelerator RTL, int8 converter, bit-exact golden model, testbench, C driver
 wally/         CORE-V Wally integration: patch script, patch, SoC test program
+weights/       trained models (weights.npz, model.pt, config.json, metrics.json)
+  memoryholdout_*  the network shapes built in hardware (80 % / 20 % participant hold-out)
+  paperholdout_*   the hold-out models of the accuracy results
 results/       results of the paper
   training/      summary.csv: accuracy / macro-F1 of every training run (window and video level)
                  summary_unaligned.csv: earlier runs, before the timestamp alignment of the
@@ -83,11 +86,14 @@ and the window caches to `model/model/cache_timestamp_grid_v2_<window>s_<stride>
 
 ## 3. Accelerator: conversion and RTL simulation
 
+The trained models of the paper are in `weights/`, so this step does not need the training
+step. `CALIB` (a window cache from training) is optional, see below.
+
 ```sh
 cd accelerator
 uv sync
-RUN=../model/runs/memoryholdout_valence_memopt_20261127_f0_seed42_f0
-CACHE=../model/model/cache_timestamp_grid_v2_20s_10s.npz
+RUN=../weights/memoryholdout_valence_memopt_20261127_f0_seed42_f0
+CACHE=../model/model/cache_timestamp_grid_v2_20s_10s.npz   # from step 2, optional
 
 make convert WEIGHTS=$RUN/weights.npz CALIB=$CACHE   # int8 model, rtl/gen, firmware header
 make vectors CALIB=$CACHE                             # test vectors from the bit-exact model
@@ -98,7 +104,9 @@ make sim_sram                                         # SRAM build (behavioural 
 `make vectors FUSION=eq` generates the equal-weight baseline. The window settings of the
 paper's chips are 30 s / 15 s for emotion and binary valence and 20 s / 10 s for three-class
 valence. Without `CALIB` the tools calibrate on synthetic windows: the RTL check still works,
-but the accuracy report in `work/convert/report.txt` does not mean anything.
+but the int8 scales differ from the chip's and the accuracy report in
+`work/convert/report.txt` does not mean anything. The caches are not distributed (they are
+derived from the dataset, about 900 MB each); step 2 rebuilds them.
 
 ## 4. CORE-V Wally SoC
 
