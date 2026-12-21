@@ -22,6 +22,7 @@ results/       results of the paper
   normal/        post-layout, SRAM macros without power gating: quality-weighted (qw_*) and
                  equal-weight baseline (eq_*) results per task
   power_gated/   post-layout, SRAM macros with power gating and retention (the numbers in the paper)
+    wally/       (in both runs) CORE-V Wally core + accelerator: SoC energy per inference
 ```
 
 `model/` and `accelerator/` have their own README with more detail.
@@ -155,6 +156,13 @@ included. Because of this:
 energy per inference and per case, and layout pictures. Each run has a `summary.txt` and
 `summary.csv` across all models, and one folder per model with `summary.txt`,
 `results.json` and `macros.tex` (the LaTeX macros used in the paper).
+
+`results/<run>/wally/` holds the SoC results: for each model, `soc_energy.txt` / `.csv` give
+the power of the Wally core in each phase (setup, quality estimation, waiting for the
+accelerator, reading the result) and the energy per inference of core, firmware and
+accelerator for the six test cases; `soc_energy.csv` combines all models. The header of
+each `soc_energy.txt` names the accelerator results it used. `figures/` has the layout of
+the core.
 
 ## Citation
 

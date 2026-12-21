@@ -1,0 +1,12 @@
+SoC energy: qw_emotion6 (accelerator results/normal/qw_emotion6/summary.txt, core view_typ tt 1.0 V 25 C)
+core with zero switching activity (clock only): 52.875 mW
+read phase of +wait_only cases (*) from qw_emotion6/c5; t_wait - t_inf of qw_emotion6/c5 = 440.7 us
+
+  case                      P_setup   P_sqi  P_wait  P_read     t_sqi    t_wait     t_inf     E_acc   E_wait     E_fw     E_SoC   core E_SoC,sim
+                                 mW      mW      mW      mW        us        us        us        uJ       uJ       uJ        uJ      %        uJ
+  c0*hw_sqi_all_good         49.195  40.308  48.116  58.590    8645.2   18340.3   17899.6    397.39   861.26  348.629   1607.28  75.3%   1632.21
+  c1*hw_sqi_ppg_corrupted    49.226  40.320  48.129  58.590    8645.2   18340.3   17899.6    397.13   861.50  348.727   1607.36  75.3%   1632.30
+  c2*hw_sqi_ecg_flat_5eeg    49.199  40.277  47.987  58.590    8645.2   11730.9   11290.2    280.28   541.78  348.360   1170.42  76.1%   1195.29
+  c3*sw_ecg_missing          49.599       -  47.894  58.590       0.0   11730.9   11290.2    198.04   540.74    0.168    738.95  73.2%    763.78
+  c4*sw_ppg_below_thresh     49.205       -  47.878  58.590       0.0   15033.3   14592.6    256.16   698.67    0.168    955.00  73.2%    979.83
+  c5 sw_all_missing          48.762       -  47.864  58.590       0.0     443.8       3.1      0.03     0.15    0.168      0.35  91.2%     25.17

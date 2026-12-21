@@ -1,0 +1,12 @@
+SoC energy: qw_valence3 (accelerator results/normal/qw_valence3/summary.txt, core view_typ tt 1.0 V 25 C)
+core with zero switching activity (clock only): 21.564 mW
+read phase of +wait_only cases (*) from qw_valence3/c3; t_wait - t_inf of qw_valence3/c3 = 294.1 us
+
+  case                      P_setup   P_sqi  P_wait  P_read     t_sqi    t_wait     t_inf     E_acc   E_wait     E_fw     E_SoC   core E_SoC,sim
+                                 mW      mW      mW      mW        us        us        us        uJ       uJ       uJ        uJ      %        uJ
+  c0*hw_sqi_all_good         28.682  20.001  12.347  37.154    5764.4   73089.4   72795.4   1967.03   898.82  115.390   2981.24  34.0%   2989.44
+  c1*hw_sqi_ppg_corrupted    28.721  19.997  12.353  37.154    5764.4   73089.4   72795.4   1961.50   899.21  115.366   2976.07  34.1%   2984.27
+  c2*hw_sqi_ecg_flat_5eeg    28.627  19.982  12.303  37.154    5764.4   44508.8   44214.7   1231.36   543.97  115.278   1890.61  34.9%   1898.79
+  c3 sw_ecg_missing          30.530       -  12.352  37.154       0.0   44508.8   44214.7   1134.89   546.15    0.104   1681.15  32.5%   1689.34
+  c4*sw_ppg_below_thresh     30.075       -  12.335  37.154       0.0   58793.6   58499.5   1497.49   721.61    0.104   2219.20  32.5%   2227.39
+  c5 sw_all_missing          29.475       -  12.347  37.259       0.0     296.9       3.0      0.05     0.04    0.099      0.19  72.3%      8.38

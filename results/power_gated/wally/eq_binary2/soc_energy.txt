@@ -1,0 +1,12 @@
+SoC energy: eq_binary2 (accelerator results/normal/eq_binary2/summary.txt, core view_typ tt 1.0 V 25 C)
+core with zero switching activity (clock only): 21.564 mW
+read phase of +wait_only cases (*) from qw_binary2/c5; t_wait - t_inf of qw_binary2/c5 = 440.7 us
+
+  case                      P_setup   P_sqi  P_wait  P_read     t_sqi    t_wait     t_inf     E_acc   E_wait     E_fw     E_SoC   core E_SoC,sim
+                                 mW      mW      mW      mW        us        us        us        uJ       uJ       uJ        uJ      %        uJ
+  c0*eq_all_good             30.493       -  12.354  36.103       0.0   46093.9   45653.2    953.16   563.99    0.089   1517.24  37.2%   1527.65
+  c1*eq_ppg_corrupted        30.494       -  12.366  36.103       0.0   46093.9   45653.2    949.64   564.57    0.089   1514.30  37.3%   1524.72
+  c2*eq_ecg_flat_5eeg        30.467       -  12.314  36.103       0.0   46093.9   45653.2    952.48   562.19    0.089   1514.76  37.1%   1525.15
+  c3*eq_ecg_missing          30.494       -  12.354  36.103       0.0   46093.9   45653.2    949.12   563.98    0.089   1513.19  37.3%   1523.60
+  c4*eq_ppg_below_thresh     30.494       -  12.359  36.103       0.0   46093.9   45653.2    949.30   564.23    0.089   1513.61  37.3%   1524.03
+  c5*eq_all_missing          30.494       -  12.347  36.103       0.0   46093.9   45653.2    948.79   563.68    0.089   1512.56  37.3%   1522.96
