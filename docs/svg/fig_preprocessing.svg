@@ -1,0 +1,2092 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 1170 578.30066"
+   width="1170"
+   height="578.30066"
+   id="svg148"
+   sodipodi:docname="fig_preprocessing.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview148"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.59952985"
+     inkscape:cx="216.83658"
+     inkscape:cy="301.90323"
+     inkscape:window-width="1912"
+     inkscape:window-height="1008"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg148" />
+  <!-- svg-source:excalidraw -->
+  <metadata
+     id="metadata1" />
+  <defs
+     id="defs1">
+    <style
+       class="style-fonts"
+       id="style1">
+      @font-face { font-family: Nunito; src: url(data:font/woff2;base64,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); }</style>
+  </defs>
+  <rect
+     x="0"
+     y="0"
+     width="1170"
+     height="574.47925"
+     fill="#ffffff"
+     id="rect1"
+     style="stroke-width:0.96259" />
+  <g
+     stroke-linecap="round"
+     transform="matrix(1.0000408,0,0,0.93927466,9.9764934,9.9752075)"
+     id="g2">
+    <path
+       d="m 32,0 c 280.32,0 560.64,0 1086,0 21.33,0 32,10.67 32,32 0,172.17 0,344.33 0,536 0,21.33 -10.67,32 -32,32 -303,0 -606,0 -1086,0 C 10.67,600 0,589.33 0,568 0,393.32 0,218.64 0,32 0,10.67 10.67,0 32,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path1" />
+    <path
+       d="M 32,0 C 334.5,0 637,0 1118,0 M 32,0 c 394.87,0 789.75,0 1086,0 m 0,0 c 21.33,0 32,10.67 32,32 M 1118,0 c 21.33,0 32,10.67 32,32 m 0,0 c 0,161.93 0,323.86 0,536 m 0,-536 c 0,204.36 0,408.73 0,536 m 0,0 c 0,21.33 -10.67,32 -32,32 m 32,-32 c 0,21.33 -10.67,32 -32,32 m 0,0 c -342.33,0 -684.66,0 -1086,0 m 1086,0 c -225.78,0 -451.56,0 -1086,0 m 0,0 C 10.67,600 0,589.33 0,568 m 32,32 C 10.67,600 0,589.33 0,568 m 0,0 C 0,454.07 0,340.14 0,32 M 0,568 C 0,424.96 0,281.92 0,32 m 0,0 C 0,10.67 10.67,0 32,0 M 0,32 C 0,10.67 10.67,0 32,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path2" />
+  </g>
+  <g
+     transform="translate(55.9,20)"
+     id="g3">
+    <text
+       font-weight="bold"
+       x="44.099998"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text2">Recorded</text>
+    <text
+       font-weight="bold"
+       x="44.099998"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text3">Signal</text>
+  </g>
+  <g
+     transform="translate(247.09,20)"
+     id="g5">
+    <text
+       font-weight="bold"
+       x="51.91"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text4">Timestamp</text>
+    <text
+       font-weight="bold"
+       x="51.91"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text5">Alignment</text>
+  </g>
+  <g
+     transform="translate(435.97,20)"
+     id="g7">
+    <text
+       font-weight="bold"
+       x="55.029999"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text6">Polyphase</text>
+    <text
+       font-weight="bold"
+       x="55.029999"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text7">Resampling</text>
+  </g>
+  <g
+     transform="translate(613.37,20)"
+     id="g9">
+    <text
+       font-weight="bold"
+       x="53.630001"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text8">Zero-Phase</text>
+    <text
+       font-weight="bold"
+       x="53.630001"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text9">Band-Pass</text>
+  </g>
+  <g
+     transform="translate(797.07,20)"
+     id="g11">
+    <text
+       font-weight="bold"
+       x="70.93"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text10">Per-Participant</text>
+    <text
+       font-weight="bold"
+       x="70.93"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text11">Scaling</text>
+  </g>
+  <g
+     transform="translate(1010.72,20)"
+     id="g13">
+    <text
+       font-weight="bold"
+       x="61.279999"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text12">Windowing,</text>
+    <text
+       font-weight="bold"
+       x="61.279999"
+       y="44.080002"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text13">50% Overlap</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(25,82)"
+     id="g14">
+    <path
+       d="m 26,0 c 30.04,0 60.08,0 98,0 17.33,0 26,8.67 26,26 0,17.12 0,34.24 0,52 0,17.33 -8.67,26 -26,26 -27.58,0 -55.17,0 -98,0 C 8.67,104 0,95.33 0,78 0,57.83 0,37.67 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path13" />
+    <path
+       d="m 26,0 c 35.81,0 71.63,0 98,0 M 26,0 c 20.87,0 41.74,0 98,0 m 0,0 c 17.33,0 26,8.67 26,26 M 124,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,15.38 0,30.76 0,52 m 0,-52 c 0,19.69 0,39.38 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -30.27,0 -60.54,0 -98,0 m 98,0 c -22.21,0 -44.43,0 -98,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,61.72 0,45.45 0,26 M 0,78 C 0,67.47 0,56.95 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#1f497d"
+       stroke-width="2.5"
+       fill="none"
+       id="path14" />
+  </g>
+  <g
+     transform="translate(35,88)"
+     id="g15">
+    <text
+       font-weight="bold"
+       x="0"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#1f497d"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text14">EEG</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g17">
+    <g
+       transform="translate(37,136)"
+       id="g16">
+      <path
+         d="M 0,0 C 0.59,-1.56 1.17,-3.12 2.1,-5.57 M 0,0 c 0.43,-1.13 0.85,-2.27 2.1,-5.57 m 0,0 c 0.83,-1.12 1.66,-2.24 2.1,-2.84 m -2.1,2.84 c 0.5,-0.68 1,-1.35 2.1,-2.84 m 0,0 c 0.78,0.16 1.56,0.32 2.1,0.43 M 4.2,-8.41 c 0.61,0.13 1.21,0.25 2.1,0.43 m 0,0 c 0.8,0.62 1.6,1.24 2.1,1.64 M 6.3,-7.98 c 0.45,0.35 0.91,0.7 2.1,1.64 m 0,0 c 0.84,-0.03 1.67,-0.05 2.1,-0.06 m -2.1,0.06 c 0.56,-0.02 1.12,-0.04 2.1,-0.06 m 0,0 c 0.78,-1.14 1.56,-2.28 2.1,-3.07 m -2.1,3.07 c 0.43,-0.63 0.86,-1.26 2.1,-3.07 m 0,0 c 0.82,-1.82 1.64,-3.65 2.1,-4.67 m -2.1,4.67 c 0.52,-1.16 1.04,-2.31 2.1,-4.67 m 0,0 c 0.53,-0.83 1.06,-1.67 2.1,-3.29 m -2.1,3.29 c 0.82,-1.28 1.63,-2.56 2.1,-3.29 m 0,0 c 0.5,0.05 0.99,0.1 2.1,0.22 m -2.1,-0.22 c 0.7,0.07 1.41,0.15 2.1,0.22 m 0,0 c 0.56,0.88 1.12,1.75 2.1,3.29 m -2.1,-3.29 c 0.5,0.79 1,1.57 2.1,3.29 m 0,0 c 0.6,1.04 1.19,2.09 2.1,3.67 M 21,-13.92 c 0.47,0.82 0.94,1.64 2.1,3.67 m 0,0 c 0.45,0.3 0.91,0.6 2.1,1.39 m -2.1,-1.39 c 0.67,0.45 1.35,0.89 2.1,1.39 m 0,0 c 0.72,-0.48 1.44,-0.96 2.1,-1.4 m -2.1,1.4 c 0.83,-0.56 1.66,-1.11 2.1,-1.4 m 0,0 c 0.56,-0.55 1.11,-1.11 2.1,-2.09 m -2.1,2.09 c 0.6,-0.6 1.2,-1.2 2.1,-2.09 m 0,0 c 0.58,0.03 1.16,0.07 2.1,0.12 m -2.1,-0.12 c 0.69,0.04 1.37,0.08 2.1,0.12 m 0,0 c 0.7,1.22 1.4,2.43 2.1,3.65 m -2.1,-3.65 c 0.59,1.03 1.18,2.06 2.1,3.65 m 0,0 c 0.45,1.24 0.9,2.48 2.1,5.77 m -2.1,-5.77 c 0.59,1.62 1.18,3.23 2.1,5.77 m 0,0 c 0.63,1.47 1.27,2.93 2.1,4.86 m -2.1,-4.86 c 0.72,1.66 1.44,3.32 2.1,4.86 m 0,0 c 0.72,0.6 1.43,1.21 2.1,1.77 M 37.8,2.05 c 0.66,0.55 1.31,1.11 2.1,1.77 m 0,0 C 40.34,3.63 40.79,3.44 42,2.91 M 39.9,3.82 C 40.73,3.46 41.55,3.11 42,2.91 m 0,0 c 0.63,-0.3 1.26,-0.6 2.1,-0.99 M 42,2.91 c 0.57,-0.27 1.14,-0.54 2.1,-0.99 m 0,0 c 0.55,0.4 1.1,0.8 2.1,1.53 M 44.1,1.92 c 0.53,0.38 1.06,0.77 2.1,1.53 m 0,0 C 47.04,5.23 47.87,7 48.3,7.91 M 46.2,3.45 c 0.82,1.75 1.65,3.5 2.1,4.46 m 0,0 c 0.45,1.12 0.9,2.24 2.1,5.23 M 48.3,7.91 c 0.47,1.18 0.95,2.36 2.1,5.23 m 0,0 c 0.84,1.19 1.67,2.38 2.1,2.98 m -2.1,-2.98 c 0.64,0.9 1.27,1.8 2.1,2.98 m 0,0 c 0.81,-0.25 1.61,-0.5 2.1,-0.65 m -2.1,0.65 c 0.66,-0.2 1.31,-0.4 2.1,-0.65 m 0,0 c 0.68,-0.95 1.36,-1.91 2.1,-2.95 m -2.1,2.95 c 0.46,-0.65 0.93,-1.31 2.1,-2.95 m 0,0 c 0.53,-0.59 1.05,-1.17 2.1,-2.33 m -2.1,2.33 c 0.42,-0.47 0.84,-0.93 2.1,-2.33 m 0,0 c 0.54,0.11 1.08,0.22 2.1,0.42 m -2.1,-0.42 c 0.75,0.15 1.5,0.3 2.1,0.42 m 0,0 c 0.53,0.68 1.06,1.36 2.1,2.7 m -2.1,-2.7 c 0.56,0.73 1.13,1.45 2.1,2.7 m 0,0 c 0.71,0.79 1.42,1.58 2.1,2.33 M 63,13.31 c 0.65,0.73 1.3,1.45 2.1,2.33 m 0,0 c 0.8,-0.26 1.61,-0.52 2.1,-0.68 m -2.1,0.68 c 0.81,-0.26 1.62,-0.53 2.1,-0.68 m 0,0 c 0.78,-1.55 1.56,-3.09 2.1,-4.14 m -2.1,4.14 c 0.56,-1.11 1.13,-2.22 2.1,-4.14 m 0,0 C 70.14,8.65 70.98,6.49 71.4,5.4 m -2.1,5.42 C 69.96,9.11 70.63,7.4 71.4,5.4 m 0,0 C 71.86,4.59 72.32,3.78 73.5,1.69 M 71.4,5.4 c 0.45,-0.8 0.9,-1.59 2.1,-3.71 m 0,0 c 0.46,-0.12 0.92,-0.24 2.1,-0.56 m -2.1,0.56 c 0.64,-0.17 1.29,-0.34 2.1,-0.56 m 0,0 c 0.83,0.5 1.66,1.01 2.1,1.28 M 75.6,1.13 c 0.67,0.41 1.34,0.82 2.1,1.28 m 0,0 c 0.66,0.07 1.32,0.14 2.1,0.22 M 77.7,2.41 c 0.63,0.07 1.26,0.13 2.1,0.22 m 0,0 C 80.39,1.82 80.99,1 81.9,-0.25 m -2.1,2.88 c 0.72,-0.99 1.45,-1.98 2.1,-2.88 m 0,0 c 0.67,-1.74 1.35,-3.49 2.1,-5.44 m -2.1,5.44 c 0.69,-1.79 1.38,-3.59 2.1,-5.44 m 0,0 c 0.68,-1.7 1.35,-3.41 2.1,-5.29 M 84,-5.69 c 0.51,-1.29 1.02,-2.58 2.1,-5.29 m 0,0 c 0.48,-0.56 0.97,-1.11 2.1,-2.41 m -2.1,2.41 c 0.67,-0.77 1.33,-1.53 2.1,-2.41 m 0,0 c 0.44,0.21 0.87,0.42 2.1,1 m -2.1,-1 c 0.75,0.36 1.5,0.72 2.1,1 m 0,0 c 0.84,0.93 1.67,1.86 2.1,2.33 m -2.1,-2.33 c 0.58,0.65 1.16,1.3 2.1,2.33 m 0,0 c 0.63,0.23 1.26,0.45 2.1,0.75 m -2.1,-0.75 c 0.47,0.17 0.94,0.34 2.1,0.75 m 0,0 c 0.7,-0.74 1.41,-1.47 2.1,-2.19 m -2.1,2.19 c 0.66,-0.69 1.32,-1.37 2.1,-2.19 m 0,0 c 0.45,-0.8 0.9,-1.61 2.1,-3.73 m -2.1,3.73 c 0.76,-1.36 1.53,-2.71 2.1,-3.73 m 0,0 c 0.66,-0.73 1.31,-1.46 2.1,-2.33 m -2.1,2.33 c 0.46,-0.51 0.93,-1.03 2.1,-2.33 m 0,0 c 0.48,0.28 0.96,0.55 2.1,1.2 m -2.1,-1.2 c 0.62,0.35 1.23,0.71 2.1,1.2 m 0,0 c 0.76,1.54 1.52,3.07 2.1,4.24 m -2.1,-4.24 c 0.6,1.2 1.19,2.4 2.1,4.24 m 0,0 c 0.58,1.27 1.17,2.54 2.1,4.57 m -2.1,-4.57 c 0.67,1.45 1.34,2.91 2.1,4.57 m 0,0 c 0.58,0.61 1.16,1.21 2.1,2.21 m -2.1,-2.21 c 0.59,0.62 1.17,1.23 2.1,2.21 m 0,0 c 0.75,-0.24 1.5,-0.48 2.1,-0.68 m -2.1,0.68 c 0.7,-0.23 1.41,-0.45 2.1,-0.68 m 0,0 c 0.84,-0.59 1.68,-1.19 2.1,-1.48 m -2.1,1.48 c 0.57,-0.4 1.15,-0.81 2.1,-1.48 m 0,0 c 0.67,0.19 1.34,0.38 2.1,0.59 m -2.1,-0.59 c 0.49,0.13 0.97,0.27 2.1,0.59 m 0,0 c 0.51,0.97 1.03,1.95 2.1,3.97 m -2.1,-3.97 c 0.47,0.89 0.94,1.78 2.1,3.97 m 0,0 c 0.59,1.67 1.18,3.33 2.1,5.93 m -2.1,-5.93 c 0.59,1.68 1.19,3.36 2.1,5.93 m 0,0 c 0.59,1.36 1.18,2.72 2.1,4.86 m -2.1,-4.86 c 0.8,1.84 1.59,3.69 2.1,4.86 m 0,0 c 0.45,0.34 0.89,0.69 2.1,1.61 m -2.1,-1.61 c 0.76,0.58 1.51,1.16 2.1,1.61 m 0,0 c 0.7,-0.41 1.4,-0.82 2.1,-1.23 m -2.1,1.23 c 0.58,-0.34 1.16,-0.68 2.1,-1.23"
+         stroke="#1f497d"
+         stroke-width="2.5"
+         fill="none"
+         id="path15" />
+    </g>
+  </g>
+  <mask
+     id="mask17" />
+  <g
+     transform="translate(44.011,160)"
+     id="g18">
+    <text
+       font-weight="bold"
+       x="55.988998"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text17">7 Ch., 250 Hz</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(213,82)"
+     id="g19">
+    <path
+       d="m 26,0 c 46.18,0 92.36,0 120,0 17.33,0 26,8.67 26,26 0,14.04 0,28.08 0,52 0,17.33 -8.67,26 -26,26 -26.88,0 -53.76,0 -120,0 C 8.67,104 0,95.33 0,78 0,60.95 0,43.91 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#dce6f2"
+       id="path18" />
+    <path
+       d="m 26,0 c 39.29,0 78.58,0 120,0 M 26,0 c 28.07,0 56.14,0 120,0 m 0,0 c 17.33,0 26,8.67 26,26 M 146,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,17.65 0,35.3 0,52 m 0,-52 c 0,11.35 0,22.69 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -43.3,0 -86.6,0 -120,0 m 120,0 c -37.49,0 -74.98,0 -120,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,62.39 0,46.78 0,26 M 0,78 C 0,65.19 0,52.38 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path19" />
+  </g>
+  <g
+     transform="translate(240.185,100.25)"
+     id="g21">
+    <text
+       font-weight="bold"
+       x="58.814999"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text19">Video Interval</text>
+    <text
+       font-weight="bold"
+       x="58.814999"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text20">on the EEG</text>
+    <text
+       font-weight="bold"
+       x="58.814999"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text21">Sample Axis</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(423,82)"
+     id="g22">
+    <path
+       d="m 26,0 c 31.36,0 62.72,0 84,0 17.33,0 26,8.67 26,26 0,13.59 0,27.18 0,52 0,17.33 -8.67,26 -26,26 -28.27,0 -56.54,0 -84,0 C 8.67,104 0,95.33 0,78 0,58.12 0,38.23 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path21" />
+    <path
+       d="m 26,0 c 24.09,0 48.18,0 84,0 M 26,0 c 26.7,0 53.4,0 84,0 m 0,0 c 17.33,0 26,8.67 26,26 M 110,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,16.22 0,32.44 0,52 m 0,-52 c 0,20.31 0,40.61 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -18.49,0 -36.98,0 -84,0 m 84,0 c -31.44,0 -62.87,0 -84,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,57.58 0,37.16 0,26 M 0,78 C 0,66.22 0,54.44 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path22" />
+  </g>
+  <g
+     transform="translate(454.502,107)"
+     id="g23">
+    <text
+       font-weight="bold"
+       x="36.498001"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text22">125 Hz</text>
+  </g>
+  <g
+     transform="translate(442.985,138.5)"
+     id="g24">
+    <text
+       font-weight="bold"
+       x="48.014999"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text23">Model Rate</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(597,82)"
+     id="g25">
+    <path
+       d="m 26,0 c 31.06,0 62.12,0 88,0 17.33,0 26,8.67 26,26 0,10.56 0,21.13 0,52 0,17.33 -8.67,26 -26,26 -33.42,0 -66.84,0 -88,0 C 8.67,104 0,95.33 0,78 0,57.21 0,36.42 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path24" />
+    <path
+       d="m 26,0 c 30.32,0 60.65,0 88,0 M 26,0 c 33.04,0 66.08,0 88,0 m 0,0 c 17.33,0 26,8.67 26,26 M 114,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,11.38 0,22.77 0,52 m 0,-52 c 0,11.18 0,22.36 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -30.57,0 -61.15,0 -88,0 m 88,0 c -21.37,0 -42.74,0 -88,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,66.07 0,54.15 0,26 M 0,78 C 0,66.12 0,54.24 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path25" />
+  </g>
+  <g
+     transform="translate(625.002,107)"
+     id="g26">
+    <text
+       font-weight="bold"
+       x="41.998001"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text25">1–45 Hz</text>
+  </g>
+  <g
+     transform="translate(626.437,138.5)"
+     id="g27">
+    <text
+       font-weight="bold"
+       x="40.563"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text26">Passband</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(775,82)"
+     id="g28">
+    <path
+       d="m 26,0 c 38.08,0 76.16,0 134,0 17.33,0 26,8.67 26,26 0,20.41 0,40.82 0,52 0,17.33 -8.67,26 -26,26 -36.51,0 -73.01,0 -134,0 C 8.67,104 0,95.33 0,78 0,58.08 0,38.15 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path27" />
+    <path
+       d="M 26,0 C 54.89,0 83.77,0 160,0 M 26,0 c 49.85,0 99.7,0 134,0 m 0,0 c 17.33,0 26,8.67 26,26 M 160,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,11.88 0,23.76 0,52 m 0,-52 c 0,12.3 0,24.6 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -49.64,0 -99.28,0 -134,0 m 134,0 c -36.71,0 -73.42,0 -134,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,59.7 0,41.39 0,26 M 0,78 C 0,57.79 0,37.58 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path28" />
+  </g>
+  <g
+     transform="translate(790.087,100.25)"
+     id="g30">
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text28">(x − Median) / IQR,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text29">Per Channel,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text30">Clipped to ±20</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(999,82)"
+     id="g31">
+    <path
+       d="m 26,0 c 18.9,0 37.81,0 94,0 17.33,0 26,8.67 26,26 0,11.76 0,23.52 0,52 0,17.33 -8.67,26 -26,26 -21.37,0 -42.74,0 -94,0 C 8.67,104 0,95.33 0,78 0,62.51 0,47.02 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path30" />
+    <path
+       d="m 26,0 c 37.23,0 74.46,0 94,0 M 26,0 c 24.45,0 48.89,0 94,0 m 0,0 c 17.33,0 26,8.67 26,26 M 120,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,18.63 0,37.25 0,52 m 0,-52 c 0,12.13 0,24.25 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -36.71,0 -73.42,0 -94,0 m 94,0 c -18.91,0 -37.83,0 -94,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,59.98 0,41.95 0,26 M 0,78 C 0,65.48 0,52.95 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path31" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1021,90)"
+     id="g32">
+    <path
+       d="M 0,0 C 18.37,0 36.75,0 62,0 M 0,0 c 17.4,0 34.81,0 62,0 m 0,0 c 0,9.6 0,19.19 0,30 M 62,0 c 0,10.9 0,21.81 0,30 m 0,0 C 49.52,30 37.04,30 0,30 m 62,0 C 49.3,30 36.6,30 0,30 m 0,0 C 0,21.48 0,12.96 0,0 M 0,30 C 0,22.1 0,14.2 0,0"
+       stroke="#1f497d"
+       stroke-width="2"
+       fill="none"
+       id="path32" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1061,98)"
+     id="g33">
+    <path
+       d="M 0,0 C 23,0 45.99,0 62,0 M 0,0 c 23.01,0 46.02,0 62,0 m 0,0 c 0,11.92 0,23.83 0,30 M 62,0 c 0,6.31 0,12.62 0,30 m 0,0 C 38.43,30 14.85,30 0,30 m 62,0 C 41.3,30 20.61,30 0,30 m 0,0 C 0,22.29 0,14.59 0,0 M 0,30 C 0,18.44 0,6.88 0,0"
+       stroke="#1f497d"
+       stroke-width="2"
+       fill="none"
+       id="path33" />
+  </g>
+  <g
+     transform="translate(1029.043,132)"
+     id="g34">
+    <text
+       font-weight="bold"
+       x="42.957001"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text33">20 s / 30 s</text>
+  </g>
+  <g
+     transform="translate(1037.2519,156)"
+     id="g35">
+    <text
+       font-weight="bold"
+       x="0"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text34">Input x</text>
+  </g>
+  <g
+     transform="translate(1095.6979,165.63)"
+     id="g36">
+    <text
+       font-weight="bold"
+       x="0"
+       y="12.0204"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="12.6px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text35">m</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g39">
+    <g
+       transform="translate(175,134)"
+       id="g37">
+      <path
+         d="M 0,0 C 9.12,0 18.24,0 38,0 M 0,0 c 9.63,0 19.26,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path36" />
+    </g>
+    <g
+       transform="translate(175,134)"
+       id="g38">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path37" />
+      <path
+         d="M 38,0 C 34.74,1.52 31.47,3.04 24.41,6.34 M 38,0 C 34.55,1.61 31.11,3.21 24.41,6.34 m 0,0 c 0,-2.81 0,-5.62 0,-12.68 m 0,12.68 c 0,-3.83 0,-7.66 0,-12.68 m 0,0 C 27.97,-4.68 31.53,-3.02 38,0 M 24.41,-6.34 C 27.98,-4.67 31.55,-3.01 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path38" />
+    </g>
+  </g>
+  <mask
+     id="mask39" />
+  <g
+     stroke-linecap="round"
+     id="g42">
+    <g
+       transform="translate(385,134)"
+       id="g40">
+      <path
+         d="M 0,0 C 9,0 18,0 38,0 M 0,0 c 10.58,0 21.17,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path39" />
+    </g>
+    <g
+       transform="translate(385,134)"
+       id="g41">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path40" />
+      <path
+         d="M 38,0 C 34.78,1.5 31.56,3 24.41,6.34 M 38,0 C 34.21,1.77 30.43,3.53 24.41,6.34 m 0,0 c 0,-3.35 0,-6.7 0,-12.68 m 0,12.68 c 0,-4.41 0,-8.83 0,-12.68 m 0,0 C 29.09,-4.16 33.77,-1.97 38,0 M 24.41,-6.34 C 28.99,-4.2 33.57,-2.06 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path41" />
+    </g>
+  </g>
+  <mask
+     id="mask42" />
+  <g
+     stroke-linecap="round"
+     id="g45">
+    <g
+       transform="translate(559,134)"
+       id="g43">
+      <path
+         d="M 0,0 C 12.82,0 25.65,0 38,0 M 0,0 c 10.67,0 21.35,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path42" />
+    </g>
+    <g
+       transform="translate(559,134)"
+       id="g44">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path43" />
+      <path
+         d="M 38,0 C 33.41,2.14 28.83,4.28 24.41,6.34 M 38,0 C 34.18,1.78 30.36,3.56 24.41,6.34 m 0,0 c 0,-3.2 0,-6.4 0,-12.68 m 0,12.68 c 0,-2.7 0,-5.4 0,-12.68 m 0,0 C 29.29,-4.06 34.18,-1.78 38,0 M 24.41,-6.34 C 28.03,-4.65 31.65,-2.96 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path44" />
+    </g>
+  </g>
+  <mask
+     id="mask45" />
+  <g
+     stroke-linecap="round"
+     id="g48">
+    <g
+       transform="translate(737,134)"
+       id="g46">
+      <path
+         d="M 0,0 C 13.24,0 26.49,0 38,0 M 0,0 c 9.67,0 19.34,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path45" />
+    </g>
+    <g
+       transform="translate(737,134)"
+       id="g47">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path46" />
+      <path
+         d="M 38,0 C 33.26,2.21 28.52,4.42 24.41,6.34 M 38,0 C 34.54,1.61 31.08,3.23 24.41,6.34 m 0,0 c 0,-2.84 0,-5.69 0,-12.68 m 0,12.68 c 0,-4.06 0,-8.11 0,-12.68 m 0,0 C 29.09,-4.15 33.78,-1.97 38,0 M 24.41,-6.34 C 27.37,-4.96 30.33,-3.58 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path47" />
+    </g>
+  </g>
+  <mask
+     id="mask48" />
+  <g
+     stroke-linecap="round"
+     id="g51">
+    <g
+       transform="translate(961,134)"
+       id="g49">
+      <path
+         d="M 0,0 C 11.77,0 23.55,0 38,0 M 0,0 c 13.95,0 27.91,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path48" />
+    </g>
+    <g
+       transform="translate(961,134)"
+       id="g50">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path49" />
+      <path
+         d="M 38,0 C 33.79,1.96 29.58,3.93 24.41,6.34 M 38,0 C 33.01,2.33 28.02,4.66 24.41,6.34 m 0,0 c 0,-4.83 0,-9.67 0,-12.68 m 0,12.68 c 0,-4.72 0,-9.45 0,-12.68 m 0,0 C 28.61,-4.38 32.81,-2.42 38,0 M 24.41,-6.34 C 29.81,-3.82 35.22,-1.3 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path50" />
+    </g>
+  </g>
+  <mask
+     id="mask51" />
+  <g
+     stroke-linecap="round"
+     transform="translate(565,129)"
+     id="g52">
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#0000ff"
+       id="path51" />
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="#0000ff"
+       stroke-width="1"
+       fill="none"
+       id="path52" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(25,210)"
+     id="g54">
+    <path
+       d="m 26,0 c 21.19,0 42.38,0 98,0 17.33,0 26,8.67 26,26 0,18.49 0,36.98 0,52 0,17.33 -8.67,26 -26,26 -35.73,0 -71.46,0 -98,0 C 8.67,104 0,95.33 0,78 0,61.79 0,45.58 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path53" />
+    <path
+       d="m 26,0 c 26.74,0 53.48,0 98,0 M 26,0 c 35.41,0 70.83,0 98,0 m 0,0 c 17.33,0 26,8.67 26,26 M 124,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,18.18 0,36.37 0,52 m 0,-52 c 0,15.57 0,31.14 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -30.78,0 -61.56,0 -98,0 m 98,0 c -24.08,0 -48.16,0 -98,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,67.26 0,56.51 0,26 M 0,78 C 0,62.79 0,47.59 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#c0504d"
+       stroke-width="2.5"
+       fill="none"
+       id="path54" />
+  </g>
+  <g
+     transform="translate(35,216)"
+     id="g55">
+    <text
+       font-weight="bold"
+       x="0"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#c0504d"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text54">ECG</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g57">
+    <g
+       transform="translate(37,264)"
+       id="g56">
+      <path
+         d="M 0,0 C 0.55,0 1.11,0 2.1,0 M 0,0 c 0.72,0 1.44,0 2.1,0 m 0,0 C 2.84,0 3.58,0 4.2,0 M 2.1,0 c 0.47,0 0.93,0 2.1,0 m 0,0 C 4.73,0 5.27,0 6.3,0 M 4.2,0 c 0.49,0 0.99,0 2.1,0 m 0,0 C 7.09,0 7.87,0 8.4,0 M 6.3,0 c 0.68,0 1.36,0 2.1,0 m 0,0 c 0.72,0 1.44,0 2.1,0 M 8.4,0 c 0.52,0 1.05,0 2.1,0 m 0,0 c 0.73,0 1.46,0 2.1,0 m -2.1,0 c 0.47,0 0.93,0 2.1,0 m 0,0 c 0.75,0 1.51,0 2.1,0 m -2.1,0 c 0.45,0 0.9,0 2.1,0 m 0,0 c 0.53,0 1.06,0 2.1,0 m -2.1,0 c 0.81,0 1.61,0 2.1,0 m 0,0 c 0.53,0 1.06,0 2.1,0 m -2.1,0 c 0.42,0 0.85,0 2.1,0 m 0,0 c 0.5,6.25 1.01,12.49 2.1,26 M 18.9,0 c 0.56,6.99 1.13,13.97 2.1,26 m 0,0 c 0.42,-6.84 0.85,-13.69 2.1,-34 M 21,26 c 0.5,-8.09 1,-16.18 2.1,-34 m 0,0 c 0.71,2.72 1.43,5.44 2.1,8 m -2.1,-8 c 0.5,1.9 1,3.81 2.1,8 m 0,0 c 0.66,0 1.32,0 2.1,0 m -2.1,0 c 0.83,0 1.66,0 2.1,0 m 0,0 c 0.75,0 1.51,0 2.1,0 m -2.1,0 c 0.53,0 1.05,0 2.1,0 m 0,0 c 0.68,0 1.35,0 2.1,0 m -2.1,0 c 0.61,0 1.22,0 2.1,0 m 0,0 c 0.8,0 1.6,0 2.1,0 m -2.1,0 c 0.76,0 1.52,0 2.1,0 m 0,0 c 0.59,0 1.19,0 2.1,0 m -2.1,0 c 0.83,0 1.67,0 2.1,0 m 0,0 c 0.56,0 1.11,0 2.1,0 m -2.1,0 c 0.48,0 0.97,0 2.1,0 m 0,0 c 0.6,0 1.19,0 2.1,0 m -2.1,0 c 0.69,0 1.39,0 2.1,0 m 0,0 c 0.73,0 1.45,0 2.1,0 m -2.1,0 c 0.44,0 0.88,0 2.1,0 m 0,0 c 0.7,0 1.41,0 2.1,0 M 42,0 c 0.75,0 1.49,0 2.1,0 m 0,0 c 0.71,0 1.42,0 2.1,0 m -2.1,0 c 0.52,0 1.05,0 2.1,0 m 0,0 c 0.58,0 1.16,0 2.1,0 m -2.1,0 c 0.6,0 1.21,0 2.1,0 m 0,0 c 0.48,0 0.97,0 2.1,0 m -2.1,0 c 0.43,0 0.85,0 2.1,0 m 0,0 c 0.57,0 1.14,0 2.1,0 m -2.1,0 c 0.82,0 1.63,0 2.1,0 m 0,0 c 0.82,0 1.63,0 2.1,0 m -2.1,0 c 0.67,0 1.34,0 2.1,0 m 0,0 c 0.66,0 1.32,0 2.1,0 m -2.1,0 c 0.57,0 1.14,0 2.1,0 m 0,0 c 0.54,0 1.07,0 2.1,0 m -2.1,0 c 0.73,0 1.45,0 2.1,0 m 0,0 c 0.67,0 1.35,0 2.1,0 m -2.1,0 c 0.83,0 1.65,0 2.1,0 m 0,0 c 0.52,6.48 1.05,12.96 2.1,26 M 60.9,0 c 0.48,5.98 0.97,11.97 2.1,26 m 0,0 C 63.5,17.95 63.99,9.89 65.1,-8 M 63,26 C 63.76,13.63 64.53,1.25 65.1,-8 m 0,0 c 0.56,2.13 1.12,4.26 2.1,8 m -2.1,-8 c 0.45,1.72 0.9,3.45 2.1,8 m 0,0 c 0.7,0 1.4,0 2.1,0 m -2.1,0 c 0.5,0 1,0 2.1,0 m 0,0 c 0.79,0 1.59,0 2.1,0 m -2.1,0 c 0.72,0 1.45,0 2.1,0 m 0,0 c 0.65,0 1.29,0 2.1,0 m -2.1,0 c 0.47,0 0.94,0 2.1,0 m 0,0 c 0.7,0 1.4,0 2.1,0 m -2.1,0 c 0.76,0 1.52,0 2.1,0 m 0,0 c 0.81,0 1.62,0 2.1,0 m -2.1,0 c 0.78,0 1.55,0 2.1,0 m 0,0 c 0.54,0 1.08,0 2.1,0 m -2.1,0 c 0.43,0 0.85,0 2.1,0 m 0,0 c 0.46,0 0.91,0 2.1,0 m -2.1,0 c 0.59,0 1.18,0 2.1,0 m 0,0 c 0.74,0 1.47,0 2.1,0 m -2.1,0 c 0.65,0 1.3,0 2.1,0 m 0,0 c 0.8,0 1.6,0 2.1,0 M 84,0 c 0.44,0 0.87,0 2.1,0 m 0,0 c 0.83,0 1.66,0 2.1,0 m -2.1,0 c 0.67,0 1.34,0 2.1,0 m 0,0 c 0.59,0 1.17,0 2.1,0 m -2.1,0 c 0.73,0 1.45,0 2.1,0 m 0,0 c 0.51,0 1.02,0 2.1,0 m -2.1,0 c 0.77,0 1.53,0 2.1,0 m 0,0 c 0.51,0 1.02,0 2.1,0 m -2.1,0 c 0.73,0 1.45,0 2.1,0 m 0,0 c 0.68,0 1.36,0 2.1,0 m -2.1,0 c 0.8,0 1.6,0 2.1,0 m 0,0 c 0.49,0 0.97,0 2.1,0 m -2.1,0 c 0.42,0 0.84,0 2.1,0 m 0,0 c 0.74,0 1.47,0 2.1,0 m -2.1,0 c 0.84,0 1.68,0 2.1,0 m 0,0 c 0.69,0 1.38,0 2.1,0 m -2.1,0 c 0.75,0 1.49,0 2.1,0 m 0,0 c 0.43,5.3 0.86,10.61 2.1,26 M 102.9,0 c 0.53,6.55 1.06,13.1 2.1,26 m 0,0 c 0.51,-8.18 1.01,-16.37 2.1,-34 M 105,26 c 0.42,-6.86 0.85,-13.73 2.1,-34 m 0,0 c 0.52,1.97 1.04,3.95 2.1,8 m -2.1,-8 c 0.56,2.14 1.12,4.27 2.1,8 m 0,0 c 0.44,0 0.88,0 2.1,0 m -2.1,0 c 0.8,0 1.6,0 2.1,0 m 0,0 c 0.45,0 0.91,0 2.1,0 m -2.1,0 c 0.78,0 1.56,0 2.1,0 m 0,0 c 0.62,0 1.24,0 2.1,0 m -2.1,0 c 0.59,0 1.19,0 2.1,0 m 0,0 c 0.69,0 1.37,0 2.1,0 m -2.1,0 c 0.83,0 1.65,0 2.1,0 m 0,0 c 0.61,0 1.21,0 2.1,0 m -2.1,0 c 0.72,0 1.44,0 2.1,0 m 0,0 c 0.78,0 1.55,0 2.1,0 m -2.1,0 c 0.75,0 1.49,0 2.1,0 m 0,0 c 0.44,0 0.87,0 2.1,0 m -2.1,0 c 0.74,0 1.47,0 2.1,0 m 0,0 c 0.44,0 0.89,0 2.1,0 m -2.1,0 c 0.8,0 1.6,0 2.1,0"
+         stroke="#c0504d"
+         stroke-width="2.5"
+         fill="none"
+         id="path55" />
+    </g>
+  </g>
+  <mask
+     id="mask57" />
+  <g
+     transform="translate(37.369,288)"
+     id="g58">
+    <text
+       font-weight="bold"
+       x="62.631001"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text57">1 Lead, 512 Hz</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(213,210)"
+     id="g59">
+    <path
+       d="m 26,0 c 45.52,0 91.04,0 120,0 17.33,0 26,8.67 26,26 0,17.95 0,35.9 0,52 0,17.33 -8.67,26 -26,26 -31.46,0 -62.92,0 -120,0 C 8.67,104 0,95.33 0,78 0,60.31 0,42.63 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#f2dcdb"
+       id="path58" />
+    <path
+       d="M 26,0 C 52.04,0 78.08,0 146,0 M 26,0 c 25.64,0 51.28,0 120,0 m 0,0 c 17.33,0 26,8.67 26,26 M 146,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,13.18 0,26.37 0,52 m 0,-52 c 0,15.87 0,31.74 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -29.4,0 -58.8,0 -120,0 m 120,0 c -41.35,0 -82.7,0 -120,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,61.25 0,44.5 0,26 M 0,78 C 0,58.51 0,39.02 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path59" />
+  </g>
+  <g
+     transform="translate(243.857,217)"
+     id="g62">
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text59">Placed by</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text60">Timestamps;</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text61">Gaps Marked</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="84.671997"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text62">Unavailable</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(423,210)"
+     id="g63">
+    <path
+       d="m 26,0 c 22.54,0 45.07,0 84,0 17.33,0 26,8.67 26,26 0,13.69 0,27.37 0,52 0,17.33 -8.67,26 -26,26 -31.25,0 -62.49,0 -84,0 C 8.67,104 0,95.33 0,78 0,65.36 0,52.72 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path62" />
+    <path
+       d="m 26,0 c 20.54,0 41.08,0 84,0 M 26,0 c 20.37,0 40.74,0 84,0 m 0,0 c 17.33,0 26,8.67 26,26 M 110,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,19.09 0,38.19 0,52 m 0,-52 c 0,18.36 0,36.72 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -16.89,0 -33.79,0 -84,0 m 84,0 c -16.94,0 -33.88,0 -84,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,59.82 0,41.65 0,26 M 0,78 C 0,61.12 0,44.23 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path63" />
+  </g>
+  <g
+     transform="translate(454.502,235)"
+     id="g64">
+    <text
+       font-weight="bold"
+       x="36.498001"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text63">128 Hz</text>
+  </g>
+  <g
+     transform="translate(442.985,266.5)"
+     id="g65">
+    <text
+       font-weight="bold"
+       x="48.014999"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text64">Model Rate</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(597,210)"
+     id="g66">
+    <path
+       d="m 26,0 c 33.72,0 67.44,0 88,0 17.33,0 26,8.67 26,26 0,10.45 0,20.89 0,52 0,17.33 -8.67,26 -26,26 -29.79,0 -59.58,0 -88,0 C 8.67,104 0,95.33 0,78 0,63.35 0,48.7 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path65" />
+    <path
+       d="m 26,0 c 28.07,0 56.14,0 88,0 M 26,0 c 33.71,0 67.42,0 88,0 m 0,0 c 17.33,0 26,8.67 26,26 M 114,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,17.63 0,35.25 0,52 m 0,-52 c 0,14.59 0,29.18 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -24.77,0 -49.54,0 -88,0 m 88,0 c -25.66,0 -51.32,0 -88,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,65.01 0,52.03 0,26 M 0,78 C 0,60.62 0,43.23 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path66" />
+  </g>
+  <g
+     transform="translate(615.674,235)"
+     id="g67">
+    <text
+       font-weight="bold"
+       x="51.326"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text66">0.5–40 Hz</text>
+  </g>
+  <g
+     transform="translate(626.437,266.5)"
+     id="g68">
+    <text
+       font-weight="bold"
+       x="40.563"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text67">Passband</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(775,210)"
+     id="g69">
+    <path
+       d="m 26,0 c 32,0 64.01,0 134,0 17.33,0 26,8.67 26,26 0,13.23 0,26.46 0,52 0,17.33 -8.67,26 -26,26 -43.53,0 -87.05,0 -134,0 C 8.67,104 0,95.33 0,78 0,64.88 0,51.77 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path68" />
+    <path
+       d="m 26,0 c 49.18,0 98.35,0 134,0 M 26,0 c 40.07,0 80.13,0 134,0 m 0,0 c 17.33,0 26,8.67 26,26 M 160,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,11.11 0,22.23 0,52 m 0,-52 c 0,15.22 0,30.43 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -32.72,0 -65.43,0 -134,0 m 134,0 c -49.11,0 -98.22,0 -134,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,59.49 0,40.98 0,26 M 0,78 C 0,66.36 0,54.72 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path69" />
+  </g>
+  <g
+     transform="translate(790.087,228.25)"
+     id="g71">
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text69">(x − Median) / IQR,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text70">Per Channel,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text71">Clipped to ±20</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(999,210)"
+     id="g72">
+    <path
+       d="m 26,0 c 33.59,0 67.19,0 94,0 17.33,0 26,8.67 26,26 0,15.39 0,30.78 0,52 0,17.33 -8.67,26 -26,26 -23.67,0 -47.35,0 -94,0 C 8.67,104 0,95.33 0,78 0,59.79 0,41.57 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path71" />
+    <path
+       d="m 26,0 c 28.82,0 57.64,0 94,0 M 26,0 c 26.17,0 52.34,0 94,0 m 0,0 c 17.33,0 26,8.67 26,26 M 120,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,16.35 0,32.7 0,52 m 0,-52 c 0,20.6 0,41.2 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -21.81,0 -43.61,0 -94,0 m 94,0 c -23.12,0 -46.24,0 -94,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,57.53 0,37.06 0,26 M 0,78 C 0,65.07 0,52.15 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path72" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1021,218)"
+     id="g73">
+    <path
+       d="M 0,0 C 23.44,0 46.89,0 62,0 M 0,0 c 14.79,0 29.59,0 62,0 m 0,0 c 0,7.31 0,14.61 0,30 M 62,0 c 0,7.27 0,14.54 0,30 m 0,0 C 40.43,30 18.86,30 0,30 m 62,0 C 46.63,30 31.25,30 0,30 m 0,0 C 0,23.75 0,17.5 0,0 M 0,30 C 0,21.46 0,12.93 0,0"
+       stroke="#c0504d"
+       stroke-width="2"
+       fill="none"
+       id="path73" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1061,226)"
+     id="g74">
+    <path
+       d="M 0,0 C 23.15,0 46.29,0 62,0 M 0,0 c 19.31,0 38.62,0 62,0 m 0,0 c 0,9.05 0,18.11 0,30 M 62,0 c 0,6.67 0,13.34 0,30 m 0,0 C 39.29,30 16.58,30 0,30 m 62,0 C 46.63,30 31.25,30 0,30 m 0,0 C 0,22.51 0,15.03 0,0 M 0,30 C 0,18.73 0,7.47 0,0"
+       stroke="#c0504d"
+       stroke-width="2"
+       fill="none"
+       id="path74" />
+  </g>
+  <g
+     transform="translate(1029.043,260)"
+     id="g75">
+    <text
+       font-weight="bold"
+       x="42.957001"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text74">20 s / 30 s</text>
+  </g>
+  <g
+     transform="translate(1037.2519,284)"
+     id="g76">
+    <text
+       font-weight="bold"
+       x="0"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text75">Input x</text>
+  </g>
+  <g
+     transform="translate(1095.6979,293.63)"
+     id="g77">
+    <text
+       font-weight="bold"
+       x="0"
+       y="12.0204"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="12.6px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text76">m</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g80">
+    <g
+       transform="translate(175,262)"
+       id="g78">
+      <path
+         d="M 0,0 C 15.17,0 30.35,0 38,0 M 0,0 c 12.84,0 25.67,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path77" />
+    </g>
+    <g
+       transform="translate(175,262)"
+       id="g79">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path78" />
+      <path
+         d="M 38,0 C 32.57,2.53 27.14,5.06 24.41,6.34 M 38,0 C 33.41,2.14 28.82,4.28 24.41,6.34 m 0,0 c 0,-4.15 0,-8.3 0,-12.68 m 0,12.68 c 0,-3.65 0,-7.3 0,-12.68 m 0,0 C 27.51,-4.89 30.62,-3.44 38,0 M 24.41,-6.34 c 3.8,1.77 7.6,3.55 13.59,6.34 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path79" />
+    </g>
+  </g>
+  <mask
+     id="mask80" />
+  <g
+     stroke-linecap="round"
+     id="g83">
+    <g
+       transform="translate(385,262)"
+       id="g81">
+      <path
+         d="M 0,0 C 13.73,0 27.46,0 38,0 M 0,0 c 12.05,0 24.1,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path80" />
+    </g>
+    <g
+       transform="translate(385,262)"
+       id="g82">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path81" />
+      <path
+         d="M 38,0 C 33.09,2.29 28.18,4.58 24.41,6.34 M 38,0 C 33.69,2.01 29.38,4.02 24.41,6.34 m 0,0 c 0,-3.43 0,-6.86 0,-12.68 m 0,12.68 c 0,-4.1 0,-8.19 0,-12.68 m 0,0 C 28.02,-4.65 31.64,-2.96 38,0 M 24.41,-6.34 C 27.29,-5 30.16,-3.65 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path82" />
+    </g>
+  </g>
+  <mask
+     id="mask83" />
+  <g
+     stroke-linecap="round"
+     id="g86">
+    <g
+       transform="translate(559,262)"
+       id="g84">
+      <path
+         d="M 0,0 C 14.11,0 28.21,0 38,0 M 0,0 c 10.13,0 20.26,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path83" />
+    </g>
+    <g
+       transform="translate(559,262)"
+       id="g85">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path84" />
+      <path
+         d="M 38,0 C 32.95,2.35 27.91,4.71 24.41,6.34 M 38,0 C 34.38,1.69 30.75,3.38 24.41,6.34 m 0,0 c 0,-3.8 0,-7.6 0,-12.68 m 0,12.68 c 0,-4.82 0,-9.64 0,-12.68 m 0,0 C 28.48,-4.44 32.55,-2.54 38,0 M 24.41,-6.34 C 29.68,-3.88 34.96,-1.42 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path85" />
+    </g>
+  </g>
+  <mask
+     id="mask86" />
+  <g
+     stroke-linecap="round"
+     id="g89">
+    <g
+       transform="translate(737,262)"
+       id="g87">
+      <path
+         d="M 0,0 C 11.44,0 22.87,0 38,0 M 0,0 c 12.17,0 24.34,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path86" />
+    </g>
+    <g
+       transform="translate(737,262)"
+       id="g88">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path87" />
+      <path
+         d="M 38,0 C 33.91,1.91 29.82,3.82 24.41,6.34 M 38,0 C 33.65,2.03 29.29,4.06 24.41,6.34 m 0,0 c 0,-3.03 0,-6.06 0,-12.68 m 0,12.68 c 0,-3.94 0,-7.89 0,-12.68 m 0,0 C 29.48,-3.97 34.55,-1.61 38,0 M 24.41,-6.34 C 28.24,-4.55 32.08,-2.76 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path88" />
+    </g>
+  </g>
+  <mask
+     id="mask89" />
+  <g
+     stroke-linecap="round"
+     id="g92">
+    <g
+       transform="translate(961,262)"
+       id="g90">
+      <path
+         d="M 0,0 C 13.82,0 27.65,0 38,0 M 0,0 c 13.2,0 26.41,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path89" />
+    </g>
+    <g
+       transform="translate(961,262)"
+       id="g91">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path90" />
+      <path
+         d="M 38,0 C 33.05,2.31 28.11,4.61 24.41,6.34 M 38,0 C 33.28,2.2 28.55,4.41 24.41,6.34 m 0,0 c 0,-4.27 0,-8.53 0,-12.68 m 0,12.68 c 0,-4.73 0,-9.47 0,-12.68 m 0,0 C 29.01,-4.19 33.62,-2.04 38,0 M 24.41,-6.34 C 27.46,-4.92 30.51,-3.49 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path91" />
+    </g>
+  </g>
+  <mask
+     id="mask92" />
+  <g
+     stroke-linecap="round"
+     transform="translate(565,257)"
+     id="g93">
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#0000ff"
+       id="path92" />
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="#0000ff"
+       stroke-width="1"
+       fill="none"
+       id="path93" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(25,338)"
+     id="g95">
+    <path
+       d="m 26,0 c 28,0 56,0 98,0 17.33,0 26,8.67 26,26 0,15.33 0,30.65 0,52 0,17.33 -8.67,26 -26,26 -27.74,0 -55.47,0 -98,0 C 8.67,104 0,95.33 0,78 0,66.74 0,55.48 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path94" />
+    <path
+       d="m 26,0 c 30.02,0 60.03,0 98,0 M 26,0 c 26.98,0 53.95,0 98,0 m 0,0 c 17.33,0 26,8.67 26,26 M 124,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,17.43 0,34.86 0,52 m 0,-52 c 0,12.5 0,25.01 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -31.35,0 -62.71,0 -98,0 m 98,0 c -22.7,0 -45.41,0 -98,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,62.64 0,47.29 0,26 M 0,78 C 0,62.52 0,47.04 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#4f6228"
+       stroke-width="2.5"
+       fill="none"
+       id="path95" />
+  </g>
+  <g
+     transform="translate(35,344)"
+     id="g96">
+    <text
+       font-weight="bold"
+       x="0"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#4f6228"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text95">PPG</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g98">
+    <g
+       transform="translate(37,392)"
+       id="g97">
+      <path
+         d="M 0,0 C 0.52,-1.01 1.05,-2.02 2.1,-4.06 M 0,0 c 0.76,-1.47 1.52,-2.95 2.1,-4.06 m 0,0 c 0.82,-1.4 1.65,-2.8 2.1,-3.57 m -2.1,3.57 c 0.79,-1.35 1.59,-2.7 2.1,-3.57 m 0,0 c 0.51,-0.65 1.02,-1.3 2.1,-2.67 m -2.1,2.67 c 0.73,-0.93 1.46,-1.86 2.1,-2.67 m 0,0 c 0.67,-0.49 1.34,-0.97 2.1,-1.52 m -2.1,1.52 c 0.73,-0.53 1.45,-1.05 2.1,-1.52 m 0,0 c 0.74,-0.1 1.48,-0.2 2.1,-0.29 m -2.1,0.29 c 0.51,-0.07 1.01,-0.14 2.1,-0.29 m 0,0 c 0.52,0.2 1.04,0.4 2.1,0.81 m -2.1,-0.81 c 0.43,0.17 0.85,0.33 2.1,0.81 m 0,0 c 0.66,0.52 1.33,1.04 2.1,1.64 m -2.1,-1.64 c 0.62,0.49 1.25,0.98 2.1,1.64 m 0,0 c 0.49,0.49 0.98,0.98 2.1,2.1 m -2.1,-2.1 c 0.83,0.83 1.66,1.66 2.1,2.1 m 0,0 c 0.59,0.61 1.17,1.21 2.1,2.17 m -2.1,-2.17 c 0.79,0.82 1.58,1.64 2.1,2.17 m 0,0 c 0.61,0.57 1.22,1.13 2.1,1.94 m -2.1,-1.94 c 0.49,0.45 0.97,0.9 2.1,1.94 m 0,0 c 0.63,0.45 1.27,0.9 2.1,1.49 M 21,-3.45 c 0.55,0.39 1.1,0.78 2.1,1.49 m 0,0 c 0.63,0.3 1.25,0.61 2.1,1.02 m -2.1,-1.02 c 0.81,0.39 1.62,0.78 2.1,1.02 m 0,0 c 0.54,0.16 1.07,0.32 2.1,0.64 m -2.1,-0.64 c 0.72,0.22 1.44,0.43 2.1,0.64 m 0,0 c 0.62,0.13 1.23,0.27 2.1,0.47 M 27.3,-0.3 c 0.83,0.18 1.66,0.37 2.1,0.47 m 0,0 c 0.67,0.18 1.34,0.36 2.1,0.57 M 29.4,0.17 c 0.69,0.19 1.38,0.37 2.1,0.57 m 0,0 c 0.79,0.33 1.57,0.67 2.1,0.9 m -2.1,-0.9 c 0.76,0.32 1.51,0.64 2.1,0.9 m 0,0 C 34.2,2.02 34.79,2.41 35.7,3 M 33.6,1.64 C 34.31,2.1 35.02,2.56 35.7,3 m 0,0 c 0.42,0.37 0.85,0.73 2.1,1.82 M 35.7,3 c 0.52,0.45 1.04,0.91 2.1,1.82 m 0,0 c 0.54,0.55 1.07,1.09 2.1,2.14 M 37.8,4.82 c 0.44,0.45 0.89,0.91 2.1,2.14 m 0,0 C 40.52,7.6 41.14,8.23 42,9.11 M 39.9,6.96 c 0.82,0.84 1.64,1.68 2.1,2.15 m 0,0 c 0.72,0.62 1.45,1.25 2.1,1.81 M 42,9.11 c 0.82,0.71 1.65,1.42 2.1,1.81 m 0,0 c 0.71,0.36 1.42,0.72 2.1,1.07 m -2.1,-1.07 c 0.79,0.4 1.58,0.8 2.1,1.07 m 0,0 c 0.79,0.01 1.58,0.02 2.1,0.03 m -2.1,-0.03 c 0.52,0 1.04,0.01 2.1,0.03 m 0,0 c 0.57,-0.32 1.14,-0.64 2.1,-1.18 m -2.1,1.18 c 0.77,-0.44 1.54,-0.87 2.1,-1.18 m 0,0 c 0.82,-0.92 1.63,-1.85 2.1,-2.38 m -2.1,2.38 C 51.14,10 51.88,9.16 52.5,8.46 m 0,0 C 53.34,7.12 54.18,5.78 54.6,5.1 M 52.5,8.46 C 53.3,7.18 54.11,5.89 54.6,5.1 m 0,0 C 55.28,3.81 55.97,2.52 56.7,1.13 M 54.6,5.1 c 0.84,-1.58 1.68,-3.17 2.1,-3.97 m 0,0 c 0.6,-1.18 1.2,-2.35 2.1,-4.11 m -2.1,4.11 c 0.44,-0.87 0.88,-1.73 2.1,-4.11 m 0,0 c 0.72,-1.3 1.45,-2.59 2.1,-3.75 m -2.1,3.75 c 0.62,-1.11 1.23,-2.21 2.1,-3.75 m 0,0 c 0.54,-0.76 1.08,-1.52 2.1,-2.95 m -2.1,2.95 c 0.63,-0.89 1.26,-1.77 2.1,-2.95 m 0,0 c 0.66,-0.58 1.32,-1.16 2.1,-1.85 M 63,-9.68 c 0.54,-0.47 1.07,-0.94 2.1,-1.85 m 0,0 c 0.63,-0.18 1.25,-0.37 2.1,-0.62 m -2.1,0.62 c 0.56,-0.16 1.11,-0.33 2.1,-0.62 m 0,0 c 0.66,0.17 1.32,0.34 2.1,0.54 m -2.1,-0.54 c 0.67,0.17 1.33,0.34 2.1,0.54 m 0,0 c 0.75,0.51 1.5,1.03 2.1,1.44 m -2.1,-1.44 c 0.81,0.55 1.61,1.11 2.1,1.44 m 0,0 c 0.71,0.68 1.41,1.36 2.1,2.02 m -2.1,-2.02 c 0.48,0.46 0.96,0.92 2.1,2.02 m 0,0 c 0.51,0.52 1.01,1.05 2.1,2.18 m -2.1,-2.18 c 0.63,0.65 1.26,1.31 2.1,2.18 m 0,0 c 0.8,0.77 1.59,1.54 2.1,2.03 m -2.1,-2.03 c 0.73,0.71 1.46,1.41 2.1,2.03 m 0,0 c 0.67,0.52 1.35,1.04 2.1,1.62 m -2.1,-1.62 c 0.67,0.51 1.33,1.03 2.1,1.62 m 0,0 c 0.75,0.41 1.49,0.81 2.1,1.14 m -2.1,-1.14 c 0.74,0.41 1.49,0.81 2.1,1.14 m 0,0 c 0.48,0.17 0.95,0.33 2.1,0.73 m -2.1,-0.73 c 0.65,0.23 1.29,0.45 2.1,0.73 m 0,0 c 0.81,0.19 1.63,0.38 2.1,0.49 M 84,-0.45 c 0.71,0.16 1.41,0.33 2.1,0.49 m 0,0 c 0.73,0.18 1.46,0.36 2.1,0.52 M 86.1,0.04 c 0.43,0.11 0.86,0.21 2.1,0.52 m 0,0 c 0.65,0.25 1.31,0.49 2.1,0.79 M 88.2,0.56 c 0.62,0.23 1.25,0.47 2.1,0.79 m 0,0 c 0.71,0.41 1.41,0.82 2.1,1.23 M 90.3,1.35 c 0.65,0.38 1.3,0.76 2.1,1.23 m 0,0 c 0.78,0.63 1.56,1.26 2.1,1.71 M 92.4,2.58 c 0.54,0.44 1.08,0.87 2.1,1.71 m 0,0 c 0.43,0.42 0.86,0.85 2.1,2.07 M 94.5,4.29 c 0.8,0.78 1.6,1.57 2.1,2.07 m 0,0 c 0.67,0.7 1.35,1.4 2.1,2.18 M 96.6,6.36 c 0.72,0.75 1.45,1.51 2.1,2.18 m 0,0 c 0.48,0.45 0.97,0.9 2.1,1.94 M 98.7,8.54 c 0.73,0.67 1.45,1.34 2.1,1.94 m 0,0 c 0.69,0.43 1.39,0.86 2.1,1.31 m -2.1,-1.31 c 0.65,0.41 1.3,0.81 2.1,1.31 m 0,0 c 0.51,0.08 1.03,0.16 2.1,0.33 m -2.1,-0.33 c 0.83,0.13 1.67,0.26 2.1,0.33 m 0,0 c 0.58,-0.23 1.15,-0.46 2.1,-0.84 m -2.1,0.84 c 0.44,-0.17 0.88,-0.35 2.1,-0.84 m 0,0 c 0.72,-0.71 1.44,-1.41 2.1,-2.06 m -2.1,2.06 c 0.61,-0.59 1.21,-1.19 2.1,-2.06 m 0,0 c 0.51,-0.76 1.02,-1.52 2.1,-3.12 m -2.1,3.12 c 0.67,-1 1.35,-2 2.1,-3.12 m 0,0 c 0.81,-1.48 1.61,-2.96 2.1,-3.85 m -2.1,3.85 c 0.5,-0.92 1,-1.84 2.1,-3.85 m 0,0 c 0.5,-0.98 0.99,-1.95 2.1,-4.13 m -2.1,4.13 c 0.48,-0.95 0.96,-1.9 2.1,-4.13 m 0,0 c 0.6,-1.1 1.19,-2.21 2.1,-3.89 m -2.1,3.89 c 0.49,-0.9 0.97,-1.8 2.1,-3.89 m 0,0 c 0.56,-0.85 1.11,-1.7 2.1,-3.21 m -2.1,3.21 c 0.71,-1.09 1.43,-2.18 2.1,-3.21 m 0,0 c 0.67,-0.69 1.35,-1.39 2.1,-2.16 m -2.1,2.16 c 0.65,-0.67 1.31,-1.35 2.1,-2.16 m 0,0 c 0.52,-0.24 1.04,-0.48 2.1,-0.96 m -2.1,0.96 c 0.77,-0.35 1.54,-0.7 2.1,-0.96 m 0,0 c 0.5,0.06 0.99,0.11 2.1,0.24 m -2.1,-0.24 c 0.61,0.07 1.22,0.14 2.1,0.24"
+         stroke="#4f6228"
+         stroke-width="2.5"
+         fill="none"
+         id="path96" />
+    </g>
+  </g>
+  <mask
+     id="mask98" />
+  <g
+     transform="translate(33.967,416)"
+     id="g99">
+    <text
+       font-weight="bold"
+       x="66.032997"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text98">E4 Wrist, 64 Hz</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(213,338)"
+     id="g100">
+    <path
+       d="m 26,0 c 41.83,0 83.66,0 120,0 17.33,0 26,8.67 26,26 0,17.34 0,34.68 0,52 0,17.33 -8.67,26 -26,26 -25.56,0 -51.11,0 -120,0 C 8.67,104 0,95.33 0,78 0,57.49 0,36.99 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ebf1de"
+       id="path99" />
+    <path
+       d="M 26,0 C 57.7,0 89.4,0 146,0 M 26,0 c 30.22,0 60.43,0 120,0 m 0,0 c 17.33,0 26,8.67 26,26 M 146,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,14.76 0,29.52 0,52 m 0,-52 c 0,11.28 0,22.56 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -25.25,0 -50.5,0 -120,0 m 120,0 c -40.67,0 -81.34,0 -120,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,63.76 0,49.52 0,26 M 0,78 C 0,63.91 0,49.83 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path100" />
+  </g>
+  <g
+     transform="translate(243.857,345)"
+     id="g103">
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text100">Placed by</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text101">Timestamps;</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text102">Gaps Marked</text>
+    <text
+       font-weight="bold"
+       x="55.143002"
+       y="84.671997"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text103">Unavailable</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(423,338)"
+     id="g104">
+    <path
+       d="m 26,0 c 18.47,0 36.93,0 84,0 17.33,0 26,8.67 26,26 0,13.96 0,27.92 0,52 0,17.33 -8.67,26 -26,26 -23.14,0 -46.29,0 -84,0 C 8.67,104 0,95.33 0,78 0,57.42 0,36.85 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path103" />
+    <path
+       d="m 26,0 c 19.02,0 38.04,0 84,0 M 26,0 c 17.82,0 35.65,0 84,0 m 0,0 c 17.33,0 26,8.67 26,26 M 110,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,19.04 0,38.07 0,52 m 0,-52 c 0,20.3 0,40.59 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -27.75,0 -55.5,0 -84,0 m 84,0 c -27.31,0 -54.62,0 -84,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,62.78 0,47.57 0,26 M 0,78 C 0,61.04 0,44.08 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path104" />
+  </g>
+  <g
+     transform="translate(461.102,363)"
+     id="g105">
+    <text
+       font-weight="bold"
+       x="29.898001"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text104">64 Hz</text>
+  </g>
+  <g
+     transform="translate(442.985,394.5)"
+     id="g106">
+    <text
+       font-weight="bold"
+       x="48.014999"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text105">Model Rate</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(597,338)"
+     id="g107">
+    <path
+       d="m 26,0 c 28.56,0 57.12,0 88,0 17.33,0 26,8.67 26,26 0,18.93 0,37.85 0,52 0,17.33 -8.67,26 -26,26 -18.97,0 -37.93,0 -88,0 C 8.67,104 0,95.33 0,78 0,59.16 0,40.32 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path106" />
+    <path
+       d="m 26,0 c 20.38,0 40.76,0 88,0 M 26,0 c 20.79,0 41.58,0 88,0 m 0,0 c 17.33,0 26,8.67 26,26 M 114,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,17.27 0,34.54 0,52 m 0,-52 c 0,16.61 0,33.22 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -25.36,0 -50.72,0 -88,0 m 88,0 c -20.62,0 -41.24,0 -88,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,61.96 0,45.92 0,26 M 0,78 C 0,62.41 0,46.81 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path107" />
+  </g>
+  <g
+     transform="translate(622.274,363)"
+     id="g108">
+    <text
+       font-weight="bold"
+       x="44.726002"
+       y="20.988001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="22px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text107">0.5–8 Hz</text>
+  </g>
+  <g
+     transform="translate(626.437,394.5)"
+     id="g109">
+    <text
+       font-weight="bold"
+       x="40.563"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#404040"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text108">Passband</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(775,338)"
+     id="g110">
+    <path
+       d="m 26,0 c 40.86,0 81.73,0 134,0 17.33,0 26,8.67 26,26 0,17.05 0,34.09 0,52 0,17.33 -8.67,26 -26,26 -51.6,0 -103.2,0 -134,0 C 8.67,104 0,95.33 0,78 0,60.43 0,42.85 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path109" />
+    <path
+       d="m 26,0 c 39.67,0 79.35,0 134,0 M 26,0 c 27.46,0 54.93,0 134,0 m 0,0 c 17.33,0 26,8.67 26,26 M 160,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,16.48 0,32.97 0,52 m 0,-52 c 0,17.66 0,35.32 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -48.77,0 -97.53,0 -134,0 m 134,0 c -53.07,0 -106.14,0 -134,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,57.8 0,37.61 0,26 M 0,78 C 0,63.36 0,48.73 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path110" />
+  </g>
+  <g
+     transform="translate(790.087,356.25)"
+     id="g112">
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text110">(x − Median) / IQR,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text111">Per Channel,</text>
+    <text
+       font-weight="bold"
+       x="77.913002"
+       y="62.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text112">Clipped to ±20</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(999,338)"
+     id="g113">
+    <path
+       d="m 26,0 c 36.7,0 73.4,0 94,0 17.33,0 26,8.67 26,26 0,20.77 0,41.54 0,52 0,17.33 -8.67,26 -26,26 -33.8,0 -67.6,0 -94,0 C 8.67,104 0,95.33 0,78 0,60.91 0,43.82 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#ffffff"
+       id="path112" />
+    <path
+       d="m 26,0 c 25.62,0 51.25,0 94,0 M 26,0 c 30.73,0 61.45,0 94,0 m 0,0 c 17.33,0 26,8.67 26,26 M 120,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,12.59 0,25.18 0,52 m 0,-52 c 0,19.89 0,39.77 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -37.41,0 -74.83,0 -94,0 m 94,0 c -33.03,0 -66.07,0 -94,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,66.04 0,54.08 0,26 M 0,78 C 0,60.3 0,42.6 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path113" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1021,346)"
+     id="g114">
+    <path
+       d="M 0,0 C 19.67,0 39.33,0 62,0 M 0,0 c 13.41,0 26.82,0 62,0 m 0,0 c 0,10.54 0,21.08 0,30 M 62,0 c 0,7.21 0,14.42 0,30 m 0,0 C 42.5,30 22.99,30 0,30 m 62,0 C 41.02,30 20.04,30 0,30 m 0,0 C 0,20.14 0,10.29 0,0 M 0,30 C 0,21.26 0,12.52 0,0"
+       stroke="#4f6228"
+       stroke-width="2"
+       fill="none"
+       id="path114" />
+  </g>
+  <g
+     stroke-linecap="round"
+     transform="translate(1061,354)"
+     id="g115">
+    <path
+       d="M 0,0 C 13.25,0 26.49,0 62,0 M 0,0 c 16.23,0 32.46,0 62,0 m 0,0 c 0,8.74 0,17.48 0,30 M 62,0 c 0,9.69 0,19.38 0,30 m 0,0 C 38.08,30 14.16,30 0,30 m 62,0 C 48.09,30 34.19,30 0,30 m 0,0 C 0,21.83 0,13.67 0,0 M 0,30 C 0,22.27 0,14.54 0,0"
+       stroke="#4f6228"
+       stroke-width="2"
+       fill="none"
+       id="path115" />
+  </g>
+  <g
+     transform="translate(1029.043,388)"
+     id="g116">
+    <text
+       font-weight="bold"
+       x="42.957001"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text115">20 s / 30 s</text>
+  </g>
+  <g
+     transform="translate(1037.2519,412)"
+     id="g117">
+    <text
+       font-weight="bold"
+       x="0"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text116">Input x</text>
+  </g>
+  <g
+     transform="translate(1095.6979,421.63)"
+     id="g118">
+    <text
+       font-weight="bold"
+       x="0"
+       y="12.0204"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="12.6px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text117">m</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g121">
+    <g
+       transform="translate(175,390)"
+       id="g119">
+      <path
+         d="M 0,0 C 11.14,0 22.27,0 38,0 M 0,0 c 9.03,0 18.06,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path118" />
+    </g>
+    <g
+       transform="translate(175,390)"
+       id="g120">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path119" />
+      <path
+         d="M 38,0 C 34.02,1.86 30.03,3.72 24.41,6.34 M 38,0 C 34.77,1.51 31.54,3.01 24.41,6.34 m 0,0 c 0,-4.11 0,-8.22 0,-12.68 m 0,12.68 c 0,-4.14 0,-8.27 0,-12.68 m 0,0 C 27.21,-5.03 30.02,-3.72 38,0 M 24.41,-6.34 C 28.08,-4.63 31.76,-2.91 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path120" />
+    </g>
+  </g>
+  <mask
+     id="mask121" />
+  <g
+     stroke-linecap="round"
+     id="g124">
+    <g
+       transform="translate(385,390)"
+       id="g122">
+      <path
+         d="M 0,0 C 11.42,0 22.84,0 38,0 M 0,0 c 10.81,0 21.63,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path121" />
+    </g>
+    <g
+       transform="translate(385,390)"
+       id="g123">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path122" />
+      <path
+         d="M 38,0 C 33.92,1.9 29.83,3.81 24.41,6.34 M 38,0 C 34.13,1.8 30.26,3.61 24.41,6.34 m 0,0 c 0,-3.58 0,-7.15 0,-12.68 m 0,12.68 c 0,-4.96 0,-9.92 0,-12.68 m 0,0 C 29,-4.2 33.59,-2.06 38,0 M 24.41,-6.34 C 28.27,-4.53 32.14,-2.73 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path123" />
+    </g>
+  </g>
+  <mask
+     id="mask124" />
+  <g
+     stroke-linecap="round"
+     id="g127">
+    <g
+       transform="translate(559,390)"
+       id="g125">
+      <path
+         d="M 0,0 C 8.17,0 16.34,0 38,0 M 0,0 c 10.86,0 21.72,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path124" />
+    </g>
+    <g
+       transform="translate(559,390)"
+       id="g126">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path125" />
+      <path
+         d="M 38,0 C 35.08,1.36 32.16,2.73 24.41,6.34 M 38,0 C 34.12,1.81 30.23,3.62 24.41,6.34 m 0,0 c 0,-4.96 0,-9.92 0,-12.68 m 0,12.68 c 0,-4 0,-8 0,-12.68 m 0,0 C 28.03,-4.65 31.66,-2.96 38,0 M 24.41,-6.34 C 28.9,-4.24 33.4,-2.15 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path126" />
+    </g>
+  </g>
+  <mask
+     id="mask127" />
+  <g
+     stroke-linecap="round"
+     id="g130">
+    <g
+       transform="translate(737,390)"
+       id="g128">
+      <path
+         d="M 0,0 C 8.59,0 17.18,0 38,0 M 0,0 c 7.76,0 15.53,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path127" />
+    </g>
+    <g
+       transform="translate(737,390)"
+       id="g129">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path128" />
+      <path
+         d="M 38,0 C 34.93,1.43 31.85,2.87 24.41,6.34 M 38,0 C 35.22,1.3 32.44,2.59 24.41,6.34 m 0,0 c 0,-4.53 0,-9.05 0,-12.68 m 0,12.68 c 0,-2.71 0,-5.42 0,-12.68 m 0,0 C 28.72,-4.33 33.04,-2.31 38,0 M 24.41,-6.34 C 28.59,-4.39 32.78,-2.44 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path129" />
+    </g>
+  </g>
+  <mask
+     id="mask130" />
+  <g
+     stroke-linecap="round"
+     id="g133">
+    <g
+       transform="translate(961,390)"
+       id="g131">
+      <path
+         d="M 0,0 C 11.9,0 23.79,0 38,0 M 0,0 c 8.92,0 17.83,0 38,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path130" />
+    </g>
+    <g
+       transform="translate(961,390)"
+       id="g132">
+      <path
+         d="M 38,0 24.41,6.34 V -6.34 L 38,0"
+         stroke="none"
+         stroke-width="0"
+         fill="#000000"
+         fill-rule="evenodd"
+         id="path131" />
+      <path
+         d="M 38,0 C 33.74,1.98 29.49,3.97 24.41,6.34 M 38,0 C 34.81,1.49 31.62,2.97 24.41,6.34 m 0,0 c 0,-3.85 0,-7.71 0,-12.68 m 0,12.68 c 0,-3.87 0,-7.73 0,-12.68 m 0,0 C 28,-4.66 31.6,-2.99 38,0 M 24.41,-6.34 C 29.69,-3.87 34.98,-1.41 38,0 m 0,0 c 0,0 0,0 0,0 m 0,0 c 0,0 0,0 0,0"
+         stroke="#000000"
+         stroke-width="2"
+         fill="none"
+         id="path132" />
+    </g>
+  </g>
+  <mask
+     id="mask133" />
+  <g
+     stroke-linecap="round"
+     transform="translate(565,385)"
+     id="g134">
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#0000ff"
+       id="path133" />
+    <path
+       d="M 10,5 C 10,5.29 9.97,5.58 9.92,5.87 9.87,6.15 9.8,6.44 9.7,6.71 9.6,6.98 9.47,7.25 9.33,7.5 9.19,7.75 9.02,7.99 8.83,8.21 8.64,8.44 8.44,8.64 8.21,8.83 7.99,9.02 7.75,9.19 7.5,9.33 7.25,9.47 6.98,9.6 6.71,9.7 6.44,9.8 6.15,9.87 5.87,9.92 5.58,9.97 5.29,10 5,10 4.71,10 4.42,9.97 4.13,9.92 3.85,9.87 3.56,9.8 3.29,9.7 3.02,9.6 2.75,9.47 2.5,9.33 2.25,9.19 2.01,9.02 1.79,8.83 1.56,8.64 1.36,8.44 1.17,8.21 0.98,7.99 0.81,7.75 0.67,7.5 0.53,7.25 0.4,6.98 0.3,6.71 0.2,6.44 0.13,6.15 0.08,5.87 0.03,5.58 0,5.29 0,5 0,4.71 0.03,4.42 0.08,4.13 0.13,3.85 0.2,3.56 0.3,3.29 0.4,3.02 0.53,2.75 0.67,2.5 0.81,2.25 0.98,2.01 1.17,1.79 1.36,1.56 1.56,1.36 1.79,1.17 2.01,0.98 2.25,0.81 2.5,0.67 2.75,0.53 3.02,0.4 3.29,0.3 3.56,0.2 3.85,0.13 4.13,0.08 4.42,0.03 4.71,0 5,0 5.29,0 5.58,0.03 5.87,0.08 6.15,0.13 6.44,0.2 6.71,0.3 6.98,0.4 7.25,0.53 7.5,0.67 7.75,0.81 7.99,0.98 8.21,1.17 8.44,1.36 8.64,1.56 8.83,1.79 9.02,2.01 9.19,2.25 9.33,2.5 9.47,2.75 9.6,3.02 9.7,3.29 9.8,3.56 9.87,3.85 9.92,4.13 9.97,4.42 9.99,4.86 10,5 c 0.01,0.14 0.01,-0.14 0,0"
+       stroke="#0000ff"
+       stroke-width="1"
+       fill="none"
+       id="path134" />
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g138"
+     transform="matrix(1,0,0,0.93925726,-8,10.139528)">
+    <g
+       transform="translate(578,134)"
+       id="g135">
+      <path
+         d="M 0,0 C 0,89.94 0,179.89 0,342"
+         stroke="#0000ff"
+         stroke-width="2.5"
+         fill="none"
+         stroke-dasharray="8, 10"
+         id="path135" />
+    </g>
+    <g
+       transform="translate(578,134)"
+       id="g137">
+      <path
+         d="M 0,342 -6.34,328.41 H 6.34 L 0,342"
+         stroke="none"
+         stroke-width="0"
+         fill="#0000ff"
+         fill-rule="evenodd"
+         id="path136" />
+      <path
+         d="m 0,342 c -1.67,-3.58 -3.33,-7.15 -6.34,-13.59 m 0,0 c 2.92,0 5.85,0 12.68,0 m 0,0 C 4.92,331.46 3.49,334.51 0,342 m 0,0 c 0,0 0,0 0,0"
+         stroke="#0000ff"
+         stroke-width="2.5"
+         fill="none"
+         id="path137" />
+    </g>
+  </g>
+  <mask
+     id="mask138" />
+  <g
+     stroke-linecap="round"
+     transform="translate(403,459.3202)"
+     id="g139">
+    <path
+       d="m 26,0 c 108.62,0 217.24,0 506,0 17.33,0 26,8.67 26,26 0,17.95 0,35.9 0,52 0,17.33 -8.67,26 -26,26 -160.69,0 -321.38,0 -506,0 C 8.67,104 0,95.33 0,78 0,61.96 0,45.92 0,26 0,8.67 8.67,0 26,0"
+       stroke="none"
+       stroke-width="0"
+       fill="#c6d9f1"
+       id="path138" />
+    <path
+       d="M 26,0 C 207.13,0 388.26,0 532,0 M 26,0 c 123.17,0 246.33,0 506,0 m 0,0 c 17.33,0 26,8.67 26,26 M 532,0 c 17.33,0 26,8.67 26,26 m 0,0 c 0,14.11 0,28.22 0,52 m 0,-52 c 0,17.11 0,34.22 0,52 m 0,0 c 0,17.33 -8.67,26 -26,26 m 26,-26 c 0,17.33 -8.67,26 -26,26 m 0,0 c -182.49,0 -364.99,0 -506,0 m 506,0 c -147.46,0 -294.92,0 -506,0 m 0,0 C 8.67,104 0,95.33 0,78 m 26,26 C 8.67,104 0,95.33 0,78 m 0,0 C 0,62.43 0,46.85 0,26 M 0,78 C 0,61.53 0,45.05 0,26 m 0,0 C 0,8.67 8.67,0 26,0 M 0,26 C 0,8.67 8.67,0 26,0"
+       stroke="#000000"
+       stroke-width="2"
+       fill="none"
+       id="path139" />
+  </g>
+  <g
+     transform="translate(415.791,467.3202)"
+     id="g140">
+    <text
+       font-weight="bold"
+       x="0"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text139">Signal Quality Index q</text>
+  </g>
+  <g
+     transform="translate(621.871,478.0202)"
+     id="g141">
+    <text
+       font-weight="bold"
+       x="0"
+       y="13.356"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="14px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text140">m</text>
+  </g>
+  <g
+     transform="translate(634.149,467.3202)"
+     id="g142">
+    <text
+       font-weight="bold"
+       x="0"
+       y="19.08"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="20px"
+       fill="#000000"
+       text-anchor="start"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text141"> (Unfiltered, Resampled Samples)</text>
+  </g>
+  <g
+     transform="translate(412.513,499.3202)"
+     id="g143">
+    <text
+       font-weight="bold"
+       x="269.487"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text142">Band / Reference:   EEG 1–40 / 0.5–60 Hz   ECG 5–25 / 0.5–60 Hz</text>
+  </g>
+  <g
+     transform="translate(588.58,525.3202)"
+     id="g144">
+    <text
+       font-weight="bold"
+       x="93.419998"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#000000"
+       text-anchor="middle"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text143">PPG 0.5–4 / 0.3–15 Hz</text>
+  </g>
+  <g
+     stroke-linecap="round"
+     id="g147">
+    <g
+       transform="translate(961,528)"
+       id="g145">
+      <path
+         d="m 0,-17.708809 h 111 m 0,0 V -86"
+         stroke="#0000ff"
+         stroke-width="2.5"
+         fill="none"
+         stroke-dasharray="8, 10"
+         id="path144"
+         sodipodi:nodetypes="cccc" />
+    </g>
+    <g
+       transform="translate(961,528)"
+       id="g146">
+      <path
+         d="m 111,-86 6.34,13.59 H 104.66 L 111,-86"
+         stroke="none"
+         stroke-width="0"
+         fill="#0000ff"
+         fill-rule="evenodd"
+         id="path145" />
+      <path
+         d="m 111,-86 c 2.36,5.07 4.72,10.13 6.34,13.59 m 0,0 c -3.09,0 -6.17,0 -12.68,0 m 0,0 c 1.31,-2.8 2.62,-5.6 6.34,-13.59 m 0,0 c 0,0 0,0 0,0"
+         stroke="#0000ff"
+         stroke-width="2.5"
+         fill="none"
+         id="path146" />
+    </g>
+  </g>
+  <mask
+     id="mask147" />
+  <g
+     transform="translate(994.23095,466.19722)"
+     id="g148">
+    <text
+       font-weight="bold"
+       x="71.676003"
+       y="17.172001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#0000ff"
+       text-anchor="end"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text147">q per</text>
+    <text
+       font-weight="bold"
+       x="71.676003"
+       y="39.672001"
+       font-family="Nunito, 'Segoe UI Emoji'"
+       font-size="18px"
+       fill="#0000ff"
+       text-anchor="end"
+       style="white-space:pre"
+       direction="ltr"
+       dominant-baseline="alphabetic"
+       id="text148">Window</text>
+  </g>
+</svg>

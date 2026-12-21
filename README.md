@@ -7,6 +7,32 @@ A late-fusion CNN classifies emotion from EEG, ECG and PPG. A hardware signal-qu
 per sensor sets the fusion weights, and the encoder of a sensor with zero quality is skipped.
 The accelerator is attached to the open-source CORE-V Wally RISC-V core.
 
+![Equal-weight fusion against quality-driven fusion with selective computation](docs/figures/fig_intro_merged_draft.png)
+
+## Highlights
+
+| | Binary valence | Three-class valence | Six-class emotion |
+|---|:---:|:---:|:---:|
+| Video-level accuracy (18 held-out participants, int8) | 95.6 % | 75.9 % | 53.7 % |
+| Accelerator die area (65 nm) | 2.24 mm² | 3.28 mm² | 1.48 mm² |
+| Energy per inference (all sensors) | 1.01 mJ | 1.90 mJ | 0.34 mJ |
+| Latency at 100 MHz | 45.7 ms | 72.8 ms | 17.9 ms |
+
+* With a missing ECG or PPG, quality weighting keeps macro-F1 within 0.9 points of the
+  clean value; equal-weight fusion loses up to 8.0 points.
+* Skipping a missing ECG saves 38.5 % of the accelerator energy (39.1 % of the SoC energy);
+  quality estimation costs 1.5 % in the accelerator.
+* SRAM retention and power-down lower the idle power by 20–25 %.
+
+Hardware numbers are post-layout simulation estimates (typical corner), not silicon
+measurements.
+
+## System
+
+![SoC: sensors, adaptive fusion accelerator and CORE-V Wally on the AHB/APB bus](docs/figures/fig_soc.png)
+
+## Repository layout
+
 ```
 model/         data import, training and evaluation of the fusion network (Python, PyTorch)
 accelerator/   accelerator RTL, int8 converter, bit-exact golden model, testbench, C driver
@@ -15,6 +41,10 @@ weights/       trained models (weights.npz, model.pt, config.json, metrics.json)
   memoryholdout_*  the network shapes built in hardware (80 % / 20 % participant hold-out)
   paperholdout_*   the hold-out models of the accuracy results
 vectors/       RTL test vectors of the paper's chips: <qw|eq>_<emotion6|valence3|binary2>
+docs/          figures of the paper
+  svg/           SVG sources of every figure (Nunito font)
+  layout/        layout pictures of the accelerators and the Wally core (used by svg/)
+  figures/       PNGs shown in this README
 results/       results of the paper
   training/      summary.csv: accuracy / macro-F1 of every training run (window and video level)
                  summary_unaligned.csv: earlier runs, before the timestamp alignment of the
@@ -151,6 +181,55 @@ included. Because of this:
 * `SRAM_LIMITS` and `DEFAULT_SPEC` in `accelerator/python/acc_convert.py` hold generic values,
   so the SRAM banking it reports can differ from the paper's chips. Neither the function nor
   the cycle counts depend on it.
+
+### Results at a glance
+
+Macro-F1 with noisy and missing sensors, equal weights against quality weights:
+
+![Macro-F1 under sensor degradation](docs/figures/fig_res_degradation.png)
+
+Accelerator power and energy, and SoC energy (accelerator + Wally core), for the six test
+cases:
+
+![Power and energy per inference](docs/figures/fig_res_power_soc.png)
+
+Layouts of the power-gated chips (`results/power_gated`): routed, and placement by block
+(SRAM macros orange, quality unit red, layer engine blue, fusion unit green, control
+magenta, DMA yellow, clock buffers cyan).
+
+<table>
+  <tr>
+    <th></th><th>Three-class valence</th><th>Binary valence</th><th>Six-class emotion</th><th>Wally RV64GC core</th>
+  </tr>
+  <tr>
+    <th>Routed</th>
+    <td><img src="results/power_gated/qw_valence3/figures/layout_routed.png" alt="Three-class valence accelerator, routed layout"></td>
+    <td><img src="results/power_gated/qw_binary2/figures/layout_routed.png" alt="Binary valence accelerator, routed layout"></td>
+    <td><img src="results/power_gated/qw_emotion6/figures/layout_routed.png" alt="Six-class emotion accelerator, routed layout"></td>
+    <td><img src="results/power_gated/wally/figures/layout.png" alt="Wally core, routed layout"></td>
+  </tr>
+  <tr>
+    <th>Blocks</th>
+    <td><img src="results/power_gated/qw_valence3/figures/layout_blocks.png" alt="Three-class valence accelerator, placement by block"></td>
+    <td><img src="results/power_gated/qw_binary2/figures/layout_blocks.png" alt="Binary valence accelerator, placement by block"></td>
+    <td><img src="results/power_gated/qw_emotion6/figures/layout_blocks.png" alt="Six-class emotion accelerator, placement by block"></td>
+    <td><img src="results/power_gated/wally/figures/placement.png" alt="Wally core, placement"></td>
+  </tr>
+</table>
+
+| | Binary valence | Three-class valence | Six-class emotion | Wally core |
+|---|:---:|:---:|:---:|:---:|
+| Die size (µm) | 1863 × 1204 | 2801 × 1170 | 1256 × 1178 | 1460 × 1560 |
+| SRAM macros (number, mm²) | 13, 1.73 | 15, 2.70 | 10, 1.03 | 42, 0.99 |
+| Standard cells (excl. fillers) | 30,130 | 31,279 | 30,966 | 135,377 |
+| Setup / hold slack at 100 MHz (ps) | 88 / 15 | 61 / 11 | 102 / 8 | 1 / 91 |
+| Inference / idle power (mW) | 21.9 / 8.9 | 26.0 / 11.6 | 18.3 / 6.8 | – |
+| Leakage active / sleep (mW) | 11.0 / 8.7 | 14.3 / 11.3 | 7.9 / 6.5 | 5.4 / 5.2 |
+
+TSMC 65 nm GP; timing at the slow corner, power at the typical corner, SRAMs with retention
+and power-down (`results/power_gated`).
+
+### Result files
 
 `results/` holds the post-layout numbers behind the paper: area, timing, power per window,
 energy per inference and per case, and layout pictures. Each run has a `summary.txt` and
