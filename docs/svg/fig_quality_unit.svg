@@ -20,15 +20,15 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.59921389"
-     inkscape:cx="467.27889"
-     inkscape:cy="80.104953"
+     inkscape:zoom="1.6948328"
+     inkscape:cx="601.82927"
+     inkscape:cy="187.62913"
      inkscape:window-width="1912"
      inkscape:window-height="1008"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg177" />
+     inkscape:current-layer="g116" />
   <!-- svg-source:excalidraw -->
   <metadata
      id="metadata1" />
@@ -1577,11 +1577,12 @@
        transform="translate(700,141)"
        id="g116">
       <path
-         d="M 0,0 C 16.79,0 33.58,0 55,0 M 0,0 c 21.24,0 42.48,0 55,0 m 0,0 c 0,28.42 0,56.84 0,75.8 M 55,0 c 0,23.91 0,47.82 0,75.8 m 0,0 c 4.8,0 9.6,0 12,0 m -12,0 c 3.87,0 7.74,0 12,0"
+         d="m 0,0 h 55 m -67,0 h 67 m 0,0 V 75.8 M 55,0 v 75.8 m 0,0 h 12 m -12,0 h 12"
          stroke="#000000"
          stroke-width="2"
          fill="none"
-         id="path115" />
+         id="path115"
+         sodipodi:nodetypes="cccccccccccc" />
     </g>
     <g
        transform="translate(700,141)"
@@ -1611,11 +1612,12 @@
        transform="translate(700,331)"
        id="g119">
       <path
-         d="M 0,0 C 21.93,0 43.86,0 55,0 M 0,0 c 16.85,0 33.69,0 55,0 m 0,0 c 0,-24.18 0,-48.37 0,-75.8 M 55,0 c 0,-21.9 0,-43.81 0,-75.8 m 0,0 c 2.8,0 5.59,0 12,0 m -12,0 c 2.81,0 5.61,0 12,0"
+         d="M 0,0 H 55 M -12,3e-6 55,0 m 0,0 V -75.8 M 55,0 v -75.8 m 0,0 h 12 m -12,0 h 12"
          stroke="#000000"
          stroke-width="2"
          fill="none"
-         id="path118" />
+         id="path118"
+         sodipodi:nodetypes="cccccccccccc" />
     </g>
     <g
        transform="translate(700,331)"
