@@ -193,9 +193,7 @@ cases:
 
 ![Power and energy per inference](docs/figures/fig_res_power_soc.png)
 
-Layouts of the power-gated chips (`results/power_gated`): routed, and placement by block
-(SRAM macros orange, quality unit red, layer engine blue, fusion unit green, control
-magenta, DMA yellow, clock buffers cyan).
+Layouts of the power-gated chips (`results/power_gated`):
 
 <table>
   <tr>
@@ -213,9 +211,21 @@ magenta, DMA yellow, clock buffers cyan).
     <td><img src="results/power_gated/qw_valence3/figures/layout_blocks.png" alt="Three-class valence accelerator, placement by block"></td>
     <td><img src="results/power_gated/qw_binary2/figures/layout_blocks.png" alt="Binary valence accelerator, placement by block"></td>
     <td><img src="results/power_gated/qw_emotion6/figures/layout_blocks.png" alt="Six-class emotion accelerator, placement by block"></td>
-    <td><img src="results/power_gated/wally/figures/placement.png" alt="Wally core, placement"></td>
+    <td><img src="results/power_gated/wally/figures/placement_units.png" alt="Wally core, placement by block"></td>
+  </tr>
+  <tr>
+    <th>Clock tree</th>
+    <td><img src="results/power_gated/qw_valence3/figures/layout_clock_tree.png" alt="Three-class valence accelerator, clock tree"></td>
+    <td><img src="results/power_gated/qw_binary2/figures/layout_clock_tree.png" alt="Binary valence accelerator, clock tree"></td>
+    <td><img src="results/power_gated/qw_emotion6/figures/layout_clock_tree.png" alt="Six-class emotion accelerator, clock tree"></td>
+    <td><img src="results/power_gated/wally/figures/clock_tree.png" alt="Wally core, clock tree"></td>
   </tr>
 </table>
+
+**Colors.** Accelerator blocks: quality unit red, layer engine blue, fusion unit green,
+control magenta, DMA yellow, clock buffers cyan, SRAM orange. Wally blocks: IFU blue, IEU
+green, LSU orange, FPU red, MDU purple, PRIV yellow, EBU cyan. Clock tree: the clock nets
+(yellow in the accelerators).
 
 | | Binary valence | Three-class valence | Six-class emotion | Wally core |
 |---|:---:|:---:|:---:|:---:|
