@@ -14,6 +14,7 @@ wally/         CORE-V Wally integration: patch script, patch, SoC test program
 weights/       trained models (weights.npz, model.pt, config.json, metrics.json)
   memoryholdout_*  the network shapes built in hardware (80 % / 20 % participant hold-out)
   paperholdout_*   the hold-out models of the accuracy results
+vectors/       RTL test vectors of the paper's chips: <qw|eq>_<emotion6|valence3|binary2>
 results/       results of the paper
   training/      summary.csv: accuracy / macro-F1 of every training run (window and video level)
                  summary_unaligned.csv: earlier runs, before the timestamp alignment of the
@@ -86,8 +87,22 @@ and the window caches to `model/model/cache_timestamp_grid_v2_<window>s_<stride>
 
 ## 3. Accelerator: conversion and RTL simulation
 
-The trained models of the paper are in `weights/`, so this step does not need the training
-step. `CALIB` (a window cache from training) is optional, see below.
+The quickest check runs the paper's test vectors (`vectors/`, the ones used for the
+gate-level power analysis) against the RTL, configured for the matching shipped model:
+
+```sh
+cd accelerator
+uv sync
+make convert MODEL_TYPE=qw_valence3     # rtl/gen for the shape of weights/memoryholdout_valence_*
+make sim     MODEL_TYPE=qw_valence3     # -> "PASS: all cases match the bit-exact model"
+```
+
+`MODEL_TYPE` is `qw_` (quality weights, bypass) or `eq_` (equal-weight baseline) followed by
+`emotion6`, `valence3` or `binary2`. Each set has six cases: all sensors good, PPG corrupted,
+flat ECG found by the hardware SQI, ECG missing, PPG below the quality threshold, all missing.
+
+To generate the vectors yourself, from a shipped model or one of your own training runs
+(`CALIB`, a window cache from step 2, is optional, see below):
 
 ```sh
 cd accelerator
